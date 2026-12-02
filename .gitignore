@@ -1,0 +1,6 @@
+sim/out/
+sim/assets/
+firmware/build/
+media/*_master.*
+__pycache__/
+*.pyc

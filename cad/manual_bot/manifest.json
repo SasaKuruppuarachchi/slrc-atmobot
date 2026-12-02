@@ -1,0 +1,331 @@
+{
+  "robot": "MANUAL (SLRC 2016 Avengers, 4WD skid steer)",
+  "units": "mm",
+  "frame": "robot frame per docs/SPEC.md s.2: origin = chassis centre on the ground, +X forward, +Y left, +Z up",
+  "home_pose": {
+    "claw_psi_deg": 0.0,
+    "claw_gap_mm": 150.0
+  },
+  "mesh_convention": "every STL is in the robot frame at the home pose (no per-link offset); in a URDF set each child link's visual/collision origin to -(joint origin_mm)",
+  "links": {
+    "chassis": {
+      "stl": "stl/chassis.stl",
+      "color": [
+        0.42,
+        0.44,
+        0.25
+      ],
+      "mass_kg_estimate": 1.55,
+      "step": "step/chassis.step",
+      "note": "includes the launcher (barrel, flywheel pods + motors, breech, hopper, feeder servo) and both decks"
+    },
+    "wheel_fl": {
+      "stl": "stl/wheel_fl.stl",
+      "color": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "mass_kg_estimate": 0.06,
+      "step": "step/wheel_fl.step",
+      "visual_accents": [
+        {
+          "stl": "stl/wheel_fl_hub.stl",
+          "color": [
+            0.78,
+            0.1,
+            0.1
+          ]
+        }
+      ]
+    },
+    "wheel_fr": {
+      "stl": "stl/wheel_fr.stl",
+      "color": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "mass_kg_estimate": 0.06,
+      "step": "step/wheel_fr.step",
+      "visual_accents": [
+        {
+          "stl": "stl/wheel_fr_hub.stl",
+          "color": [
+            0.78,
+            0.1,
+            0.1
+          ]
+        }
+      ]
+    },
+    "wheel_rl": {
+      "stl": "stl/wheel_rl.stl",
+      "color": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "mass_kg_estimate": 0.06,
+      "step": "step/wheel_rl.step",
+      "visual_accents": [
+        {
+          "stl": "stl/wheel_rl_hub.stl",
+          "color": [
+            0.78,
+            0.1,
+            0.1
+          ]
+        }
+      ]
+    },
+    "wheel_rr": {
+      "stl": "stl/wheel_rr.stl",
+      "color": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "mass_kg_estimate": 0.06,
+      "step": "step/wheel_rr.step",
+      "visual_accents": [
+        {
+          "stl": "stl/wheel_rr_hub.stl",
+          "color": [
+            0.78,
+            0.1,
+            0.1
+          ]
+        }
+      ]
+    },
+    "claw_arm": {
+      "stl": "stl/claw_arm.stl",
+      "color": [
+        0.76,
+        0.7,
+        0.5
+      ],
+      "mass_kg_estimate": 0.09,
+      "step": "step/claw_arm.step"
+    },
+    "claw_finger_l": {
+      "stl": "stl/claw_finger_l.stl",
+      "color": [
+        0.33,
+        0.37,
+        0.2
+      ],
+      "mass_kg_estimate": 0.005,
+      "step": "step/claw_finger_l.step"
+    },
+    "claw_finger_r": {
+      "stl": "stl/claw_finger_r.stl",
+      "color": [
+        0.33,
+        0.37,
+        0.2
+      ],
+      "mass_kg_estimate": 0.005,
+      "step": "step/claw_finger_r.step"
+    }
+  },
+  "joints": {
+    "wheel_fl_joint": {
+      "parent": "chassis",
+      "child": "wheel_fl",
+      "type": "revolute",
+      "origin_mm": [
+        80.0,
+        100.0,
+        42.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_in_parent_mm": [
+        80.0,
+        100.0,
+        42.5
+      ],
+      "note": "continuous; +q rolls the robot forward (+X)",
+      "wheel_radius_mm": 42.5
+    },
+    "wheel_fr_joint": {
+      "parent": "chassis",
+      "child": "wheel_fr",
+      "type": "revolute",
+      "origin_mm": [
+        80.0,
+        -100.0,
+        42.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_in_parent_mm": [
+        80.0,
+        -100.0,
+        42.5
+      ],
+      "note": "continuous; +q rolls the robot forward (+X)",
+      "wheel_radius_mm": 42.5
+    },
+    "wheel_rl_joint": {
+      "parent": "chassis",
+      "child": "wheel_rl",
+      "type": "revolute",
+      "origin_mm": [
+        -80.0,
+        100.0,
+        42.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_in_parent_mm": [
+        -80.0,
+        100.0,
+        42.5
+      ],
+      "note": "continuous; +q rolls the robot forward (+X)",
+      "wheel_radius_mm": 42.5
+    },
+    "wheel_rr_joint": {
+      "parent": "chassis",
+      "child": "wheel_rr",
+      "type": "revolute",
+      "origin_mm": [
+        -80.0,
+        -100.0,
+        42.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_in_parent_mm": [
+        -80.0,
+        -100.0,
+        42.5
+      ],
+      "note": "continuous; +q rolls the robot forward (+X)",
+      "wheel_radius_mm": 42.5
+    },
+    "claw_lift": {
+      "parent": "chassis",
+      "child": "claw_arm",
+      "type": "revolute",
+      "origin_mm": [
+        130.0,
+        0.0,
+        100.0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "origin_in_parent_mm": [
+        130.0,
+        0.0,
+        100.0
+      ],
+      "home_deg": 0.0,
+      "limit_deg": [
+        -30.0,
+        40.0
+      ],
+      "note": "q = psi (elevation from +X). Presets PICK=-25, CARRY=30 deg; grip centre = pivot + 120*(cos psi, 0, sin psi)"
+    },
+    "claw_finger_l_joint": {
+      "parent": "claw_arm",
+      "child": "claw_finger_l",
+      "type": "prismatic",
+      "origin_mm": [
+        250.0,
+        0.0,
+        100.0
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "origin_in_parent_mm": [
+        120.0,
+        0.0,
+        0.0
+      ],
+      "home_gap_mm": 150.0,
+      "limit_mm": [
+        0.0,
+        75.0
+      ],
+      "note": "q = (150 - gap)/2 mm; OPEN 150 -> q=0, CLOSED 110 -> q=20"
+    },
+    "claw_finger_r_joint": {
+      "parent": "claw_arm",
+      "child": "claw_finger_r",
+      "type": "prismatic",
+      "origin_mm": [
+        250.0,
+        0.0,
+        100.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "origin_in_parent_mm": [
+        120.0,
+        0.0,
+        0.0
+      ],
+      "home_gap_mm": 150.0,
+      "limit_mm": [
+        0.0,
+        75.0
+      ],
+      "mimic": {
+        "joint": "claw_finger_l_joint",
+        "multiplier": 1.0,
+        "offset": 0.0
+      },
+      "note": "q = (150 - gap)/2 mm"
+    }
+  },
+  "launcher_mm": {
+    "muzzle_center": [
+      60.0,
+      0.0,
+      180.0
+    ],
+    "direction": [
+      0.978148,
+      0.0,
+      0.207912
+    ],
+    "pitch_deg": 12.0,
+    "bore_diameter": 46.0,
+    "outer_diameter": 50.0,
+    "length": 150.0,
+    "breech_center": [
+      -86.722,
+      0.0,
+      148.813
+    ],
+    "note": "spawn the ball at the muzzle centre (or inside the bore) with velocity along direction"
+  },
+  "glb_preview": "manual_bot.glb (whole assembly, per-body colours; glTF convention: metres, Y up)",
+  "native": "manual_bot.sc (SolidCraft 0.44.1)",
+  "step_assembly": "step/manual_bot.step"
+}

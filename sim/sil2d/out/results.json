@@ -1,0 +1,1712 @@
+{
+ "dry": [
+  {
+   "name": "dry_run_plain",
+   "ok": true,
+   "state": "DRY_DONE",
+   "t": 201.98999999996127,
+   "segments": 127,
+   "expected": 127,
+   "stickers": [],
+   "jedi": [],
+   "marks_ok": true,
+   "missing": [],
+   "extra": [],
+   "collisions": [],
+   "home_err_mm": 1.4,
+   "wall_s": 1.6,
+   "enc_used": 0
+  },
+  {
+   "name": "dry_run_box_1_5",
+   "ok": true,
+   "state": "DRY_DONE",
+   "t": 225.02999999994032,
+   "segments": 127,
+   "expected": 127,
+   "stickers": [
+    [
+     1,
+     5
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "jedi": [
+    [
+     5,
+     3
+    ]
+   ],
+   "marks_ok": true,
+   "missing": [],
+   "extra": [],
+   "collisions": [],
+   "home_err_mm": 1.7,
+   "wall_s": 2.5,
+   "enc_used": 0
+  },
+  {
+   "name": "dry_run_box_1_6",
+   "ok": true,
+   "state": "DRY_DONE",
+   "t": 236.72999999992967,
+   "segments": 127,
+   "expected": 127,
+   "stickers": [
+    [
+     1,
+     6
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "jedi": [
+    [
+     5,
+     3
+    ]
+   ],
+   "marks_ok": true,
+   "missing": [],
+   "extra": [],
+   "collisions": [],
+   "home_err_mm": 1.6,
+   "wall_s": 2.6,
+   "enc_used": 0
+  },
+  {
+   "name": "dry_run_box_1_7",
+   "ok": true,
+   "state": "DRY_DONE",
+   "t": 225.40999999993997,
+   "segments": 127,
+   "expected": 127,
+   "stickers": [
+    [
+     1,
+     7
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "jedi": [
+    [
+     5,
+     3
+    ]
+   ],
+   "marks_ok": true,
+   "missing": [],
+   "extra": [],
+   "collisions": [],
+   "home_err_mm": 1.5,
+   "wall_s": 2.4,
+   "enc_used": 0
+  },
+  {
+   "name": "dry_run_box_1_8",
+   "ok": true,
+   "state": "DRY_DONE",
+   "t": 227.53999999993803,
+   "segments": 127,
+   "expected": 127,
+   "stickers": [
+    [
+     1,
+     8
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "jedi": [
+    [
+     5,
+     3
+    ]
+   ],
+   "marks_ok": true,
+   "missing": [],
+   "extra": [],
+   "collisions": [],
+   "home_err_mm": 1.9,
+   "wall_s": 2.4,
+   "enc_used": 0
+  },
+  {
+   "name": "dry_run_box_2_5",
+   "ok": true,
+   "state": "DRY_DONE",
+   "t": 225.02999999994032,
+   "segments": 127,
+   "expected": 127,
+   "stickers": [
+    [
+     2,
+     5
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "jedi": [
+    [
+     5,
+     3
+    ]
+   ],
+   "marks_ok": true,
+   "missing": [],
+   "extra": [],
+   "collisions": [],
+   "home_err_mm": 1.7,
+   "wall_s": 2.3,
+   "enc_used": 0
+  },
+  {
+   "name": "dry_run_box_2_6",
+   "ok": true,
+   "state": "DRY_DONE",
+   "t": 225.40999999993997,
+   "segments": 127,
+   "expected": 127,
+   "stickers": [
+    [
+     2,
+     6
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "jedi": [
+    [
+     5,
+     3
+    ]
+   ],
+   "marks_ok": true,
+   "missing": [],
+   "extra": [],
+   "collisions": [],
+   "home_err_mm": 1.7,
+   "wall_s": 2.5,
+   "enc_used": 0
+  },
+  {
+   "name": "dry_run_box_2_7",
+   "ok": true,
+   "state": "DRY_DONE",
+   "t": 225.40999999993997,
+   "segments": 127,
+   "expected": 127,
+   "stickers": [
+    [
+     2,
+     7
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "jedi": [
+    [
+     5,
+     3
+    ]
+   ],
+   "marks_ok": true,
+   "missing": [],
+   "extra": [],
+   "collisions": [],
+   "home_err_mm": 1.7,
+   "wall_s": 2.4,
+   "enc_used": 0
+  },
+  {
+   "name": "dry_run_box_2_8",
+   "ok": true,
+   "state": "DRY_DONE",
+   "t": 225.39999999993998,
+   "segments": 127,
+   "expected": 127,
+   "stickers": [
+    [
+     2,
+     8
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "jedi": [
+    [
+     5,
+     3
+    ]
+   ],
+   "marks_ok": true,
+   "missing": [],
+   "extra": [],
+   "collisions": [],
+   "home_err_mm": 1.7,
+   "wall_s": 2.4,
+   "enc_used": 0
+  },
+  {
+   "name": "dry_run_box_3_5",
+   "ok": true,
+   "state": "DRY_DONE",
+   "t": 225.1699999999402,
+   "segments": 127,
+   "expected": 127,
+   "stickers": [
+    [
+     3,
+     5
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "jedi": [
+    [
+     5,
+     3
+    ]
+   ],
+   "marks_ok": true,
+   "missing": [],
+   "extra": [],
+   "collisions": [],
+   "home_err_mm": 1.8,
+   "wall_s": 2.5,
+   "enc_used": 0
+  },
+  {
+   "name": "dry_run_box_3_6",
+   "ok": true,
+   "state": "DRY_DONE",
+   "t": 225.40999999993997,
+   "segments": 127,
+   "expected": 127,
+   "stickers": [
+    [
+     3,
+     6
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "jedi": [
+    [
+     5,
+     3
+    ]
+   ],
+   "marks_ok": true,
+   "missing": [],
+   "extra": [],
+   "collisions": [],
+   "home_err_mm": 1.7,
+   "wall_s": 2.6,
+   "enc_used": 0
+  },
+  {
+   "name": "dry_run_box_3_7",
+   "ok": true,
+   "state": "DRY_DONE",
+   "t": 225.40999999993997,
+   "segments": 127,
+   "expected": 127,
+   "stickers": [
+    [
+     3,
+     7
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "jedi": [
+    [
+     5,
+     3
+    ]
+   ],
+   "marks_ok": true,
+   "missing": [],
+   "extra": [],
+   "collisions": [],
+   "home_err_mm": 1.3,
+   "wall_s": 2.6,
+   "enc_used": 0
+  },
+  {
+   "name": "dry_run_box_3_8",
+   "ok": true,
+   "state": "DRY_DONE",
+   "t": 225.40999999993997,
+   "segments": 127,
+   "expected": 127,
+   "stickers": [
+    [
+     3,
+     8
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "jedi": [
+    [
+     5,
+     3
+    ]
+   ],
+   "marks_ok": true,
+   "missing": [],
+   "extra": [],
+   "collisions": [],
+   "home_err_mm": 1.4,
+   "wall_s": 2.7,
+   "enc_used": 0
+  },
+  {
+   "name": "dry_run_cloneB_7_0",
+   "ok": true,
+   "state": "DRY_DONE",
+   "t": 225.00999999994033,
+   "segments": 127,
+   "expected": 127,
+   "stickers": [
+    [
+     2,
+     6
+    ],
+    [
+     7,
+     0
+    ]
+   ],
+   "jedi": [
+    [
+     5,
+     3
+    ]
+   ],
+   "marks_ok": true,
+   "missing": [],
+   "extra": [],
+   "collisions": [],
+   "home_err_mm": 1.5,
+   "wall_s": 2.6,
+   "enc_used": 0
+  },
+  {
+   "name": "dry_run_cloneB_7_1",
+   "ok": true,
+   "state": "DRY_DONE",
+   "t": 202.02999999996123,
+   "segments": 127,
+   "expected": 127,
+   "stickers": [
+    [
+     2,
+     6
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "jedi": [
+    [
+     5,
+     3
+    ]
+   ],
+   "marks_ok": true,
+   "missing": [],
+   "extra": [],
+   "collisions": [],
+   "home_err_mm": 1.6,
+   "wall_s": 2.3,
+   "enc_used": 0
+  },
+  {
+   "name": "dry_run_cloneB_7_2",
+   "ok": true,
+   "state": "DRY_DONE",
+   "t": 202.00999999996125,
+   "segments": 127,
+   "expected": 127,
+   "stickers": [
+    [
+     2,
+     6
+    ],
+    [
+     7,
+     2
+    ]
+   ],
+   "jedi": [
+    [
+     5,
+     3
+    ]
+   ],
+   "marks_ok": true,
+   "missing": [],
+   "extra": [],
+   "collisions": [],
+   "home_err_mm": 1.4,
+   "wall_s": 2.4,
+   "enc_used": 0
+  }
+ ],
+ "main": [
+  {
+   "name": "main_box_1_5",
+   "box": [
+    1,
+    5
+   ],
+   "ok": true,
+   "state": "DONE",
+   "t": 99.3,
+   "t_handover": 28.9,
+   "handover_xy": [
+    -0.251,
+    2.099
+   ],
+   "handover_ok": true,
+   "t_pickup": 32.9,
+   "gate_after_pickup": true,
+   "t_gate_open": 52.3,
+   "t_pit_filled": 72.3,
+   "pit_tries": 3,
+   "gate_ok": true,
+   "gate_angle": 90.0,
+   "gate_contact_states": [
+    "PUSH_GATE"
+   ],
+   "gate_first_contact": 52.06,
+   "clone_a_state": "pit",
+   "clone_a_node_reported": 41,
+   "clone_b_xy": [
+    1.5,
+    0.901
+   ],
+   "clone_b_state": "floor",
+   "jedi_err_mm": 1.2,
+   "jedi_ok": true,
+   "robot_clear": true,
+   "collisions": [],
+   "fell_in_pit": false,
+   "err": 0,
+   "grabs": [
+    {
+     "t": 19.34,
+     "what": "grab",
+     "obj": "cloneA",
+     "err_mm": 3.7
+    },
+    {
+     "t": 91.7,
+     "what": "grab",
+     "obj": "cloneB",
+     "err_mm": 0.9
+    }
+   ],
+   "final_pose": [
+    1.8,
+    0.9
+   ],
+   "wall_s": 1.2,
+   "enc_used": 0
+  },
+  {
+   "name": "main_box_1_6",
+   "box": [
+    1,
+    6
+   ],
+   "ok": true,
+   "state": "DONE",
+   "t": 94.0,
+   "t_handover": 23.4,
+   "handover_xy": [
+    -0.25,
+    2.101
+   ],
+   "handover_ok": true,
+   "t_pickup": 27.4,
+   "gate_after_pickup": true,
+   "t_gate_open": 46.9,
+   "t_pit_filled": 66.9,
+   "pit_tries": 3,
+   "gate_ok": true,
+   "gate_angle": 90.0,
+   "gate_contact_states": [
+    "PUSH_GATE"
+   ],
+   "gate_first_contact": 46.69,
+   "clone_a_state": "pit",
+   "clone_a_node_reported": 49,
+   "clone_b_xy": [
+    1.501,
+    0.902
+   ],
+   "clone_b_state": "floor",
+   "jedi_err_mm": 2.0,
+   "jedi_ok": true,
+   "robot_clear": true,
+   "collisions": [],
+   "fell_in_pit": false,
+   "err": 0,
+   "grabs": [
+    {
+     "t": 17.93,
+     "what": "grab",
+     "obj": "cloneA",
+     "err_mm": 2.3
+    },
+    {
+     "t": 86.33,
+     "what": "grab",
+     "obj": "cloneB",
+     "err_mm": 0.9
+    }
+   ],
+   "final_pose": [
+    1.801,
+    0.899
+   ],
+   "wall_s": 1.2,
+   "enc_used": 0
+  },
+  {
+   "name": "main_box_1_7",
+   "box": [
+    1,
+    7
+   ],
+   "ok": true,
+   "state": "DONE",
+   "t": 97.3,
+   "t_handover": 30.8,
+   "handover_xy": [
+    -0.251,
+    1.801
+   ],
+   "handover_ok": true,
+   "t_pickup": 34.8,
+   "gate_after_pickup": true,
+   "t_gate_open": 49.6,
+   "t_pit_filled": 69.6,
+   "pit_tries": 3,
+   "gate_ok": true,
+   "gate_angle": 90.0,
+   "gate_contact_states": [
+    "PUSH_GATE"
+   ],
+   "gate_first_contact": 49.46,
+   "clone_a_state": "pit",
+   "clone_a_node_reported": 57,
+   "clone_b_xy": [
+    1.499,
+    0.902
+   ],
+   "clone_b_state": "floor",
+   "jedi_err_mm": 1.6,
+   "jedi_ok": true,
+   "robot_clear": true,
+   "collisions": [],
+   "fell_in_pit": false,
+   "err": 0,
+   "grabs": [
+    {
+     "t": 16.32,
+     "what": "grab",
+     "obj": "cloneA",
+     "err_mm": 3.3
+    },
+    {
+     "t": 89.61,
+     "what": "grab",
+     "obj": "cloneB",
+     "err_mm": 0.3
+    }
+   ],
+   "final_pose": [
+    1.8,
+    0.9
+   ],
+   "wall_s": 1.2,
+   "enc_used": 0
+  },
+  {
+   "name": "main_box_1_8",
+   "box": [
+    1,
+    8
+   ],
+   "ok": true,
+   "state": "DONE",
+   "t": 96.7,
+   "t_handover": 29.1,
+   "handover_xy": [
+    -0.25,
+    2.101
+   ],
+   "handover_ok": true,
+   "t_pickup": 33.1,
+   "gate_after_pickup": true,
+   "t_gate_open": 49.5,
+   "t_pit_filled": 69.5,
+   "pit_tries": 3,
+   "gate_ok": true,
+   "gate_angle": 90.0,
+   "gate_contact_states": [
+    "PUSH_GATE"
+   ],
+   "gate_first_contact": 49.3,
+   "clone_a_state": "pit",
+   "clone_a_node_reported": 65,
+   "clone_b_xy": [
+    1.5,
+    0.901
+   ],
+   "clone_b_state": "floor",
+   "jedi_err_mm": 1.4,
+   "jedi_ok": true,
+   "robot_clear": true,
+   "collisions": [],
+   "fell_in_pit": false,
+   "err": 0,
+   "grabs": [
+    {
+     "t": 14.66,
+     "what": "grab",
+     "obj": "cloneA",
+     "err_mm": 3.6
+    },
+    {
+     "t": 89.03,
+     "what": "grab",
+     "obj": "cloneB",
+     "err_mm": 0.4
+    }
+   ],
+   "final_pose": [
+    1.8,
+    0.9
+   ],
+   "wall_s": 1.1,
+   "enc_used": 0
+  },
+  {
+   "name": "main_box_2_5",
+   "box": [
+    2,
+    5
+   ],
+   "ok": true,
+   "state": "DONE",
+   "t": 96.9,
+   "t_handover": 28.9,
+   "handover_xy": [
+    -0.251,
+    2.1
+   ],
+   "handover_ok": true,
+   "t_pickup": 32.9,
+   "gate_after_pickup": true,
+   "t_gate_open": 49.3,
+   "t_pit_filled": 69.3,
+   "pit_tries": 3,
+   "gate_ok": true,
+   "gate_angle": 90.0,
+   "gate_contact_states": [
+    "PUSH_GATE"
+   ],
+   "gate_first_contact": 49.1,
+   "clone_a_state": "pit",
+   "clone_a_node_reported": 42,
+   "clone_b_xy": [
+    1.499,
+    0.902
+   ],
+   "clone_b_state": "floor",
+   "jedi_err_mm": 1.6,
+   "jedi_ok": true,
+   "robot_clear": true,
+   "collisions": [],
+   "fell_in_pit": false,
+   "err": 0,
+   "grabs": [
+    {
+     "t": 17.86,
+     "what": "grab",
+     "obj": "cloneA",
+     "err_mm": 3.8
+    },
+    {
+     "t": 89.25,
+     "what": "grab",
+     "obj": "cloneB",
+     "err_mm": 0.3
+    }
+   ],
+   "final_pose": [
+    1.8,
+    0.9
+   ],
+   "wall_s": 1.1,
+   "enc_used": 0
+  },
+  {
+   "name": "main_box_2_6",
+   "box": [
+    2,
+    6
+   ],
+   "ok": true,
+   "state": "DONE",
+   "t": 90.9,
+   "t_handover": 23.4,
+   "handover_xy": [
+    -0.25,
+    2.1
+   ],
+   "handover_ok": true,
+   "t_pickup": 27.4,
+   "gate_after_pickup": true,
+   "t_gate_open": 43.8,
+   "t_pit_filled": 63.8,
+   "pit_tries": 3,
+   "gate_ok": true,
+   "gate_angle": 90.0,
+   "gate_contact_states": [
+    "PUSH_GATE"
+   ],
+   "gate_first_contact": 43.58,
+   "clone_a_state": "pit",
+   "clone_a_node_reported": 50,
+   "clone_b_xy": [
+    1.5,
+    0.9
+   ],
+   "clone_b_state": "floor",
+   "jedi_err_mm": 0.5,
+   "jedi_ok": true,
+   "robot_clear": true,
+   "collisions": [],
+   "fell_in_pit": false,
+   "err": 0,
+   "grabs": [
+    {
+     "t": 16.4,
+     "what": "grab",
+     "obj": "cloneA",
+     "err_mm": 0.7
+    },
+    {
+     "t": 83.27,
+     "what": "grab",
+     "obj": "cloneB",
+     "err_mm": 2.5
+    }
+   ],
+   "final_pose": [
+    1.801,
+    0.901
+   ],
+   "wall_s": 1.1,
+   "enc_used": 0
+  },
+  {
+   "name": "main_box_2_7",
+   "box": [
+    2,
+    7
+   ],
+   "ok": true,
+   "state": "DONE",
+   "t": 94.2,
+   "t_handover": 26.7,
+   "handover_xy": [
+    -0.251,
+    2.101
+   ],
+   "handover_ok": true,
+   "t_pickup": 30.7,
+   "gate_after_pickup": true,
+   "t_gate_open": 47.1,
+   "t_pit_filled": 67.1,
+   "pit_tries": 3,
+   "gate_ok": true,
+   "gate_angle": 90.0,
+   "gate_contact_states": [
+    "PUSH_GATE"
+   ],
+   "gate_first_contact": 46.93,
+   "clone_a_state": "pit",
+   "clone_a_node_reported": 58,
+   "clone_b_xy": [
+    1.501,
+    0.902
+   ],
+   "clone_b_state": "floor",
+   "jedi_err_mm": 2.0,
+   "jedi_ok": true,
+   "robot_clear": true,
+   "collisions": [],
+   "fell_in_pit": false,
+   "err": 0,
+   "grabs": [
+    {
+     "t": 15.3,
+     "what": "grab",
+     "obj": "cloneA",
+     "err_mm": 2.7
+    },
+    {
+     "t": 86.57,
+     "what": "grab",
+     "obj": "cloneB",
+     "err_mm": 0.7
+    }
+   ],
+   "final_pose": [
+    1.801,
+    0.9
+   ],
+   "wall_s": 1.1,
+   "enc_used": 0
+  },
+  {
+   "name": "main_box_2_8",
+   "box": [
+    2,
+    8
+   ],
+   "ok": true,
+   "state": "DONE",
+   "t": 93.6,
+   "t_handover": 26.1,
+   "handover_xy": [
+    -0.251,
+    2.101
+   ],
+   "handover_ok": true,
+   "t_pickup": 30.1,
+   "gate_after_pickup": true,
+   "t_gate_open": 46.5,
+   "t_pit_filled": 66.5,
+   "pit_tries": 3,
+   "gate_ok": true,
+   "gate_angle": 90.0,
+   "gate_contact_states": [
+    "PUSH_GATE"
+   ],
+   "gate_first_contact": 46.31,
+   "clone_a_state": "pit",
+   "clone_a_node_reported": 66,
+   "clone_b_xy": [
+    1.5,
+    0.9
+   ],
+   "clone_b_state": "floor",
+   "jedi_err_mm": 0.6,
+   "jedi_ok": true,
+   "robot_clear": true,
+   "collisions": [],
+   "fell_in_pit": false,
+   "err": 0,
+   "grabs": [
+    {
+     "t": 13.16,
+     "what": "grab",
+     "obj": "cloneA",
+     "err_mm": 3.5
+    },
+    {
+     "t": 85.97,
+     "what": "grab",
+     "obj": "cloneB",
+     "err_mm": 0.8
+    }
+   ],
+   "final_pose": [
+    1.8,
+    0.901
+   ],
+   "wall_s": 1.1,
+   "enc_used": 0
+  },
+  {
+   "name": "main_box_3_5",
+   "box": [
+    3,
+    5
+   ],
+   "ok": true,
+   "state": "DONE",
+   "t": 96.9,
+   "t_handover": 29.4,
+   "handover_xy": [
+    -0.251,
+    2.101
+   ],
+   "handover_ok": true,
+   "t_pickup": 33.4,
+   "gate_after_pickup": true,
+   "t_gate_open": 49.8,
+   "t_pit_filled": 69.8,
+   "pit_tries": 3,
+   "gate_ok": true,
+   "gate_angle": 90.0,
+   "gate_contact_states": [
+    "PUSH_GATE"
+   ],
+   "gate_first_contact": 49.56,
+   "clone_a_state": "pit",
+   "clone_a_node_reported": 43,
+   "clone_b_xy": [
+    1.5,
+    0.901
+   ],
+   "clone_b_state": "floor",
+   "jedi_err_mm": 1.4,
+   "jedi_ok": true,
+   "robot_clear": true,
+   "collisions": [],
+   "fell_in_pit": false,
+   "err": 0,
+   "grabs": [
+    {
+     "t": 16.87,
+     "what": "grab",
+     "obj": "cloneA",
+     "err_mm": 2.9
+    },
+    {
+     "t": 89.27,
+     "what": "grab",
+     "obj": "cloneB",
+     "err_mm": 1.2
+    }
+   ],
+   "final_pose": [
+    1.801,
+    0.9
+   ],
+   "wall_s": 1.2,
+   "enc_used": 0
+  },
+  {
+   "name": "main_box_3_6",
+   "box": [
+    3,
+    6
+   ],
+   "ok": true,
+   "state": "DONE",
+   "t": 91.0,
+   "t_handover": 23.4,
+   "handover_xy": [
+    -0.25,
+    2.101
+   ],
+   "handover_ok": true,
+   "t_pickup": 27.4,
+   "gate_after_pickup": true,
+   "t_gate_open": 43.8,
+   "t_pit_filled": 63.8,
+   "pit_tries": 3,
+   "gate_ok": true,
+   "gate_angle": 90.0,
+   "gate_contact_states": [
+    "PUSH_GATE"
+   ],
+   "gate_first_contact": 43.64,
+   "clone_a_state": "pit",
+   "clone_a_node_reported": 51,
+   "clone_b_xy": [
+    1.5,
+    0.902
+   ],
+   "clone_b_state": "floor",
+   "jedi_err_mm": 1.9,
+   "jedi_ok": true,
+   "robot_clear": true,
+   "collisions": [],
+   "fell_in_pit": false,
+   "err": 0,
+   "grabs": [
+    {
+     "t": 14.9,
+     "what": "grab",
+     "obj": "cloneA",
+     "err_mm": 1.5
+    },
+    {
+     "t": 83.3,
+     "what": "grab",
+     "obj": "cloneB",
+     "err_mm": 1.0
+    }
+   ],
+   "final_pose": [
+    1.801,
+    0.9
+   ],
+   "wall_s": 1.1,
+   "enc_used": 0
+  },
+  {
+   "name": "main_box_3_7",
+   "box": [
+    3,
+    7
+   ],
+   "ok": true,
+   "state": "DONE",
+   "t": 93.8,
+   "t_handover": 26.2,
+   "handover_xy": [
+    -0.251,
+    2.101
+   ],
+   "handover_ok": true,
+   "t_pickup": 30.2,
+   "gate_after_pickup": true,
+   "t_gate_open": 46.6,
+   "t_pit_filled": 66.6,
+   "pit_tries": 3,
+   "gate_ok": true,
+   "gate_angle": 90.0,
+   "gate_contact_states": [
+    "PUSH_GATE"
+   ],
+   "gate_first_contact": 46.41,
+   "clone_a_state": "pit",
+   "clone_a_node_reported": 59,
+   "clone_b_xy": [
+    1.5,
+    0.9
+   ],
+   "clone_b_state": "floor",
+   "jedi_err_mm": 0.3,
+   "jedi_ok": true,
+   "robot_clear": true,
+   "collisions": [],
+   "fell_in_pit": false,
+   "err": 0,
+   "grabs": [
+    {
+     "t": 13.28,
+     "what": "grab",
+     "obj": "cloneA",
+     "err_mm": 2.7
+    },
+    {
+     "t": 86.15,
+     "what": "grab",
+     "obj": "cloneB",
+     "err_mm": 2.3
+    }
+   ],
+   "final_pose": [
+    1.801,
+    0.9
+   ],
+   "wall_s": 1.2,
+   "enc_used": 0
+  },
+  {
+   "name": "main_box_3_8",
+   "box": [
+    3,
+    8
+   ],
+   "ok": true,
+   "state": "DONE",
+   "t": 93.6,
+   "t_handover": 26.1,
+   "handover_xy": [
+    -0.251,
+    2.101
+   ],
+   "handover_ok": true,
+   "t_pickup": 30.1,
+   "gate_after_pickup": true,
+   "t_gate_open": 46.5,
+   "t_pit_filled": 66.5,
+   "pit_tries": 3,
+   "gate_ok": true,
+   "gate_angle": 90.0,
+   "gate_contact_states": [
+    "PUSH_GATE"
+   ],
+   "gate_first_contact": 46.34,
+   "clone_a_state": "pit",
+   "clone_a_node_reported": 67,
+   "clone_b_xy": [
+    1.5,
+    0.902
+   ],
+   "clone_b_state": "floor",
+   "jedi_err_mm": 1.9,
+   "jedi_ok": true,
+   "robot_clear": true,
+   "collisions": [],
+   "fell_in_pit": false,
+   "err": 0,
+   "grabs": [
+    {
+     "t": 11.68,
+     "what": "grab",
+     "obj": "cloneA",
+     "err_mm": 3.0
+    },
+    {
+     "t": 86.0,
+     "what": "grab",
+     "obj": "cloneB",
+     "err_mm": 1.5
+    }
+   ],
+   "final_pose": [
+    1.801,
+    0.9
+   ],
+   "wall_s": 1.2,
+   "enc_used": 0
+  },
+  {
+   "name": "main_cloneB_7_0",
+   "box": [
+    2,
+    6
+   ],
+   "ok": true,
+   "state": "DONE",
+   "t": 103.2,
+   "t_handover": 23.4,
+   "handover_xy": [
+    -0.25,
+    2.1
+   ],
+   "handover_ok": true,
+   "t_pickup": 27.4,
+   "gate_after_pickup": true,
+   "t_gate_open": 43.8,
+   "t_pit_filled": 63.8,
+   "pit_tries": 3,
+   "gate_ok": true,
+   "gate_angle": 90.0,
+   "gate_contact_states": [
+    "PUSH_GATE"
+   ],
+   "gate_first_contact": 43.58,
+   "clone_a_state": "pit",
+   "clone_a_node_reported": 50,
+   "clone_b_xy": [
+    1.496,
+    0.899
+   ],
+   "clone_b_state": "floor",
+   "jedi_err_mm": 4.0,
+   "jedi_ok": true,
+   "robot_clear": true,
+   "collisions": [],
+   "fell_in_pit": false,
+   "err": 0,
+   "grabs": [
+    {
+     "t": 16.4,
+     "what": "grab",
+     "obj": "cloneA",
+     "err_mm": 0.7
+    },
+    {
+     "t": 89.42,
+     "what": "grab",
+     "obj": "cloneB",
+     "err_mm": 1.8
+    }
+   ],
+   "final_pose": [
+    1.797,
+    0.899
+   ],
+   "wall_s": 1.3,
+   "enc_used": 0
+  },
+  {
+   "name": "main_cloneB_7_1",
+   "box": [
+    2,
+    6
+   ],
+   "ok": true,
+   "state": "DONE",
+   "t": 100.0,
+   "t_handover": 23.4,
+   "handover_xy": [
+    -0.25,
+    2.1
+   ],
+   "handover_ok": true,
+   "t_pickup": 27.4,
+   "gate_after_pickup": true,
+   "t_gate_open": 43.8,
+   "t_pit_filled": 63.8,
+   "pit_tries": 3,
+   "gate_ok": true,
+   "gate_angle": 90.0,
+   "gate_contact_states": [
+    "PUSH_GATE"
+   ],
+   "gate_first_contact": 43.58,
+   "clone_a_state": "pit",
+   "clone_a_node_reported": 50,
+   "clone_b_xy": [
+    1.497,
+    0.9
+   ],
+   "clone_b_state": "floor",
+   "jedi_err_mm": 2.9,
+   "jedi_ok": true,
+   "robot_clear": true,
+   "collisions": [],
+   "fell_in_pit": false,
+   "err": 0,
+   "grabs": [
+    {
+     "t": 16.4,
+     "what": "grab",
+     "obj": "cloneA",
+     "err_mm": 0.7
+    },
+    {
+     "t": 87.8,
+     "what": "grab",
+     "obj": "cloneB",
+     "err_mm": 4.1
+    }
+   ],
+   "final_pose": [
+    1.798,
+    0.899
+   ],
+   "wall_s": 1.3,
+   "enc_used": 0
+  },
+  {
+   "name": "main_cloneB_7_2",
+   "box": [
+    2,
+    6
+   ],
+   "ok": true,
+   "state": "DONE",
+   "t": 94.4,
+   "t_handover": 23.4,
+   "handover_xy": [
+    -0.25,
+    2.1
+   ],
+   "handover_ok": true,
+   "t_pickup": 27.4,
+   "gate_after_pickup": true,
+   "t_gate_open": 43.8,
+   "t_pit_filled": 63.8,
+   "pit_tries": 3,
+   "gate_ok": true,
+   "gate_angle": 90.0,
+   "gate_contact_states": [
+    "PUSH_GATE"
+   ],
+   "gate_first_contact": 43.58,
+   "clone_a_state": "pit",
+   "clone_a_node_reported": 50,
+   "clone_b_xy": [
+    1.496,
+    0.9
+   ],
+   "clone_b_state": "floor",
+   "jedi_err_mm": 4.2,
+   "jedi_ok": true,
+   "robot_clear": true,
+   "collisions": [],
+   "fell_in_pit": false,
+   "err": 0,
+   "grabs": [
+    {
+     "t": 16.4,
+     "what": "grab",
+     "obj": "cloneA",
+     "err_mm": 0.7
+    },
+    {
+     "t": 86.09,
+     "what": "grab",
+     "obj": "cloneB",
+     "err_mm": 3.0
+    }
+   ],
+   "final_pose": [
+    1.796,
+    0.899
+   ],
+   "wall_s": 1.2,
+   "enc_used": 0
+  }
+ ],
+ "variants": [
+  {
+   "tag": "enc",
+   "dry_ok": true,
+   "main": [
+    {
+     "box": [
+      1,
+      6
+     ],
+     "ok": true,
+     "t": 94.0,
+     "collisions": [],
+     "err": 0
+    },
+    {
+     "box": [
+      2,
+      7
+     ],
+     "ok": true,
+     "t": 94.2,
+     "collisions": [],
+     "err": 0
+    },
+    {
+     "box": [
+      3,
+      8
+     ],
+     "ok": true,
+     "t": 93.6,
+     "collisions": [],
+     "err": 0
+    },
+    {
+     "box": [
+      1,
+      8
+     ],
+     "ok": true,
+     "t": 97.1,
+     "collisions": [],
+     "err": 0
+    }
+   ]
+  },
+  {
+   "tag": "mismatch",
+   "dry_ok": true,
+   "main": [
+    {
+     "box": [
+      1,
+      6
+     ],
+     "ok": true,
+     "t": 94.5,
+     "collisions": [],
+     "err": 0
+    },
+    {
+     "box": [
+      2,
+      7
+     ],
+     "ok": true,
+     "t": 94.9,
+     "collisions": [],
+     "err": 0
+    },
+    {
+     "box": [
+      3,
+      8
+     ],
+     "ok": true,
+     "t": 94.8,
+     "collisions": [],
+     "err": 0
+    },
+    {
+     "box": [
+      1,
+      8
+     ],
+     "ok": true,
+     "t": 97.4,
+     "collisions": [],
+     "err": 0
+    }
+   ]
+  },
+  {
+   "tag": "mismatch_enc",
+   "dry_ok": true,
+   "main": [
+    {
+     "box": [
+      1,
+      6
+     ],
+     "ok": true,
+     "t": 94.6,
+     "collisions": [],
+     "err": 0
+    },
+    {
+     "box": [
+      2,
+      7
+     ],
+     "ok": true,
+     "t": 95.2,
+     "collisions": [],
+     "err": 0
+    },
+    {
+     "box": [
+      3,
+      8
+     ],
+     "ok": true,
+     "t": 94.5,
+     "collisions": [],
+     "err": 0
+    },
+    {
+     "box": [
+      1,
+      8
+     ],
+     "ok": true,
+     "t": 97.1,
+     "collisions": [],
+     "err": 0
+    }
+   ]
+  },
+  {
+   "tag": "noise",
+   "dry_ok": true,
+   "main": [
+    {
+     "box": [
+      1,
+      6
+     ],
+     "ok": true,
+     "t": 94.5,
+     "collisions": [],
+     "err": 0
+    },
+    {
+     "box": [
+      2,
+      7
+     ],
+     "ok": true,
+     "t": 94.8,
+     "collisions": [],
+     "err": 0
+    },
+    {
+     "box": [
+      3,
+      8
+     ],
+     "ok": true,
+     "t": 93.9,
+     "collisions": [],
+     "err": 0
+    },
+    {
+     "box": [
+      1,
+      8
+     ],
+     "ok": true,
+     "t": 97.4,
+     "collisions": [],
+     "err": 0
+    }
+   ]
+  },
+  {
+   "tag": "deadband_enc",
+   "dry_ok": true,
+   "main": [
+    {
+     "box": [
+      1,
+      6
+     ],
+     "ok": true,
+     "t": 105.7,
+     "collisions": [],
+     "err": 0
+    },
+    {
+     "box": [
+      2,
+      7
+     ],
+     "ok": true,
+     "t": 106.1,
+     "collisions": [],
+     "err": 0
+    },
+    {
+     "box": [
+      3,
+      8
+     ],
+     "ok": true,
+     "t": 106.0,
+     "collisions": [],
+     "err": 0
+    },
+    {
+     "box": [
+      1,
+      8
+     ],
+     "ok": true,
+     "t": 109.4,
+     "collisions": [],
+     "err": 0
+    }
+   ]
+  },
+  {
+   "tag": "deadband",
+   "dry_ok": true,
+   "main": [
+    {
+     "box": [
+      1,
+      6
+     ],
+     "ok": true,
+     "t": 98.1,
+     "collisions": [],
+     "err": 0
+    },
+    {
+     "box": [
+      2,
+      7
+     ],
+     "ok": true,
+     "t": 97.9,
+     "collisions": [],
+     "err": 0
+    },
+    {
+     "box": [
+      3,
+      8
+     ],
+     "ok": true,
+     "t": 98.2,
+     "collisions": [],
+     "err": 0
+    },
+    {
+     "box": [
+      1,
+      8
+     ],
+     "ok": true,
+     "t": 101.0,
+     "collisions": [],
+     "err": 0
+    }
+   ]
+  },
+  {
+   "tag": "sharp",
+   "dry_ok": true,
+   "main": [
+    {
+     "box": [
+      1,
+      6
+     ],
+     "ok": true,
+     "t": 94.8,
+     "collisions": [],
+     "err": 0
+    },
+    {
+     "box": [
+      2,
+      7
+     ],
+     "ok": true,
+     "t": 95.4,
+     "collisions": [],
+     "err": 0
+    },
+    {
+     "box": [
+      3,
+      8
+     ],
+     "ok": true,
+     "t": 94.0,
+     "collisions": [],
+     "err": 0
+    },
+    {
+     "box": [
+      1,
+      8
+     ],
+     "ok": true,
+     "t": 97.0,
+     "collisions": [],
+     "err": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,271 @@
+{
+  "units": "mm",
+  "frame": "each prop in its own local frame: origin at the bottom-centre of its footprint (gate: on the pivot axis at floor level), Z up, axes parallel to the arena world frame of sim/arena_spec.py",
+  "props": {
+    "target": {
+      "stl": "stl/target.stl",
+      "step": "step/target.step",
+      "color": [
+        0.69,
+        0.53,
+        0.36
+      ],
+      "size": [
+        340,
+        340,
+        340
+      ],
+      "wall_t": 8,
+      "open_bottom": true,
+      "hole": {
+        "diameter": 220,
+        "face": "-Y (south)",
+        "center_local": [
+          -25,
+          -170,
+          200
+        ]
+      },
+      "world_origin_mm": [
+        2125,
+        1200,
+        0
+      ],
+      "note": "TARGET x 1955..2295, y 1030..1370, h 340 (arena_spec.py), standing ON the grid board over junction (7,4); hole centre in the world = (hole_x 2100, y 1030, hole_z 200). The manual bot shoots from the south: SHOOT_ZONE (2080, -420), due north up column 7 (over clone B's sticker at (7,3) once AUTO has moved clone B)"
+    },
+    "clone_a": {
+      "stl": "stl/clone_a.stl",
+      "step": "step/clone_a.step",
+      "color": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "size": [
+        120,
+        120,
+        120
+      ],
+      "mass_kg": 0.08,
+      "world_origin_mm": [
+        600.0,
+        1800.0,
+        0.0
+      ],
+      "note": "default BOX_ZONE junction (2,6); top carries a white '+' on black (texture, not modelled) so the grid stays continuous once it fills the pit"
+    },
+    "clone_b": {
+      "stl": "stl/clone_b.stl",
+      "step": "step/clone_b.step",
+      "color": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "size": [
+        120,
+        120,
+        120
+      ],
+      "mass_kg": 0.08,
+      "world_origin_mm": [
+        2100.0,
+        900.0,
+        0.0
+      ],
+      "note": "same geometry as clone_a; CLONE_B junction (7,3), 70 mm south of the target's south face, blocks the line of fire until AUTO takes it to the Jedi zone"
+    },
+    "gate": {
+      "stl": "stl/gate.stl",
+      "step": "step/gate.step",
+      "color": [
+        0.69,
+        0.53,
+        0.36
+      ],
+      "panel": [
+        660,
+        12,
+        120
+      ],
+      "panel_z": [
+        5,
+        125
+      ],
+      "bore_diameter": 21,
+      "hub_diameter": 32,
+      "mass_kg": 0.2,
+      "world_origin_mm": [
+        -150.0,
+        1400.0,
+        0.0
+      ],
+      "closed_yaw_deg": 0.0,
+      "open_yaw_deg": 90.0,
+      "latch_deg": 10.0,
+      "joint": {
+        "type": "revolute",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "origin_local_mm": [
+          0,
+          0,
+          0
+        ],
+        "note": "swivels on gate_pole; closed = panel along X (x -480..+180 in the world); +yaw (CCW from above) swings the east half north"
+      },
+      "note": "\u00d832 hub sleeve added around the \u00d821 bore: a bore wider than the 12 mm panel would otherwise split the panel in two"
+    },
+    "gate_pole": {
+      "stl": "stl/gate_pole.stl",
+      "step": "step/gate_pole.step",
+      "color": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "diameter": 20,
+      "height": 500,
+      "world_origin_mm": [
+        -150.0,
+        1400.0,
+        0.0
+      ],
+      "fixed": true
+    },
+    "lane_fence": {
+      "stl": "stl/lane_fence.stl",
+      "step": "step/lane_fence.step",
+      "color": [
+        0.69,
+        0.53,
+        0.36
+      ],
+      "size": [
+        310,
+        10,
+        120
+      ],
+      "world_origin_mm": [
+        -645,
+        1400,
+        0
+      ],
+      "fixed": true,
+      "note": "LANE_FENCE x -800..-490 at y = GATE_HINGE y; 10 mm gap to the gate's west tip"
+    },
+    "ramp": {
+      "stl": "stl/ramp.stl",
+      "step": "step/ramp.step",
+      "color": [
+        0.16,
+        0.2,
+        0.65
+      ],
+      "size": [
+        550,
+        400,
+        40
+      ],
+      "profile": "triangle across Y: y=-200..0 up, 0..200 down, ridge along X",
+      "world_origin_mm": [
+        -475,
+        2650,
+        0
+      ]
+    },
+    "cone": {
+      "stl": "stl/cone.stl",
+      "step": "step/cone.step",
+      "color": [
+        0.94,
+        0.43,
+        0.08
+      ],
+      "base_diameter": 80,
+      "height": 150,
+      "world_origin_mm": [
+        2650,
+        2600,
+        0
+      ],
+      "note": "decorative (east margin)"
+    },
+    "clone_sticker": {
+      "stl": "stl/clone_sticker.stl",
+      "step": "step/clone_sticker.step",
+      "size": [
+        150,
+        150,
+        0.6
+      ],
+      "decal": true,
+      "parts": {
+        "base": {
+          "stl": "stl/clone_sticker_base.stl",
+          "color": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "note": "150 mm black square with 4 square cut-outs (its 30 mm centre square touches the rim only at its corners)"
+        },
+        "squares": {
+          "stl": "stl/clone_sticker_squares.stl",
+          "color": [
+            0.92,
+            0.92,
+            0.92
+          ],
+          "note": "four 30x30 white squares centred at (\u00b130,0),(0,\u00b130), flush with the base"
+        }
+      },
+      "world_origins_mm": [
+        [
+          600.0,
+          1800.0,
+          0.0
+        ],
+        [
+          2100.0,
+          900.0,
+          0.0
+        ]
+      ],
+      "note": "one sticker under each clone block (same junctions)"
+    },
+    "jedi_zone": {
+      "stl": "stl/jedi_zone.stl",
+      "step": "step/jedi_zone.step",
+      "color": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "size": [
+        90,
+        90,
+        0.6
+      ],
+      "decal": true,
+      "world_origin_mm": [
+        1500.0,
+        900.0,
+        0.0
+      ],
+      "note": "JEDI junction (5,3), same row as clone B, 2 columns west; judges may move it"
+    }
+  },
+  "decals": "clone_sticker* and jedi_zone are 0.6 mm thick visual decals lying on z=0..0.6; disable their collision (or drop them 0.6 mm into the floor) so blocks and wheels are not lifted",
+  "removed": [
+    "wall",
+    "pole",
+    "wall_pole",
+    "box (now clone_a)",
+    "old 60x120x240 'gate' (it was clone B)"
+  ],
+  "native": "arena_props.sc (props at local origins, overlapping); arena_layout_world.sc (props moved to their world positions, one sticker under each clone; for checking only)"
+}
