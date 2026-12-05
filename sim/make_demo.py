@@ -77,6 +77,7 @@ card([("SLRC 2016 'Avengers' - winning run, rebuilt", 1.0),
       ("- 2 robots modelled in SolidCraft CAD (STEP / STL)", 0.62),
       ("- Arduino Mega firmware, rebuilt from scratch", 0.62),
       ("- the SAME firmware cores run in Isaac Sim (software-in-the-loop)", 0.62),
+      ("- DC-motor wheel physics; ATMoBOT: line PD + per-wheel encoder speed PI", 0.62),
       ("- manual bot driven by a ground-truth pilot over its Bluetooth protocol", 0.62)], 5.0)
 card([("The task", 1.0),
       ("0. Dry run: ATMoBOT maps the grid, the clone stickers and the Jedi zone", 0.6),

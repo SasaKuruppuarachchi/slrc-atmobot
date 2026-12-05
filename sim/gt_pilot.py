@@ -16,7 +16,11 @@ from dataclasses import dataclass, field
 import arena_spec as A
 
 G = 9.81
-LIFT_PICK, LIFT_CARRY, LIFT_RELEASE = -25, 30, -12
+# The claw head is rigid on the lift arm (as in the CAD), so the block keeps the arm's pitch change since the grasp.
+# Approach the pit with the arm at LIFT_APPROACH (fingers clear of the rim), stop, then lower to the pick angle so the
+# block sits flat over the hole before the claw opens (released at -12 it arrived 13 deg nose-up and wedged).
+LIFT_PICK, LIFT_CARRY, LIFT_APPROACH = -25, 30, -12
+LIFT_RELEASE = LIFT_PICK
 CLAW_OPEN, CLAW_CLOSED = 150, 116   # 116: just past contact on the 120 mm box (no servo stall)
 PIVOT_X, PIVOT_Z, CLAW_L = 0.130, 0.100, 0.120
 MUZZLE_X, MUZZLE_Z, PITCH = 0.060, 0.180, math.radians(12.0)
@@ -264,8 +268,9 @@ class GTPilot:
         yield from self.goto(gx_, A.GATE_HINGE[1] - A.GATE_LEN / 2 - 0.27, tol=0.015)
         self.set_phase("line up on the pit (130 mm hole, 120 mm box: +-2.5 mm, +-1.5 deg)")
         yield from self.aligned_approach(px, py, 0.0, gx, v=0.06, tol=0.003, cross_tol=0.0025,
-                                         yaw_tol=math.radians(1.5), on_lower=[f"L {LIFT_RELEASE}"], tries=8,
+                                         yaw_tol=math.radians(1.5), on_lower=[f"L {LIFT_APPROACH}"], tries=8,
                                          wait_for=lambda pc: pc.auto_state != "PIT_PROBE")
+        yield from self.wait(0.8, [f"L {LIFT_RELEASE}"])           # block level, centred over the hole
         yield from self.wait(1.2, [f"C {CLAW_OPEN}"])
         self.set_phase("box released into the pit")
         yield from self.straight(-0.12)

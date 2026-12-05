@@ -1,0 +1,234 @@
+{
+ "material": "PETG",
+ "density_g_cm3": 1.27,
+ "nozzle_mm": 0.4,
+ "rate_g_per_h": 12,
+ "total_g": 214,
+ "total_h": 18.2,
+ "parts": [
+  {
+   "part": "wheel",
+   "qty": 2,
+   "volume_cm3": 36.53,
+   "grams_each": 27.8,
+   "minutes_each": 139,
+   "size_mm": [
+    61.0,
+    61.0,
+    26.0
+   ],
+   "settings": "outer face (web) on the bed, cup opening up: no supports. 0.2 mm layers, 4 perimeters, 30 % gyroid. The radial M3 grub hole and the rim access hole print horizontal (dia 3.2 / 3.5, fine without support); the M3 nut slides into the trap from the hub face",
+   "stl": "fab/print/wheel.stl"
+  },
+  {
+   "part": "motor_mount",
+   "qty": 2,
+   "volume_cm3": 5.21,
+   "grams_each": 5.0,
+   "minutes_each": 25,
+   "size_mm": [
+    28.4,
+    26.5,
+    18.2
+   ],
+   "settings": "deck face down; the N20 pocket is a 10.4 mm bridge: no supports. 4 perimeters, 40 %; pocket drawn +0.4 on the 10 x 12 datum: test-fit the gearbox first",
+   "stl": "fab/print/motor_mount.stl"
+  },
+  {
+   "part": "caster_cup",
+   "qty": 2,
+   "volume_cm3": 5.53,
+   "grams_each": 5.3,
+   "minutes_each": 26,
+   "size_mm": [
+    37.5,
+    39.2,
+    9.0
+   ],
+   "settings": "top plate on the bed (ring and ears up): no supports. 4 perimeters, 40 %; 5 heat-set inserts",
+   "stl": "fab/print/caster_cup.stl"
+  },
+  {
+   "part": "front_bracket",
+   "qty": 1,
+   "volume_cm3": 23.85,
+   "grams_each": 18.2,
+   "minutes_each": 91,
+   "size_mm": [
+    51.0,
+    80.0,
+    13.0
+   ],
+   "settings": "deck face on the bed, QTR legs and bumper up; support from the bed only under the Sharp pocket (35 x 20 mm, 4 mm tall: the pocket ceiling and the bumper segment in front of it). 3 perimeters, 30 %; 3 heat-set inserts",
+   "stl": "fab/print/front_bracket.stl"
+  },
+  {
+   "part": "skid_dome",
+   "qty": 1,
+   "volume_cm3": 2.19,
+   "grams_each": 2.8,
+   "minutes_each": 14,
+   "size_mm": [
+    20.0,
+    20.0,
+    10.5
+   ],
+   "settings": "flat face on the bed, dome up; 100 % infill (wear part; POM/PTFE optional)",
+   "stl": "fab/print/skid_dome.stl"
+  },
+  {
+   "part": "rear_column",
+   "qty": 2,
+   "volume_cm3": 1.96,
+   "grams_each": 2.5,
+   "minutes_each": 12,
+   "size_mm": [
+    9.0,
+    9.0,
+    36.0
+   ],
+   "settings": "standing, 100 % infill (print both together)",
+   "stl": "fab/print/rear_column.stl"
+  },
+  {
+   "part": "servo_gear",
+   "qty": 1,
+   "volume_cm3": 3.39,
+   "grams_each": 4.3,
+   "minutes_each": 22,
+   "size_mm": [
+    26.0,
+    26.0,
+    10.0
+   ],
+   "settings": "tooth face (y -9) on the bed, boss up: no supports. 0.15 mm layers, 100 % infill, 0.4 nozzle; module 1 involute, 0.06 thinned for backlash",
+   "stl": "fab/print/servo_gear.stl"
+  },
+  {
+   "part": "arm_hub_sector",
+   "qty": 1,
+   "volume_cm3": 25.02,
+   "grams_each": 27.0,
+   "minutes_each": 135,
+   "size_mm": [
+    35.7,
+    35.7,
+    34.0
+   ],
+   "settings": "sector face (y -17) on the bed, hub up: no supports. 0.15 mm layers, 5 perimeters, 60 %; 625ZZ seats 16.0 nominal: test ring first",
+   "stl": "fab/print/arm_hub_sector.stl"
+  },
+  {
+   "part": "sleeve_r",
+   "qty": 1,
+   "volume_cm3": 0.25,
+   "grams_each": 0.3,
+   "minutes_each": 8,
+   "size_mm": [
+    7.0,
+    7.0,
+    14.4
+   ],
+   "settings": "standing, 100 % infill",
+   "stl": "fab/print/sleeve_r.stl"
+  },
+  {
+   "part": "sleeve_l",
+   "qty": 1,
+   "volume_cm3": 0.14,
+   "grams_each": 0.2,
+   "minutes_each": 8,
+   "size_mm": [
+    7.0,
+    7.0,
+    8.0
+   ],
+   "settings": "standing, 100 % infill",
+   "stl": "fab/print/sleeve_l.stl"
+  },
+  {
+   "part": "gripper_head",
+   "qty": 1,
+   "volume_cm3": 39.86,
+   "grams_each": 30.4,
+   "minutes_each": 152,
+   "size_mm": [
+    80.0,
+    46.0,
+    42.0
+   ],
+   "settings": "front face (x 213) on the bed, lugs up: the pinion cavity and servo window are vertical; the rack window is a horizontal tunnel whose ceiling (the rack backing face) bridges 27 mm - slow bridging, fan 100 %. 0.2 mm, 4 perimeters, 30 %; 4 heat-set inserts in the lugs",
+   "stl": "fab/print/gripper_head.stl"
+  },
+  {
+   "part": "rod_end_block",
+   "qty": 2,
+   "volume_cm3": 2.62,
+   "grams_each": 3.3,
+   "minutes_each": 17,
+   "size_mm": [
+    10.0,
+    46.0,
+    6.0
+   ],
+   "settings": "outer face on the bed, 100 %; dia 3.9 holes: press onto the rod ends + a drop of CA",
+   "stl": "fab/print/rod_end_block.stl"
+  },
+  {
+   "part": "stop_sleeve",
+   "qty": 1,
+   "volume_cm3": 0.09,
+   "grams_each": 0.1,
+   "minutes_each": 8,
+   "size_mm": [
+    5.0,
+    5.0,
+    6.0
+   ],
+   "settings": "standing, 100 %; dia 5 x 6, bore printed 2.6: screw it onto the upper M3 drive bolt against the nut (it self-threads and locks); it runs in the left shoulder plate's arc slot = the hard stops",
+   "stl": "fab/print/stop_sleeve.stl"
+  },
+  {
+   "part": "pinion",
+   "qty": 1,
+   "volume_cm3": 2.38,
+   "grams_each": 3.0,
+   "minutes_each": 15,
+   "size_mm": [
+    19.0,
+    19.0,
+    11.5
+   ],
+   "settings": "gear face (x 210) on the bed, hub up: no supports. 0.15 mm layers, 100 %",
+   "stl": "fab/print/pinion.stl"
+  },
+  {
+   "part": "finger",
+   "qty": 2,
+   "volume_cm3": 22.05,
+   "grams_each": 16.8,
+   "minutes_each": 84,
+   "size_mm": [
+    93.9,
+    46.0,
+    16.0
+   ],
+   "settings": "pad outer face on the bed (carriage up, rod bores vertical = good bushings): no supports. 0.2 mm, 4 perimeters, 25 %; ream the dia 4.3 bores with a 4.2 drill if tight",
+   "stl": "fab/print/finger.stl"
+  },
+  {
+   "part": "rack",
+   "qty": 2,
+   "volume_cm3": 2.56,
+   "grams_each": 3.2,
+   "minutes_each": 16,
+   "size_mm": [
+    84.0,
+    6.2,
+    6.0
+   ],
+   "settings": "front face (x 210) on the bed: teeth are vertical prisms, no supports. 0.15 mm layers, 100 %",
+   "stl": "fab/print/rack.stl"
+  }
+ ]
+}

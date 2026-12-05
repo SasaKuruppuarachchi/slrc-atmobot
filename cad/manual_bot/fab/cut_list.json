@@ -1,0 +1,115 @@
+{
+ "material": "4 mm clear cast acrylic (PMMA)",
+ "sheet_mm": [
+  600.0,
+  298.0
+ ],
+ "total_cut_mm": 7430,
+ "total_area_cm2": 899.0,
+ "plates": [
+  {
+   "part": "lower_deck",
+   "qty": 1,
+   "size_mm": [
+    260.0,
+    170.0
+   ],
+   "area_cm2": 347.0,
+   "cut_length_mm": 2195,
+   "holes": 22,
+   "note": "4 mm: 4 motor clamps (slots for the coaxial motors), cheeks, side walls, battery, 2 x L298N, fuse",
+   "dxf": "fab/dxf/lower_deck.dxf"
+  },
+  {
+   "part": "upper_deck",
+   "qty": 1,
+   "size_mm": [
+    260.0,
+    170.0
+   ],
+   "area_cm2": 375.0,
+   "cut_length_mm": 1862,
+   "holes": 12,
+   "note": "4 mm: launcher plates, Arduino Mega + HC-05, D4184 + SR560, XL4015, rocker switch; front notch for the claw arm, cheeks and lift servo",
+   "dxf": "fab/dxf/upper_deck.dxf"
+  },
+  {
+   "part": "cheek_l",
+   "qty": 1,
+   "size_mm": [
+    62.0,
+    80.0
+   ],
+   "area_cm2": 30.0,
+   "cut_length_mm": 474,
+   "holes": 1,
+   "note": "left claw cheek: stationary M5 pivot bolt, arc slot = lift hard stops (-33 / +38 deg)",
+   "dxf": "fab/dxf/cheek_l.dxf"
+  },
+  {
+   "part": "cheek_r",
+   "qty": 1,
+   "size_mm": [
+    85.0,
+    80.0
+   ],
+   "area_cm2": 30.8,
+   "cut_length_mm": 623,
+   "holes": 4,
+   "note": "right claw cheek: MG996R lift servo through the window, flange on the outer face (4 x M3)",
+   "dxf": "fab/dxf/cheek_r.dxf"
+  },
+  {
+   "part": "side_wall",
+   "qty": 2,
+   "size_mm": [
+    68.0,
+    59.0
+   ],
+   "area_cm2": 20.6,
+   "cut_length_mm": 476,
+   "holes": 0,
+   "note": "side walls between the decks (identical): tab-and-slot + M3 T-slots, cable window",
+   "dxf": "fab/dxf/side_wall.dxf"
+  },
+  {
+   "part": "launcher_plate",
+   "qty": 2,
+   "size_mm": [
+    86.1,
+    43.2
+   ],
+   "area_cm2": 23.6,
+   "cut_length_mm": 358,
+   "holes": 0,
+   "note": "launcher plates (identical): carry the breech block on the sloped top edge (tabs + M3 T-slot), tabs + T-slot into the upper deck",
+   "dxf": "fab/dxf/launcher_plate.dxf"
+  },
+  {
+   "part": "arm_plate_l",
+   "qty": 1,
+   "size_mm": [
+    68.6,
+    32.0
+   ],
+   "area_cm2": 13.5,
+   "cut_length_mm": 308,
+   "holes": 10,
+   "note": "left arm plate: carries the printed 625ZZ hub (2 x M3) and the stop pin",
+   "dxf": "fab/dxf/arm_plate_l.dxf"
+  },
+  {
+   "part": "arm_plate_r",
+   "qty": 1,
+   "size_mm": [
+    68.6,
+    32.0
+   ],
+   "area_cm2": 14.3,
+   "cut_length_mm": 300,
+   "holes": 11,
+   "note": "right arm plate: bolted to the lift MG996R aluminium disc horn (4 x M3, PCD 14)",
+   "dxf": "fab/dxf/arm_plate_r.dxf"
+  }
+ ]
+}

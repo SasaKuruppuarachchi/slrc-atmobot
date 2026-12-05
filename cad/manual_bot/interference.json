@@ -1,0 +1,120 @@
+{
+ "note": "SolidCraft inspect.interference on the assembled MANUAL bot; 'intended' = threads, press fits, self-tapping screws in pilot holes and the ball squeezed by the flywheels; 'residual' = real overlaps (should be empty)",
+ "poses": {
+  "home": {
+   "bodies_checked": 351,
+   "pairs": 93,
+   "unchecked": [],
+   "intended": 93,
+   "residual": [],
+   "intended_by_reason": {
+    "M2 self-tapping rack pin into the carriage": 2,
+    "M2 self-tapping screws into their pilots (pod caps, SG90 bracket)": 6,
+    "M3 face screws into the tapped 25GA-370 gearbox face": 8,
+    "dia 4 rods pressed into dia 3.9 holes (head cheeks, rod end blocks)": 8,
+    "feeder pin self-taps into the SG90 horn hole": 1,
+    "flywheel hub pressed on the dia 2 shaft": 2,
+    "grub screw in its captive nut": 4,
+    "horn screw into the MG996R spline": 4,
+    "screw in its nut / washer / other fastener": 57,
+    "screw threads into a standoff / self-taps into the printed stop sleeve": 1
+   }
+  },
+  "psi-33_gap103": {
+   "bodies_checked": 351,
+   "pairs": 93,
+   "unchecked": [],
+   "intended": 93,
+   "residual": [],
+   "intended_by_reason": {
+    "M2 self-tapping rack pin into the carriage": 2,
+    "M2 self-tapping screws into their pilots (pod caps, SG90 bracket)": 6,
+    "M3 face screws into the tapped 25GA-370 gearbox face": 8,
+    "dia 4 rods pressed into dia 3.9 holes (head cheeks, rod end blocks)": 8,
+    "feeder pin self-taps into the SG90 horn hole": 1,
+    "flywheel hub pressed on the dia 2 shaft": 2,
+    "grub screw in its captive nut": 4,
+    "horn screw into the MG996R spline": 4,
+    "screw in its nut / washer / other fastener": 57,
+    "screw threads into a standoff / self-taps into the printed stop sleeve": 1
+   }
+  },
+  "psi-33_gap157": {
+   "bodies_checked": 351,
+   "pairs": 93,
+   "unchecked": [],
+   "intended": 93,
+   "residual": [],
+   "intended_by_reason": {
+    "M2 self-tapping rack pin into the carriage": 2,
+    "M2 self-tapping screws into their pilots (pod caps, SG90 bracket)": 6,
+    "M3 face screws into the tapped 25GA-370 gearbox face": 8,
+    "dia 4 rods pressed into dia 3.9 holes (head cheeks, rod end blocks)": 8,
+    "feeder pin self-taps into the SG90 horn hole": 1,
+    "flywheel hub pressed on the dia 2 shaft": 2,
+    "grub screw in its captive nut": 4,
+    "horn screw into the MG996R spline": 4,
+    "screw in its nut / washer / other fastener": 57,
+    "screw threads into a standoff / self-taps into the printed stop sleeve": 1
+   }
+  },
+  "psi+38_gap103": {
+   "bodies_checked": 351,
+   "pairs": 93,
+   "unchecked": [],
+   "intended": 93,
+   "residual": [],
+   "intended_by_reason": {
+    "M2 self-tapping rack pin into the carriage": 2,
+    "M2 self-tapping screws into their pilots (pod caps, SG90 bracket)": 6,
+    "M3 face screws into the tapped 25GA-370 gearbox face": 8,
+    "dia 4 rods pressed into dia 3.9 holes (head cheeks, rod end blocks)": 8,
+    "feeder pin self-taps into the SG90 horn hole": 1,
+    "flywheel hub pressed on the dia 2 shaft": 2,
+    "grub screw in its captive nut": 4,
+    "horn screw into the MG996R spline": 4,
+    "screw in its nut / washer / other fastener": 57,
+    "screw threads into a standoff / self-taps into the printed stop sleeve": 1
+   }
+  },
+  "psi+38_gap157": {
+   "bodies_checked": 351,
+   "pairs": 93,
+   "unchecked": [],
+   "intended": 93,
+   "residual": [],
+   "intended_by_reason": {
+    "M2 self-tapping rack pin into the carriage": 2,
+    "M2 self-tapping screws into their pilots (pod caps, SG90 bracket)": 6,
+    "M3 face screws into the tapped 25GA-370 gearbox face": 8,
+    "dia 4 rods pressed into dia 3.9 holes (head cheeks, rod end blocks)": 8,
+    "feeder pin self-taps into the SG90 horn hole": 1,
+    "flywheel hub pressed on the dia 2 shaft": 2,
+    "grub screw in its captive nut": 4,
+    "horn screw into the MG996R spline": 4,
+    "screw in its nut / washer / other fastener": 57,
+    "screw threads into a standoff / self-taps into the printed stop sleeve": 1
+   }
+  },
+  "feed_push": {
+   "bodies_checked": 351,
+   "pairs": 97,
+   "unchecked": [],
+   "intended": 97,
+   "residual": [],
+   "intended_by_reason": {
+    "M2 self-tapping rack pin into the carriage": 2,
+    "M2 self-tapping screws into their pilots (pod caps, SG90 bracket)": 6,
+    "M3 face screws into the tapped 25GA-370 gearbox face": 8,
+    "ball squeezed by the flywheel O-ring tyres": 4,
+    "dia 4 rods pressed into dia 3.9 holes (head cheeks, rod end blocks)": 8,
+    "feeder pin self-taps into the SG90 horn hole": 1,
+    "flywheel hub pressed on the dia 2 shaft": 2,
+    "grub screw in its captive nut": 4,
+    "horn screw into the MG996R spline": 4,
+    "screw in its nut / washer / other fastener": 57,
+    "screw threads into a standoff / self-taps into the printed stop sleeve": 1
+   }
+  }
+ }
+}

@@ -73,99 +73,158 @@ def robot_common(d):
 print("AUTO")
 d = os.path.join(CAD, "auto_bot")
 m = robot_common(d)
-wheel(os.path.join(d, "stl/wheel_l.stl"), 0, 75, 33, 33, 26)
-wheel(os.path.join(d, "stl/wheel_r.stl"), 0, -75, 33, 33, 26)
+# wheels: O-ring tread radius 33 touching z=0 at (0, +-75, 33); printed rim 26 wide (y 62..88)
+for side, cy in (("l", 75.0), ("r", -75.0)):
+    vs = verts(os.path.join(d, f"stl/parts/wheel_{side}__tyre.stl"))
+    check(f"wheel_{side} tyre radius", max(math.hypot(v[0], v[2] - 33) for v in vs), 33.0, 0.05)
+    check(f"wheel_{side} bottom z", min(v[2] for v in vs), 0.0, 0.05)
+    tread = [v for v in vs if math.hypot(v[0], v[2] - 33) > 32.5]
+    check(f"wheel_{side} tread centre y", (min(v[1] for v in tread) + max(v[1] for v in tread)) / 2, cy, 0.05)
+    rim = verts(os.path.join(d, f"stl/parts/wheel_{side}__petg.stl"))
+    check(f"wheel_{side} rim width (SPEC 26)", max(v[1] for v in rim) - min(v[1] for v in rim), 26.0, 0.01)
+    check(f"wheel_{side} rim centre y", (max(v[1] for v in rim) + min(v[1] for v in rim)) / 2, cy, 0.01)
 ch = verts(os.path.join(d, "stl/chassis.stl"))
-# two rear 1" (25.4 mm) ball casters at (-65, ±45), balls touching the floor (build-photo revision)
-for CB in ((-65.0, 45.0, 12.7), (-65.0, -45.0, 12.7)):
-    caster = [v for v in ch if abs(v[0] - CB[0]) < 14 and abs(v[1] - CB[1]) < 14 and v[2] < 11.9]
+# two rear 1" (25.4 mm) ball casters at (-85, +-45), balls touching the floor (white POM balls)
+white = verts(os.path.join(d, "stl/parts/chassis__white.stl"))
+for CB in ((-85.0, 45.0, 12.7), (-85.0, -45.0, 12.7)):
+    caster = [v for v in white if abs(v[0] - CB[0]) < 14 and abs(v[1] - CB[1]) < 14]
     tag = f"caster y={CB[1]:+.0f}"
     check(f"{tag} ball bottom z", min(v[2] for v in caster), 0.0, 0.05)
-    check(f"{tag} ball radius (Ø25.4/2)", max(math.dist(v, CB) for v in caster), 12.7, 0.02)
+    check(f"{tag} ball radius (dia 25.4/2)", max(math.dist(v, CB) for v in caster), 12.7, 0.02)
     check(f"{tag} ball centre x", (min(v[0] for v in caster) + max(v[0] for v in caster)) / 2, CB[0], 0.05)
     check(f"{tag} ball centre y", (min(v[1] for v in caster) + max(v[1] for v in caster)) / 2, CB[1], 0.05)
-centre = [v for v in ch if abs(v[0] + 65) < 12 and abs(v[1]) < 12 and v[2] < 15]
-check("no centre caster any more (vertices near (-65,0) below z 15)", float(len(centre)), 0.0, 0)
-# front PTFE skid: Ø20 half-dome, lowest point z=3 at x=+70, y=0
-SK = (70.0, 0.0, 13.0)
+# front skid: dia 20 dome (centre z 12.5, trimmed at z 13), lowest point z=2.5 at x=+60, y=0
+SK = (60.0, 0.0, 12.5)
 skid = [v for v in ch if abs(v[0] - SK[0]) < 11 and abs(v[1]) < 11 and v[2] < 12.99]
 low = min(skid, key=lambda v: v[2])
-check("skid lowest point z", low[2], 3.0, 0.05)
-check("skid lowest point x", low[0], 70.0, 0.5)
-check("skid dome radius (Ø20/2)", max(math.dist(v, SK) for v in skid), 10.0, 0.02)
-qtrb = [v for v in ch if v[0] > 78 and 6.99 < v[2] < 10.61 and 12 < abs(v[1]) < 38]  # |y|>12 skips the dome
-check("skid clear of QTR board (gap > 0)", float(min(v[0] for v in qtrb) - max(v[0] for v in skid) > 0.5), 1.0, 0)
-qtr = [v for v in ch if 83 <= v[0] <= 87 and v[2] < 7.5]
+check("skid lowest point z", low[2], 2.5, 0.05)
+check("skid lowest point x", low[0], 60.0, 0.5)
+check("skid dome radius (dia 20/2)", max(math.dist(v, SK) for v in skid), 10.0, 0.02)
+qtr = [v for v in ch if 83 <= v[0] <= 87 and v[2] < 6.6 and abs(v[1]) < 36]
 check("QTR sensor face z", min(v[2] for v in qtr), 5.0, 0.001)
 check("QTR sensor centre x", (min(v[0] for v in qtr) + max(v[0] for v in qtr)) / 2, 85.0, 0.001)
 check("QTR outer sensor centre y", (max(v[1] for v in qtr) - min(v[1] for v in qtr)) / 2 - 2.9 / 2, 33.3375, 0.001)
-check("HC-SR04 front face x", max(v[0] for v in ch), 105.0, 0.001)
-us = [v for v in ch if v[0] > 100 and v[2] > 31]          # the Sharp sensor sits below z 30
+us = [v for v in ch if v[0] > 80 and v[2] > 31]
+check("HC-SR04 front face x", max(v[0] for v in us), 85.0, 0.001)
+bump = [v for v in verts(os.path.join(d, "stl/parts/chassis__petg.stl")) if v[0] > 86]
+check("bumper front face x (ahead of the QTR board)", max(v[0] for v in bump), 91.0, 0.001)
+check("bumper bottom z", min(v[2] for v in bump), 7.0, 0.001)
+check("QTR board front edge behind the bumper", float(max(v[0] for v in ch if v[2] < 8.4 and abs(v[1]) < 37.6 and v[0] < 90) < 89.0), 1.0, 0)
 check("HC-SR04 centre z", (min(v[2] for v in us) + max(v[2] for v in us)) / 2, 40.0, 0.01)
 check("HC-SR04 transducer y", (max(v[1] for v in us) - min(v[1] for v in us)) / 2 - 8, 13.0, 0.05)
-lower = [v for v in ch if 63 < abs(v[1]) <= 65.001 and 19.9 < v[2] < 23.1 and v[0] < -75]
-check("lower deck bottom z", min(v[2] for v in lower), 20.0, 0.001)
-check("deck rear edge x", min(v[0] for v in ch if (19.9 < v[2] < 23.1 or 59.9 < v[2] < 63.1) and 63 < abs(v[1]) <= 65.001),
-      -80.0, 0.001)
-check("deck front edge x", max(v[0] for v in ch if (19.9 < v[2] < 23.1 or 59.9 < v[2] < 63.1) and 63 < abs(v[1]) <= 65.001),
-      100.0, 0.001)
-check("upper deck bottom z", min(v[2] for v in ch if 59.9 < v[2] < 63.1 and abs(v[1]) > 64.9), 60.0, 0.001)
-arm = verts(os.path.join(d, "stl/arm.stl"))
-pin = [v for v in arm if -21.5 < v[1] < -21.4 and v[0] < 80]   # inner face of the idler pin (coaxial with the pivot)
-check("shoulder pivot x (idler pin centre)", (min(v[0] for v in pin) + max(v[0] for v in pin)) / 2, 70.0, 0.01)
-check("shoulder pivot z (idler pin centre)", (min(v[2] for v in pin) + max(v[2] for v in pin)) / 2, 85.0, 0.01)
-sector = [v for v in arm if 21.4 < v[1] < 21.5 and v[0] < 80]   # inner face of the gear sector + teeth
-check("arm gear sector tip radius about pivot", max(math.hypot(v[0] - 70, v[2] - 85) for v in sector), 19.54, 0.05)
-gear = [v for v in ch if 23.95 < v[1] < 24.05 and 25 < v[0] < 55 and 70 < v[2] < 100]  # gear outer face
-check("servo spur gear centre x", (min(v[0] for v in gear) + max(v[0] for v in gear)) / 2, 40.0, 0.3)
-check("gear centre distance = 12 + 18 pitch radii", 70.0 - (min(v[0] for v in gear) + max(v[0] for v in gear)) / 2,
-      30.0, 0.3)
-sharp = [v for v in ch if v[0] > 91 and v[2] < 30.5 and abs(v[1]) < 15 and v[2] > 16]
-check("Sharp GP2Y0A41 face x", max(v[0] for v in sharp), 105.0, 0.001)
-check("Sharp centre z", (min(v[2] for v in sharp) + max(v[2] for v in sharp)) / 2, 23.5, 0.01)
-check("Sharp below HC-SR04 transducers (gap > 0)", float(min(v[2] for v in us) - max(v[2] for v in sharp) > 0.5), 1.0, 0)
+sharp = [v for v in verts(os.path.join(d, "stl/parts/chassis__black.stl")) if v[0] > 80 and 15 < v[2] < 31 and abs(v[1] + 27.5) < 16]
+check("Sharp GP2Y0A41 face x", max(v[0] for v in sharp), 85.0, 0.001)
+check("Sharp centre z", (min(v[2] for v in sharp) + max(v[2] for v in sharp)) / 2, 23.0, 0.01)
+check("Sharp centre y", (min(v[1] for v in sharp) + max(v[1] for v in sharp)) / 2, -27.5, 0.01)
+check("Sharp below the HC-SR04 transducers (gap > 0)", float(min(v[2] for v in us) - max(v[2] for v in sharp) > 0.5), 1.0, 0)
+acr = verts(os.path.join(d, "stl/parts/chassis__acrylic.stl"))
+low_d = [v for v in acr if v[0] < -95 and abs(v[1]) < 27 and v[2] < 30]
+check("lower deck bottom z", min(v[2] for v in low_d), 20.0, 0.001)
+check("lower deck thickness (4 mm perspex)", max(v[2] for v in low_d) - min(v[2] for v in low_d), 4.0, 0.001)
+up_d = [v for v in acr if v[0] < -95 and 55 < v[2] < 70]
+check("upper deck bottom z", min(v[2] for v in up_d), 60.0, 0.001)
+check("upper deck thickness (4 mm perspex)", max(v[2] for v in up_d) - min(v[2] for v in up_d), 4.0, 0.001)
+decks = [v for v in acr if (19.9 < v[2] < 24.1 or 59.9 < v[2] < 64.1)]
+check("deck rear edge x", min(v[0] for v in decks), -100.0, 0.001)
+check("deck front edge x", max(v[0] for v in decks), 80.0, 0.001)
+check("deck half width y", max(abs(v[1]) for v in decks), 65.0, 0.001)
+brg = [v for v in verts(os.path.join(d, "stl/parts/arm__steel.stl")) if 12 <= abs(v[1]) <= 17 and
+       math.hypot(v[0] - 50, v[2] - 85) > 7.9 and v[0] < 70]
+check("shoulder pivot x (625ZZ outer race centre)", (min(v[0] for v in brg) + max(v[0] for v in brg)) / 2, 50.0, 0.02)
+check("shoulder pivot z (625ZZ outer race centre)", (min(v[2] for v in brg) + max(v[2] for v in brg)) / 2, 85.0, 0.02)
+sector = [v for v in verts(os.path.join(d, "stl/parts/arm__petg.stl")) if -17.01 <= v[1] <= -8.99 and v[0] < 80]
+check("arm gear sector tip radius about the pivot (18 + 1)", max(math.hypot(v[0] - 50, v[2] - 85) for v in sector),
+      19.0, 0.05)
+gear = [v for v in verts(os.path.join(d, "stl/parts/chassis__petg.stl")) if -17.01 <= v[1] <= -8.99 and 0 < v[0] < 40
+        and 60 < v[2] < 110]
+gcx = (min(v[0] for v in gear) + max(v[0] for v in gear)) / 2
+check("servo spur gear centre x (MG996R shaft)", gcx, 20.0, 0.05)
+check("servo gear tip radius (12 + 1)", (max(v[0] for v in gear) - min(v[0] for v in gear)) / 2, 13.0, 0.05)
+check("gear centre distance = 12 + 18 pitch radii", 50.0 - gcx, 30.0, 0.05)
 fl, fr = verts(os.path.join(d, "stl/finger_l.stl")), verts(os.path.join(d, "stl/finger_r.stl"))
-padl = [v for v in fl if v[0] >= 209.99 and v[1] <= 74.001]
-check("gripper pad gap (home)", min(v[1] for v in padl) - max(v[1] for v in fr if v[0] >= 209.99 and v[1] >= -74.001), 140.0, 0.001)
-gx = (min(v[0] for v in padl) + max(v[0] for v in padl)) / 2
-gz = (min(v[2] for v in padl) + max(v[2] for v in padl)) / 2
-check("arm length pivot->grip centre", math.hypot(gx - 70, gz - 85), 180.0, 0.01)
-check("pad length", max(v[0] for v in padl) - min(v[0] for v in padl), 80.0, 0.001)
+padl = [v for v in fl if v[0] >= 190.49]
+padr = [v for v in fr if v[0] >= 190.49]
+check("gripper pad gap (home)", min(v[1] for v in padl) - max(v[1] for v in padr), 140.0, 0.001)
+face = [v for v in fl if abs(v[1] - min(u[1] for u in padl)) < 0.01 and v[0] >= 189.9]   # inner gripping face
+gx = (min(v[0] for v in face) + max(v[0] for v in face)) / 2
+gz = (min(v[2] for v in face) + max(v[2] for v in face)) / 2
+check("arm length pivot->grip centre", math.hypot(gx - 50, gz - 85), 180.0, 0.05)
+check("grip centre x at home", gx, 230.0, 0.05)
+check("pad length (gripping face)", max(v[0] for v in face) - min(v[0] for v in face), 80.0, 0.001)
 check("pad height", max(v[2] for v in padl) - min(v[2] for v in padl), 40.0, 0.001)
+check("pad thickness", max(v[1] for v in padl) - min(v[1] for v in padl), 4.0, 0.001)
 j = m["joints"]
-check("manifest shoulder x", j["shoulder"]["origin_mm"][0], 70, 0)
+check("manifest shoulder x", j["shoulder"]["origin_mm"][0], 50, 0)
 check("manifest shoulder z", j["shoulder"]["origin_mm"][2], 85, 0)
+check("manifest wheel_l centre y", j["wheel_l_joint"]["origin_mm"][1], 75, 0)
+check("manifest wheel_r centre y", j["wheel_r_joint"]["origin_mm"][1], -75, 0)
+check("manifest axle z", j["wheel_l_joint"]["origin_mm"][2], 33, 0)
+print("  (fabrication, mechanism and firmware checks of the AUTO bot: python3 cad/tools/verify_auto.py)")
 
 print("MANUAL")
 d = os.path.join(CAD, "manual_bot")
 m = robot_common(d)
+# wheels: O-ring tread radius 42.5 touching z=0 at (+-80, +-100, 42.5); printed rim 35 wide (y 82.5..117.5)
 for w, (x, y) in {"fl": (80, 100), "fr": (80, -100), "rl": (-80, 100), "rr": (-80, -100)}.items():
-    wheel(os.path.join(d, f"stl/wheel_{w}.stl"), x, y, 42.5, 42.5, 35)
-ch = verts(os.path.join(d, "stl/chassis.stl"))
-lower = [v for v in ch if abs(v[1]) <= 85.001 and 39.9 < v[2] < 43.1 and v[0] > 100]
+    vs = verts(os.path.join(d, f"stl/parts/wheel_{w}__tyre.stl"))
+    check(f"wheel_{w} tyre radius", max(math.hypot(v[0] - x, v[2] - 42.5) for v in vs), 42.5, 0.05)
+    check(f"wheel_{w} bottom z", min(v[2] for v in vs), 0.0, 0.05)
+    tread = [v for v in vs if math.hypot(v[0] - x, v[2] - 42.5) > 42.0]
+    check(f"wheel_{w} tread centre y", (min(v[1] for v in tread) + max(v[1] for v in tread)) / 2, y, 0.05)
+    rim = verts(os.path.join(d, f"stl/parts/wheel_{w}__petg.stl"))
+    check(f"wheel_{w} rim width (SPEC 35)", max(v[1] for v in rim) - min(v[1] for v in rim), 35.0, 0.01)
+    check(f"wheel_{w} rim centre y", (max(v[1] for v in rim) + min(v[1] for v in rim)) / 2, y, 0.01)
+    check(f"wheel_{w} rim centre x", (max(v[0] for v in rim) + min(v[0] for v in rim)) / 2, x, 0.05)
+acr = verts(os.path.join(d, "stl/parts/chassis__acrylic.stl"))
+lower = [v for v in acr if 39.9 < v[2] < 44.1 and abs(v[1]) <= 85.001]
 check("lower deck bottom z", min(v[2] for v in lower), 40.0, 0.001)
+check("lower deck thickness (4 mm perspex)", max(v[2] for v in lower if v[0] < -125) - 40.0, 4.0, 0.001)
 check("lower deck front x", max(v[0] for v in lower), 130.0, 0.001)
-upper = [v for v in ch if 60 < abs(v[1]) <= 85.001 and 94.9 < v[2] < 98.1 and v[0] < -125]
+check("lower deck rear x", min(v[0] for v in lower), -130.0, 0.001)
+check("lower deck half width y", max(abs(v[1]) for v in lower), 85.0, 0.001)
+upper = [v for v in acr if 94.9 < v[2] < 99.1 and v[0] < -125]
 check("upper deck bottom z", min(v[2] for v in upper), 95.0, 0.001)
+check("upper deck thickness (4 mm perspex)", max(v[2] for v in upper) - min(v[2] for v in upper), 4.0, 0.001)
+updeck = [v for v in acr if 94.9 < v[2] < 99.1 and abs(v[1]) > 70]
+check("upper deck front x", max(v[0] for v in updeck), 130.0, 0.001)
+check("upper deck half width y", max(abs(v[1]) for v in updeck), 85.0, 0.001)
 a = math.radians(12)
 dvec = (math.cos(a), 0, math.sin(a))
 M = (60.0, 0.0, 180.0)
-face = [v for v in ch if abs(sum((v[k] - M[k]) * dvec[k] for k in range(3))) < 0.01 and math.dist(v, M) < 30]
+tube = verts(os.path.join(d, "stl/parts/chassis__tube.stl"))
+face = [v for v in tube if abs(sum((v[k] - M[k]) * dvec[k] for k in range(3))) < 0.01 and math.dist(v, M) < 30]
 check("muzzle centre x", (min(v[0] for v in face) + max(v[0] for v in face)) / 2, 60.0, 0.05)
 check("muzzle centre z", (min(v[2] for v in face) + max(v[2] for v in face)) / 2, 180.0, 0.05)
-check("muzzle outer radius", max(math.dist(v, M) for v in face), 25.0, 0.05)
-arm = verts(os.path.join(d, "stl/claw_arm.stl"))
-horn = [v for v in arm if 21.4 < v[1] < 24.05 and v[0] < 143]
-check("claw pivot x (horn centre)", (min(v[0] for v in horn) + max(v[0] for v in horn)) / 2, 130.0, 0.01)
-check("claw pivot z (horn centre)", (min(v[2] for v in horn) + max(v[2] for v in horn)) / 2, 100.0, 0.01)
+check("muzzle outer radius (dia 50)", max(math.dist(v, M) for v in face), 25.0, 0.05)
+check("barrel bore radius at the muzzle (>= 20.5 for the dia 40 ball)", float(min(math.dist(v, M) for v in face) >= 20.5),
+      1.0, 0)
+Bp = (60.0 - 86.0 * dvec[0], 0.0, 180.0 - 86.0 * dvec[2])          # rear end of the 86 mm barrel tube
+rear = [v for v in tube if abs(sum((v[k] - Bp[k]) * dvec[k] for k in range(3))) < 0.01 and math.dist(v, Bp) < 30]
+rc = ((min(v[0] for v in rear) + max(v[0] for v in rear)) / 2, (min(v[2] for v in rear) + max(v[2] for v in rear)) / 2)
+check("barrel pitch (deg, tube axis)", math.degrees(math.atan2(180.0 - rc[1], 60.0 - rc[0])), 12.0, 0.05)
+brg = [v for v in verts(os.path.join(d, "stl/parts/claw_arm__steel.stl")) if 21.99 <= v[1] <= 27.01 and
+       7.9 < math.hypot(v[0] - 130, v[2] - 100) < 8.1]
+check("claw pivot x (625ZZ outer race centre)", (min(v[0] for v in brg) + max(v[0] for v in brg)) / 2, 130.0, 0.02)
+check("claw pivot z (625ZZ outer race centre)", (min(v[2] for v in brg) + max(v[2] for v in brg)) / 2, 100.0, 0.02)
 fl, fr = verts(os.path.join(d, "stl/claw_finger_l.stl")), verts(os.path.join(d, "stl/claw_finger_r.stl"))
-padl = [v for v in fl if v[0] >= 214.99 and v[1] <= 79.001]
-check("claw pad gap (home)", min(v[1] for v in padl) - max(v[1] for v in fr if v[0] >= 214.99 and v[1] >= -79.001), 150.0, 0.001)
-gx = (min(v[0] for v in padl) + max(v[0] for v in padl)) / 2
-gz = (min(v[2] for v in padl) + max(v[2] for v in padl)) / 2
-check("claw length pivot->grip centre", math.hypot(gx - 130, gz - 100), 120.0, 0.01)
-check("claw pad length", max(v[0] for v in padl) - min(v[0] for v in padl), 70.0, 0.001)
+padl = [v for v in fl if v[0] >= 215.49]
+padr = [v for v in fr if v[0] >= 215.49]
+check("claw pad gap (home)", min(v[1] for v in padl) - max(v[1] for v in padr), 150.0, 0.001)
+face = [v for v in fl if abs(v[1] - min(u[1] for u in padl)) < 0.01 and v[0] >= 214.4]   # inner gripping face
+gx = (min(v[0] for v in face) + max(v[0] for v in face)) / 2
+gz = (min(v[2] for v in face) + max(v[2] for v in face)) / 2
+check("claw length pivot->grip centre", math.hypot(gx - 130, gz - 100), 120.0, 0.05)
+check("claw pad length (gripping face)", max(v[0] for v in face) - 215.0, 70.0, 0.001)
 check("claw pad height", max(v[2] for v in padl) - min(v[2] for v in padl), 50.0, 0.001)
+check("claw pad thickness", max(v[1] for v in padl) - min(v[1] for v in padl), 4.0, 0.001)
+j = m["joints"]
+check("manifest claw_lift x", j["claw_lift"]["origin_mm"][0], 130, 0)
+check("manifest claw_lift z", j["claw_lift"]["origin_mm"][2], 100, 0)
+for w, (x, y) in {"fl": (80, 100), "fr": (80, -100), "rl": (-80, 100), "rr": (-80, -100)}.items():
+    o = j[f"wheel_{w}_joint"]["origin_mm"]
+    check(f"manifest wheel_{w} centre", math.dist(o, (x, y, 42.5)), 0.0, 0)
+print("  (fabrication, mechanism, firmware, interference and COM checks of the MANUAL bot: "
+      "python3 cad/tools/verify_manual.py)")
 
 print("ARENA")
 d = os.path.join(CAD, "arena")

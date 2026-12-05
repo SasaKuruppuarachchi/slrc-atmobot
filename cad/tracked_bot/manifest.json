@@ -1,0 +1,1759 @@
+{
+ "robot": "TRACKED (2016 rough-terrain mini tracked robot, rebuilt 2026: Pololu 30T tracks, staggered coaxial N20 drives, front gripper)",
+ "units": "mm",
+ "frame": "robot frame: origin on the ground midway between the two tracks, +X forward, +Y left, +Z up",
+ "mesh_convention": "every STL is in the robot frame at the build pose (arm level, gap 58); in a URDF/USD give each child link a visual origin of -(joint origin_mm)",
+ "links": {
+  "chassis": {
+   "stl": "stl/chassis.stl",
+   "step": "step/chassis.step",
+   "color": [
+    0.588,
+    0.596,
+    0.62
+   ],
+   "visual_parts": {
+    "acrylic": {
+     "stl": "stl/parts/chassis__acrylic.stl",
+     "color": [
+      0.839,
+      0.886,
+      0.91
+     ],
+     "opacity": 0.62
+    },
+    "steel": {
+     "stl": "stl/parts/chassis__steel.stl",
+     "color": [
+      0.588,
+      0.596,
+      0.62
+     ]
+    },
+    "nylon": {
+     "stl": "stl/parts/chassis__nylon.stl",
+     "color": [
+      0.882,
+      0.871,
+      0.804
+     ]
+    },
+    "metal": {
+     "stl": "stl/parts/chassis__metal.stl",
+     "color": [
+      0.753,
+      0.761,
+      0.776
+     ]
+    },
+    "black": {
+     "stl": "stl/parts/chassis__black.stl",
+     "color": [
+      0.086,
+      0.086,
+      0.094
+     ]
+    },
+    "pcb_green": {
+     "stl": "stl/parts/chassis__pcb_green.stl",
+     "color": [
+      0.078,
+      0.431,
+      0.235
+     ]
+    },
+    "white": {
+     "stl": "stl/parts/chassis__white.stl",
+     "color": [
+      0.961,
+      0.961,
+      0.941
+     ]
+    },
+    "petg": {
+     "stl": "stl/parts/chassis__petg.stl",
+     "color": [
+      0.98,
+      0.549,
+      0.118
+     ]
+    },
+    "battery": {
+     "stl": "stl/parts/chassis__battery.stl",
+     "color": [
+      0.157,
+      0.235,
+      0.471
+     ]
+    },
+    "purple": {
+     "stl": "stl/parts/chassis__purple.stl",
+     "color": [
+      0.353,
+      0.196,
+      0.588
+     ]
+    },
+    "pcb_blue": {
+     "stl": "stl/parts/chassis__pcb_blue.stl",
+     "color": [
+      0.098,
+      0.294,
+      0.706
+     ]
+    },
+    "blue": {
+     "stl": "stl/parts/chassis__blue.stl",
+     "color": [
+      0.118,
+      0.431,
+      0.784
+     ]
+    },
+    "brass": {
+     "stl": "stl/parts/chassis__brass.stl",
+     "color": [
+      0.71,
+      0.569,
+      0.259
+     ]
+    },
+    "red": {
+     "stl": "stl/parts/chassis__red.stl",
+     "color": [
+      0.745,
+      0.11,
+      0.118
+     ]
+    }
+   },
+   "itemised_components": [
+    {
+     "item": "N20 gearmotor + encoder (left, rear)",
+     "g": 12.0,
+     "pos_mm": [
+      -42.5,
+      33.0,
+      19.5
+     ]
+    },
+    {
+     "item": "N20 gearmotor + encoder (right, front)",
+     "g": 12.0,
+     "pos_mm": [
+      42.5,
+      -33.0,
+      19.5
+     ]
+    },
+    {
+     "item": "3S 1200 mAh LiPo",
+     "g": 105.0,
+     "pos_mm": [
+      -10.0,
+      0.0,
+      30.0
+     ]
+    },
+    {
+     "item": "TB6612FNG breakout",
+     "g": 3.0,
+     "pos_mm": [
+      19.5,
+      0.0,
+      22.0
+     ]
+    },
+    {
+     "item": "LM2596 logic 5 V",
+     "g": 12.0,
+     "pos_mm": [
+      -22.5,
+      51.0,
+      52.0
+     ]
+    },
+    {
+     "item": "LM2596 servo 6 V",
+     "g": 12.0,
+     "pos_mm": [
+      -22.5,
+      -51.0,
+      52.0
+     ]
+    },
+    {
+     "item": "MPU-6050 GY-521",
+     "g": 2.0,
+     "pos_mm": [
+      10.5,
+      -50.0,
+      49.0
+     ]
+    },
+    {
+     "item": "HC-05",
+     "g": 4.0,
+     "pos_mm": [
+      22.0,
+      50.0,
+      50.0
+     ]
+    },
+    {
+     "item": "Arduino Mega 2560",
+     "g": 37.0,
+     "pos_mm": [
+      -10.200000000000003,
+      2.6499999999999986,
+      60.0
+     ]
+    },
+    {
+     "item": "HC-SR04",
+     "g": 8.5,
+     "pos_mm": [
+      46.0,
+      0.0,
+      116.0
+     ]
+    },
+    {
+     "item": "MG90S shoulder servo",
+     "g": 13.4,
+     "pos_mm": [
+      28.7,
+      -44.7,
+      66.0
+     ]
+    },
+    {
+     "item": "switch, button, LED, buzzer",
+     "g": 12.0,
+     "pos_mm": [
+      -42.0,
+      0.0,
+      118.0
+     ]
+    },
+    {
+     "item": "wiring, connectors, XT60, tape (estimate)",
+     "g": 30.0,
+     "pos_mm": [
+      0.0,
+      0.0,
+      60.0
+     ]
+    }
+   ],
+   "mass_kg_estimate": 0.5478,
+   "com_mm": [
+    -3.1,
+    -0.7,
+    50.8
+   ]
+  },
+  "track_l": {
+   "stl": "stl/track_l.stl",
+   "step": "step/track_l.step",
+   "color": [
+    0.961,
+    0.961,
+    0.941
+   ],
+   "mass_kg_estimate": 0.0094,
+   "com_mm": [
+    0.0,
+    55.0,
+    19.5
+   ]
+  },
+  "sprocket_l": {
+   "stl": "stl/sprocket_l.stl",
+   "step": "step/sprocket_l.step",
+   "color": [
+    0.961,
+    0.961,
+    0.941
+   ],
+   "visual_parts": {
+    "white": {
+     "stl": "stl/parts/sprocket_l__white.stl",
+     "color": [
+      0.961,
+      0.961,
+      0.941
+     ]
+    },
+    "steel": {
+     "stl": "stl/parts/sprocket_l__steel.stl",
+     "color": [
+      0.588,
+      0.596,
+      0.62
+     ]
+    }
+   },
+   "mass_kg_estimate": 0.0079,
+   "com_mm": [
+    -42.5,
+    54.5,
+    19.5
+   ]
+  },
+  "idler_l": {
+   "stl": "stl/idler_l.stl",
+   "step": "step/idler_l.step",
+   "color": [
+    0.961,
+    0.961,
+    0.941
+   ],
+   "mass_kg_estimate": 0.0095,
+   "com_mm": [
+    42.5,
+    55.0,
+    19.5
+   ]
+  },
+  "track_r": {
+   "stl": "stl/track_r.stl",
+   "step": "step/track_r.step",
+   "color": [
+    0.961,
+    0.961,
+    0.941
+   ],
+   "mass_kg_estimate": 0.0094,
+   "com_mm": [
+    -0.0,
+    -55.0,
+    19.5
+   ]
+  },
+  "sprocket_r": {
+   "stl": "stl/sprocket_r.stl",
+   "step": "step/sprocket_r.step",
+   "color": [
+    0.961,
+    0.961,
+    0.941
+   ],
+   "visual_parts": {
+    "white": {
+     "stl": "stl/parts/sprocket_r__white.stl",
+     "color": [
+      0.961,
+      0.961,
+      0.941
+     ]
+    },
+    "steel": {
+     "stl": "stl/parts/sprocket_r__steel.stl",
+     "color": [
+      0.588,
+      0.596,
+      0.62
+     ]
+    }
+   },
+   "mass_kg_estimate": 0.0079,
+   "com_mm": [
+    42.5,
+    -54.5,
+    19.5
+   ]
+  },
+  "idler_r": {
+   "stl": "stl/idler_r.stl",
+   "step": "step/idler_r.step",
+   "color": [
+    0.961,
+    0.961,
+    0.941
+   ],
+   "mass_kg_estimate": 0.0095,
+   "com_mm": [
+    -42.5,
+    -55.0,
+    19.5
+   ]
+  },
+  "arm": {
+   "stl": "stl/arm.stl",
+   "step": "step/arm.step",
+   "color": [
+    0.588,
+    0.596,
+    0.62
+   ],
+   "visual_parts": {
+    "petg": {
+     "stl": "stl/parts/arm__petg.stl",
+     "color": [
+      0.98,
+      0.549,
+      0.118
+     ]
+    },
+    "steel": {
+     "stl": "stl/parts/arm__steel.stl",
+     "color": [
+      0.588,
+      0.596,
+      0.62
+     ]
+    },
+    "black": {
+     "stl": "stl/parts/arm__black.stl",
+     "color": [
+      0.086,
+      0.086,
+      0.094
+     ]
+    },
+    "metal": {
+     "stl": "stl/parts/arm__metal.stl",
+     "color": [
+      0.753,
+      0.761,
+      0.776
+     ]
+    },
+    "white": {
+     "stl": "stl/parts/arm__white.stl",
+     "color": [
+      0.961,
+      0.961,
+      0.941
+     ]
+    }
+   },
+   "itemised_components": [
+    {
+     "item": "SG90 gripper servo",
+     "g": 9.0,
+     "pos_mm": [
+      77.14999999999999,
+      5.300000000000002,
+      66.0
+     ]
+    }
+   ],
+   "mass_kg_estimate": 0.0385,
+   "com_mm": [
+    73.1,
+    2.5,
+    65.9
+   ]
+  },
+  "finger_l": {
+   "stl": "stl/finger_l.stl",
+   "step": "step/finger_l.step",
+   "color": [
+    0.98,
+    0.549,
+    0.118
+   ],
+   "visual_parts": {
+    "petg": {
+     "stl": "stl/parts/finger_l__petg.stl",
+     "color": [
+      0.98,
+      0.549,
+      0.118
+     ]
+    },
+    "steel": {
+     "stl": "stl/parts/finger_l__steel.stl",
+     "color": [
+      0.588,
+      0.596,
+      0.62
+     ]
+    }
+   },
+   "mass_kg_estimate": 0.0049,
+   "com_mm": [
+    94.0,
+    27.9,
+    47.4
+   ]
+  },
+  "finger_r": {
+   "stl": "stl/finger_r.stl",
+   "step": "step/finger_r.step",
+   "color": [
+    0.98,
+    0.549,
+    0.118
+   ],
+   "visual_parts": {
+    "petg": {
+     "stl": "stl/parts/finger_r__petg.stl",
+     "color": [
+      0.98,
+      0.549,
+      0.118
+     ]
+    },
+    "steel": {
+     "stl": "stl/parts/finger_r__steel.stl",
+     "color": [
+      0.588,
+      0.596,
+      0.62
+     ]
+    }
+   },
+   "mass_kg_estimate": 0.0041,
+   "com_mm": [
+    94.0,
+    -27.0,
+    37.9
+   ]
+  }
+ },
+ "joints": {
+  "sprocket_l": {
+   "type": "revolute",
+   "parent": "chassis",
+   "child": "sprocket_l",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "origin_mm": [
+    -42.5,
+    55.0,
+    19.5
+   ],
+   "driven": true,
+   "continuous": true,
+   "note": "+q about +Y = the track's top run moves backward = robot forward"
+  },
+  "idler_l": {
+   "type": "revolute",
+   "parent": "chassis",
+   "child": "idler_l",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "origin_mm": [
+    42.5,
+    55.0,
+    19.5
+   ],
+   "driven": false,
+   "continuous": true,
+   "note": "+q about +Y = the track's top run moves backward = robot forward"
+  },
+  "track_l": {
+   "type": "fixed",
+   "parent": "chassis",
+   "child": "track_l",
+   "note": "silicone track band is visual; see sim_hints for the contact model"
+  },
+  "sprocket_r": {
+   "type": "revolute",
+   "parent": "chassis",
+   "child": "sprocket_r",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "origin_mm": [
+    42.5,
+    -55.0,
+    19.5
+   ],
+   "driven": true,
+   "continuous": true,
+   "note": "+q about +Y = the track's top run moves backward = robot forward"
+  },
+  "idler_r": {
+   "type": "revolute",
+   "parent": "chassis",
+   "child": "idler_r",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "origin_mm": [
+    -42.5,
+    -55.0,
+    19.5
+   ],
+   "driven": false,
+   "continuous": true,
+   "note": "+q about +Y = the track's top run moves backward = robot forward"
+  },
+  "track_r": {
+   "type": "fixed",
+   "parent": "chassis",
+   "child": "track_r",
+   "note": "silicone track band is visual; see sim_hints for the contact model"
+  },
+  "arm": {
+   "type": "revolute",
+   "parent": "chassis",
+   "child": "arm",
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "origin_mm": [
+    54.0,
+    0.0,
+    66.0
+   ],
+   "q_unit": "deg (arm elevation, 0 = level, + up)",
+   "limit_soft_deg": [
+    -8.0,
+    40.0
+   ],
+   "limit_hard_deg": [
+    -12.0,
+    44.0
+   ],
+   "poses_deg": {
+    "home": 0.0,
+    "grip": 2.8,
+    "carry": 28.0,
+    "stow": 32.0
+   },
+   "drive": {
+    "servo": "MG90S (chassis, right wall)",
+    "servo_gear_teeth": 16,
+    "sector_teeth": 24,
+    "module": 1.0,
+    "servo_deg_per_q": -1.5
+   },
+   "hard_stop": "M3 grub pin in the hub disc runs in an arc slot (r 9.5) of the left wall"
+  },
+  "finger_l": {
+   "type": "prismatic",
+   "parent": "arm",
+   "child": "finger_l",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "origin_mm": [
+    54.0,
+    0.0,
+    66.0
+   ],
+   "q_unit": "mm of finger travel from the home gap",
+   "mimic": null,
+   "gap_mm": "gap = 58 + 2 q (joint frame = arm frame)",
+   "limit_soft_q_mm": [
+    -7.0,
+    7.0
+   ],
+   "limit_hard_q_mm": [
+    -8.5,
+    8.0
+   ],
+   "drive": {
+    "servo": "SG90 (arm)",
+    "pinion_teeth": 16,
+    "module": 1.0,
+    "servo_deg_per_gap_mm": -3.580986219567645,
+    "hard_stops": "closing: carriages on the head side walls (gap 41); opening: rack lugs at the groove ends in the head (gap 74)"
+   }
+  },
+  "finger_r": {
+   "type": "prismatic",
+   "parent": "arm",
+   "child": "finger_r",
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "origin_mm": [
+    54.0,
+    0.0,
+    66.0
+   ],
+   "q_unit": "mm of finger travel from the home gap",
+   "mimic": {
+    "joint": "finger_l",
+    "multiplier": 1.0
+   },
+   "gap_mm": "gap = 58 + 2 q (joint frame = arm frame)",
+   "limit_soft_q_mm": [
+    -7.0,
+    7.0
+   ],
+   "limit_hard_q_mm": [
+    -8.5,
+    8.0
+   ]
+  }
+ },
+ "mass_kg_total_estimate": 0.649,
+ "com_mm_estimate": [
+  3.0,
+  -0.4,
+  49.0
+ ],
+ "balance": {
+  "home (arm level, gap 58)": {
+   "phi_deg": 0.0,
+   "gap_mm": 58.0,
+   "mass_kg": 0.649,
+   "com_mm": [
+    3.0,
+    -0.4,
+    49.0
+   ],
+   "com_inside_contact_patch": true,
+   "static_tip_angle_deg": {
+    "forward": 38.9,
+    "backward": 42.9,
+    "backward_on_tail": 76.2,
+    "sideways": 51.7
+   }
+  },
+  "grip on the ground, holding the payload": {
+   "phi_deg": 2.8,
+   "gap_mm": 46.0,
+   "mass_kg": 0.699,
+   "com_mm": [
+    9.7,
+    -0.4,
+    47.4
+   ],
+   "com_inside_contact_patch": true,
+   "static_tip_angle_deg": {
+    "forward": 34.7,
+    "backward": 47.8,
+    "backward_on_tail": 78.0,
+    "sideways": 52.7
+   }
+  },
+  "carry (arm +28 deg), holding the payload": {
+   "phi_deg": 28.0,
+   "gap_mm": 46.0,
+   "mass_kg": 0.699,
+   "com_mm": [
+    10.6,
+    -0.4,
+    49.6
+   ],
+   "com_inside_contact_patch": true,
+   "static_tip_angle_deg": {
+    "forward": 32.7,
+    "backward": 46.9,
+    "backward_on_tail": 76.9,
+    "sideways": 51.4
+   }
+  },
+  "stow (arm +32 deg), empty": {
+   "phi_deg": 32.0,
+   "gap_mm": 58.0,
+   "mass_kg": 0.649,
+   "com_mm": [
+    2.9,
+    -0.4,
+    49.9
+   ],
+   "com_inside_contact_patch": true,
+   "static_tip_angle_deg": {
+    "forward": 38.4,
+    "backward": 42.3,
+    "backward_on_tail": 75.7,
+    "sideways": 51.2
+   }
+  },
+  "arm at the lower hard stop, payload": {
+   "phi_deg": -12.0,
+   "gap_mm": 46.0,
+   "mass_kg": 0.699,
+   "com_mm": [
+    8.7,
+    -0.4,
+    46.3
+   ],
+   "com_inside_contact_patch": true,
+   "static_tip_angle_deg": {
+    "forward": 36.1,
+    "backward": 47.9,
+    "backward_on_tail": 78.4,
+    "sideways": 53.3
+   }
+  }
+ },
+ "payload": {
+  "object": "50 mm cube",
+  "mass_g": 50.0,
+  "grip_centre_arm_frame_mm": [
+   40.0,
+   -43.0
+  ],
+  "note": "gripped on two side faces, pads 30 x 30; centre at z 25 when resting on the ground"
+ },
+ "anti_tip_tail": {
+  "note": "2 printed arms on the walls' outer faces, round skid behind the tracks: touches the ground at limit_deg nose-up (the track's own back tip angle is ~43 deg; a climb over a 26 mm bump needs ~18 deg; the firmware aborts at 30 deg)",
+  "limit_deg": 24.0,
+  "skid_center_mm": [
+   -92.0,
+   25.67
+  ],
+  "skid_radius_mm": 5.0,
+  "y_mm": [
+   38.0,
+   43.0
+  ]
+ },
+ "track": {
+  "set": "Pololu 30T Track Set - White (#3035): 2 silicone tracks, 2 drive + 2 idler sprockets (dia 35)",
+  "centre_distance_mm": 85.0,
+  "axle_z_mm": 19.5,
+  "outer_radius_mm": 19.5,
+  "pitch_radius_mm": 18.038,
+  "track_width_mm": 15.0,
+  "track_centre_y_mm": 55.0,
+  "track_y_mm": [
+   47.5,
+   62.5
+  ],
+  "drive_x_mm": {
+   "l": -42.5,
+   "r": 42.5
+  },
+  "idler_x_mm": {
+   "l": 42.5,
+   "r": -42.5
+  },
+  "mm_per_sprocket_rev": 113.33,
+  "mm_per_sprocket_rev_note": "estimate: 12 teeth x 9.44 mm pitch inferred from 30 links on 85 mm",
+  "approach_height_mm": 19.5,
+  "ground_clearance_mm": {
+   "belly_plate": 13.0,
+   "motor_clamps": 12.0,
+   "side_panels": 11.0,
+   "motors": 13.5
+  },
+  "motor": "Olimex MG-12V-1:100-DE (N20, 12 V, 100:1, 7 PPR hall encoder, 3 mm D shaft) coaxial with the drive sprocket: left track driven at the rear, right track at the front"
+ },
+ "sensors": {
+  "sonar_hcsr04": {
+   "origin_mm": [
+    57.9,
+    0.0,
+    116.0
+   ],
+   "dir": [
+    1,
+    0,
+    0
+   ],
+   "transducers_y_mm": [
+    -13.0,
+    13.0
+   ],
+   "fov_deg": 30,
+   "range_mm": [
+    20,
+    4000
+   ]
+  },
+  "imu_mpu6050": {
+   "origin_mm": [
+    10.5,
+    -50.0,
+    49.6
+   ],
+   "axes": "X forward, Y left, Z up (GY-521 arrows)"
+  }
+ },
+ "sim_hints": {
+  "contact": "per side the lower run of the track loop (stadium, outer radius 19.5 about the two axles at x +-42.5, z 19.5): 7 driven spheres/cylinders of radius 19.5 at x = -42.5 .. +42.5 approximate it; all share the track's motor model (see sim/tracked/README.md)",
+  "colliders": "chassis_colliders_mm: convex boxes / prisms that enclose every chassis part (plates, motors + clamps, wing boards, Mega, MG90S, sonar); gripper_colliders_arm_frame_mm: arm + fingers (gap 58) in the arm frame (a along the arm, y, n normal), rotate by the arm angle about the pivot",
+  "chassis_colliders_mm": [
+   {
+    "name": "side_panel_l",
+    "kind": "prism",
+    "axis": "y",
+    "range": [
+     42.0,
+     46.0
+    ],
+    "poly": [
+     [
+      -58.0,
+      22.0
+     ],
+     [
+      -53.0,
+      11.0
+     ],
+     [
+      53.0,
+      11.0
+     ],
+     [
+      58.0,
+      22.0
+     ],
+     [
+      58.0,
+      43.0
+     ],
+     [
+      -58.0,
+      43.0
+     ]
+    ]
+   },
+   {
+    "name": "wall_l_low",
+    "kind": "prism",
+    "axis": "y",
+    "range": [
+     34.0,
+     38.0
+    ],
+    "poly": [
+     [
+      -58.0,
+      47.0
+     ],
+     [
+      62.0,
+      47.0
+     ],
+     [
+      62.0,
+      70.0
+     ],
+     [
+      56.0,
+      93.0
+     ],
+     [
+      -58.0,
+      93.0
+     ]
+    ]
+   },
+   {
+    "name": "wall_l_high",
+    "kind": "prism",
+    "axis": "y",
+    "range": [
+     34.0,
+     38.0
+    ],
+    "poly": [
+     [
+      -58.0,
+      93.0
+     ],
+     [
+      -14.0,
+      93.0
+     ],
+     [
+      -25.37,
+      124.21
+     ],
+     [
+      -58.0,
+      109.0
+     ]
+    ]
+   },
+   {
+    "name": "motor_clamp_l",
+    "kind": "box",
+    "center": [
+     -42.5,
+     33.15,
+     20.75
+    ],
+    "size": [
+     25.0,
+     32.1,
+     17.5
+    ]
+   },
+   {
+    "name": "idler_bolt_l",
+    "kind": "box",
+    "center": [
+     42.5,
+     48.5,
+     19.5
+    ],
+    "size": [
+     7.0,
+     24.0,
+     7.0
+    ]
+   },
+   {
+    "name": "side_panel_r",
+    "kind": "prism",
+    "axis": "y",
+    "range": [
+     -46.0,
+     -42.0
+    ],
+    "poly": [
+     [
+      -58.0,
+      22.0
+     ],
+     [
+      -53.0,
+      11.0
+     ],
+     [
+      53.0,
+      11.0
+     ],
+     [
+      58.0,
+      22.0
+     ],
+     [
+      58.0,
+      43.0
+     ],
+     [
+      -58.0,
+      43.0
+     ]
+    ]
+   },
+   {
+    "name": "wall_r_low",
+    "kind": "prism",
+    "axis": "y",
+    "range": [
+     -38.0,
+     -34.0
+    ],
+    "poly": [
+     [
+      -58.0,
+      47.0
+     ],
+     [
+      62.0,
+      47.0
+     ],
+     [
+      62.0,
+      70.0
+     ],
+     [
+      56.0,
+      93.0
+     ],
+     [
+      -58.0,
+      93.0
+     ]
+    ]
+   },
+   {
+    "name": "wall_r_high",
+    "kind": "prism",
+    "axis": "y",
+    "range": [
+     -38.0,
+     -34.0
+    ],
+    "poly": [
+     [
+      -58.0,
+      93.0
+     ],
+     [
+      -14.0,
+      93.0
+     ],
+     [
+      -25.37,
+      124.21
+     ],
+     [
+      -58.0,
+      109.0
+     ]
+    ]
+   },
+   {
+    "name": "motor_clamp_r",
+    "kind": "box",
+    "center": [
+     42.5,
+     -33.15,
+     20.75
+    ],
+    "size": [
+     25.0,
+     32.1,
+     17.5
+    ]
+   },
+   {
+    "name": "idler_bolt_r",
+    "kind": "box",
+    "center": [
+     -42.5,
+     -48.5,
+     19.5
+    ],
+    "size": [
+     7.0,
+     24.0,
+     7.0
+    ]
+   },
+   {
+    "name": "tb6612",
+    "kind": "box",
+    "center": [
+     19.5,
+     0.0,
+     22.75
+    ],
+    "size": [
+     21.0,
+     21.0,
+     11.5
+    ]
+   },
+   {
+    "name": "belly",
+    "kind": "box",
+    "center": [
+     0.0,
+     0.0,
+     15.0
+    ],
+    "size": [
+     60.0,
+     97.0,
+     4.0
+    ]
+   },
+   {
+    "name": "deck",
+    "kind": "box",
+    "center": [
+     0.0,
+     0.0,
+     45.0
+    ],
+    "size": [
+     120.0,
+     128.0,
+     4.0
+    ]
+   },
+   {
+    "name": "roof_bridge",
+    "kind": "prism",
+    "axis": "y",
+    "range": [
+     -40.0,
+     40.0
+    ],
+    "poly": [
+     [
+      -49.97,
+      91.78
+     ],
+     [
+      -17.34,
+      106.99
+     ],
+     [
+      -29.6,
+      133.28
+     ],
+     [
+      -62.23,
+      118.06
+     ]
+    ]
+   },
+   {
+    "name": "mast_bridge",
+    "kind": "box",
+    "center": [
+     35.0,
+     0.0,
+     87.0
+    ],
+    "size": [
+     38.0,
+     68.0,
+     4.0
+    ]
+   },
+   {
+    "name": "sonar_mast",
+    "kind": "prism",
+    "axis": "x",
+    "range": [
+     46.0,
+     50.0
+    ],
+    "poly": [
+     [
+      -26.0,
+      89.0
+     ],
+     [
+      26.0,
+      89.0
+     ],
+     [
+      26.0,
+      122.0
+     ],
+     [
+      18.0,
+      130.0
+     ],
+     [
+      -18.0,
+      130.0
+     ],
+     [
+      -26.0,
+      122.0
+     ]
+    ]
+   },
+   {
+    "name": "sonar",
+    "kind": "box",
+    "center": [
+     49.2,
+     0.0,
+     116.0
+    ],
+    "size": [
+     25.4,
+     45.0,
+     20.0
+    ]
+   },
+   {
+    "name": "mega",
+    "kind": "box",
+    "center": [
+     -13.2,
+     2.65,
+     58.3
+    ],
+    "size": [
+     107.6,
+     53.3,
+     22.6
+    ]
+   },
+   {
+    "name": "buck_logic",
+    "kind": "box",
+    "center": [
+     -22.25,
+     51.0,
+     53.3
+    ],
+    "size": [
+     43.5,
+     21.0,
+     12.6
+    ]
+   },
+   {
+    "name": "buck_servo",
+    "kind": "box",
+    "center": [
+     -22.25,
+     -51.0,
+     53.3
+    ],
+    "size": [
+     43.5,
+     21.0,
+     12.6
+    ]
+   },
+   {
+    "name": "hc05",
+    "kind": "box",
+    "center": [
+     22.0,
+     50.0,
+     49.5
+    ],
+    "size": [
+     37.0,
+     16.0,
+     5.0
+    ]
+   },
+   {
+    "name": "imu",
+    "kind": "box",
+    "center": [
+     10.5,
+     -50.0,
+     48.75
+    ],
+    "size": [
+     21.0,
+     16.0,
+     3.5
+    ]
+   },
+   {
+    "name": "mg90s",
+    "kind": "box",
+    "center": [
+     28.7,
+     -46.05,
+     66.0
+    ],
+    "size": [
+     32.2,
+     24.1,
+     12.2
+    ]
+   },
+   {
+    "name": "shoulder_gear",
+    "kind": "box",
+    "center": [
+     34.0,
+     -28.4,
+     66.0
+    ],
+    "size": [
+     19.0,
+     7.2,
+     19.0
+    ]
+   },
+   {
+    "name": "arm_axle_nuts",
+    "kind": "box",
+    "center": [
+     54.0,
+     0.0,
+     66.0
+    ],
+    "size": [
+     6.0,
+     84.0,
+     6.0
+    ]
+   },
+   {
+    "name": "tail_l_mount",
+    "kind": "prism",
+    "axis": "y",
+    "range": [
+     31.4,
+     45.0
+    ],
+    "poly": [
+     [
+      -58.0,
+      50.0
+     ],
+     [
+      -46.0,
+      50.0
+     ],
+     [
+      -46.0,
+      72.0
+     ],
+     [
+      -58.0,
+      72.0
+     ]
+    ]
+   },
+   {
+    "name": "tail_l_strut",
+    "kind": "prism",
+    "axis": "y",
+    "range": [
+     38.0,
+     43.0
+    ],
+    "poly": [
+     [
+      -51.28,
+      58.07
+     ],
+     [
+      -56.72,
+      63.93
+     ],
+     [
+      -95.4,
+      29.33
+     ],
+     [
+      -96.24,
+      28.32
+     ],
+     [
+      -96.78,
+      27.14
+     ],
+     [
+      -97.0,
+      25.85
+     ],
+     [
+      -96.87,
+      24.55
+     ],
+     [
+      -96.42,
+      23.33
+     ],
+     [
+      -95.66,
+      22.26
+     ],
+     [
+      -94.66,
+      21.43
+     ],
+     [
+      -93.47,
+      20.89
+     ],
+     [
+      -92.18,
+      20.67
+     ],
+     [
+      -90.88,
+      20.79
+     ],
+     [
+      -89.66,
+      21.25
+     ],
+     [
+      -88.6,
+      22.0
+     ]
+    ]
+   },
+   {
+    "name": "tail_r_mount",
+    "kind": "prism",
+    "axis": "y",
+    "range": [
+     -45.0,
+     -31.4
+    ],
+    "poly": [
+     [
+      -58.0,
+      50.0
+     ],
+     [
+      -46.0,
+      50.0
+     ],
+     [
+      -46.0,
+      72.0
+     ],
+     [
+      -58.0,
+      72.0
+     ]
+    ]
+   },
+   {
+    "name": "tail_r_strut",
+    "kind": "prism",
+    "axis": "y",
+    "range": [
+     -43.0,
+     -38.0
+    ],
+    "poly": [
+     [
+      -51.28,
+      58.07
+     ],
+     [
+      -56.72,
+      63.93
+     ],
+     [
+      -95.4,
+      29.33
+     ],
+     [
+      -96.24,
+      28.32
+     ],
+     [
+      -96.78,
+      27.14
+     ],
+     [
+      -97.0,
+      25.85
+     ],
+     [
+      -96.87,
+      24.55
+     ],
+     [
+      -96.42,
+      23.33
+     ],
+     [
+      -95.66,
+      22.26
+     ],
+     [
+      -94.66,
+      21.43
+     ],
+     [
+      -93.47,
+      20.89
+     ],
+     [
+      -92.18,
+      20.67
+     ],
+     [
+      -90.88,
+      20.79
+     ],
+     [
+      -89.66,
+      21.25
+     ],
+     [
+      -88.6,
+      22.0
+     ]
+    ]
+   }
+  ],
+  "gripper_colliders_arm_frame_mm": [
+   {
+    "name": "hub",
+    "kind": "box",
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "size": [
+     13.0,
+     67.0,
+     13.0
+    ]
+   },
+   {
+    "name": "stop_disc",
+    "kind": "box",
+    "center": [
+     0.0,
+     30.5,
+     0.0
+    ],
+    "size": [
+     27.0,
+     6.0,
+     27.0
+    ]
+   },
+   {
+    "name": "sector",
+    "kind": "box",
+    "center": [
+     0.0,
+     -28.0,
+     0.0
+    ],
+    "size": [
+     26.0,
+     5.0,
+     26.0
+    ]
+   },
+   {
+    "name": "rails",
+    "kind": "box",
+    "center": [
+     13.7,
+     0.0,
+     0.0
+    ],
+    "size": [
+     33.4,
+     12.0,
+     21.2
+    ]
+   },
+   {
+    "name": "head",
+    "kind": "box",
+    "center": [
+     38.7,
+     0.0,
+     0.0
+    ],
+    "size": [
+     17.6,
+     41.0,
+     31.0
+    ]
+   },
+   {
+    "name": "sg90_case",
+    "kind": "box",
+    "center": [
+     25.9,
+     5.3,
+     0.0
+    ],
+    "size": [
+     28.8,
+     23.4,
+     12.8
+    ]
+   },
+   {
+    "name": "sg90_flange",
+    "kind": "box",
+    "center": [
+     29.3,
+     5.3,
+     0.0
+    ],
+    "size": [
+     4.4,
+     32.8,
+     12.8
+    ]
+   },
+   {
+    "name": "carriage_l",
+    "kind": "box",
+    "center": [
+     40.0,
+     32.5,
+     -6.5
+    ],
+    "size": [
+     8.0,
+     7.0,
+     45.0
+    ]
+   },
+   {
+    "name": "rack_l",
+    "kind": "box",
+    "center": [
+     40.0,
+     10.5,
+     10.32
+    ],
+    "size": [
+     6.2,
+     45.0,
+     7.25
+    ]
+   },
+   {
+    "name": "pad_l",
+    "kind": "box",
+    "center": [
+     40.0,
+     30.5,
+     -42.75
+    ],
+    "size": [
+     30.0,
+     3.0,
+     30.5
+    ]
+   },
+   {
+    "name": "carriage_r",
+    "kind": "box",
+    "center": [
+     40.0,
+     -32.5,
+     -16.88
+    ],
+    "size": [
+     8.0,
+     7.0,
+     24.25
+    ]
+   },
+   {
+    "name": "rack_r",
+    "kind": "box",
+    "center": [
+     40.0,
+     -10.5,
+     -10.32
+    ],
+    "size": [
+     6.2,
+     45.0,
+     7.25
+    ]
+   },
+   {
+    "name": "pad_r",
+    "kind": "box",
+    "center": [
+     40.0,
+     -30.5,
+     -42.75
+    ],
+    "size": [
+     30.0,
+     3.0,
+     30.5
+    ]
+   }
+  ]
+ },
+ "fab": {
+  "dxf": "fab/dxf/*.dxf (4 mm clear cast acrylic)",
+  "print": "fab/print/*.stl (PETG)",
+  "fasteners": "fab/fasteners.json (counted from the CAD)",
+  "print_list": "fab/print_list.json",
+  "interference": "interference.json"
+ }
+}

@@ -1,0 +1,90 @@
+[
+ {
+  "state": "DONE",
+  "t": 93.5,
+  "err_median_pct": 0.5,
+  "err_p95_pct": 6.0,
+  "gate_push_s": 0.51,
+  "gate_push_mm_s": 41,
+  "pi_max": 85,
+  "case": "nominal motors",
+  "loop": "PI + feed-forward"
+ },
+ {
+  "state": "DONE",
+  "t": 102.2,
+  "err_median_pct": 0.1,
+  "err_p95_pct": 13.8,
+  "gate_push_s": 0.91,
+  "gate_push_mm_s": 17,
+  "pi_max": 0,
+  "case": "nominal motors",
+  "loop": "feed-forward only"
+ },
+ {
+  "state": "DONE",
+  "t": 97.2,
+  "err_median_pct": 0.5,
+  "err_p95_pct": 5.3,
+  "gate_push_s": 0.52,
+  "gate_push_mm_s": 38,
+  "pi_max": 104,
+  "case": "right motor 15 % weaker",
+  "loop": "PI + feed-forward"
+ },
+ {
+  "state": "ERROR",
+  "t": 2.4,
+  "err_median_pct": 1.4,
+  "err_p95_pct": 21.5,
+  "gate_push_s": 0.0,
+  "gate_push_mm_s": null,
+  "pi_max": 0,
+  "case": "right motor 15 % weaker",
+  "loop": "feed-forward only"
+ },
+ {
+  "state": "DONE",
+  "t": 96.8,
+  "err_median_pct": 0.6,
+  "err_p95_pct": 15.8,
+  "gate_push_s": 0.63,
+  "gate_push_mm_s": 36,
+  "pi_max": 118,
+  "case": "left wheel drags (1 N)",
+  "loop": "PI + feed-forward"
+ },
+ {
+  "state": "ERROR",
+  "t": 1.3,
+  "err_median_pct": 16.5,
+  "err_p95_pct": 99.6,
+  "gate_push_s": 0.0,
+  "gate_push_mm_s": null,
+  "pi_max": 0,
+  "case": "left wheel drags (1 N)",
+  "loop": "feed-forward only"
+ },
+ {
+  "state": "DONE",
+  "t": 95.8,
+  "err_median_pct": 0.5,
+  "err_p95_pct": 6.2,
+  "gate_push_s": 0.49,
+  "gate_push_mm_s": 42,
+  "pi_max": 86,
+  "case": "robot 40 % heavier",
+  "loop": "PI + feed-forward"
+ },
+ {
+  "state": "DONE",
+  "t": 105.8,
+  "err_median_pct": 0.2,
+  "err_p95_pct": 11.1,
+  "gate_push_s": 0.86,
+  "gate_push_mm_s": 18,
+  "pi_max": 0,
+  "case": "robot 40 % heavier",
+  "loop": "feed-forward only"
+ }
+]

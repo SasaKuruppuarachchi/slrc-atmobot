@@ -1,0 +1,200 @@
+{
+ "note": "counted by cad/tools/build_tracked_bot.py from the CAD fasteners (buy ~20 % spare M3 screws/nuts)",
+ "items": [
+  {
+   "kind": "insert",
+   "size": "M3x4 heat-set (OD 4.2)",
+   "head": "",
+   "qty": 9,
+   "where": [
+    "arm hard-stop pin",
+    "motor clamp"
+   ]
+  },
+  {
+   "kind": "nut",
+   "size": "M2",
+   "head": "",
+   "qty": 4,
+   "where": [
+    "HC-SR04 to sonar mast",
+    "MG90S flange to the right wall"
+   ]
+  },
+  {
+   "kind": "nut",
+   "size": "M3",
+   "head": "",
+   "qty": 26,
+   "where": [
+    "arm axle (nyloc nut)",
+    "belly plate to side panel (T-slot)",
+    "deck to side panel (T-slot)",
+    "deck to wall (T-slot)",
+    "idler shoulder bolt (Pololu nut)",
+    "mast bridge to sonar mast (T-slot)",
+    "roof bridge to wall (T-slot)",
+    "tail arm to wall",
+    "wall to mast bridge (T-slot)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M2x10",
+   "head": "pan",
+   "qty": 2,
+   "where": [
+    "HC-SR04 to sonar mast (2 diagonal holes)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M2x4",
+   "head": "pan",
+   "qty": 2,
+   "where": [
+    "MG90S horn screw through the servo gear (supplied)",
+    "SG90 horn screw through the pinion (supplied)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M2x8",
+   "head": "pan",
+   "qty": 8,
+   "where": [
+    "MG90S flange to the right wall",
+    "SG90 flange to gripper head (self-tap, supplied)",
+    "head cover to gripper head (self-tap)",
+    "rack to finger carriage (self-tap)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x10",
+   "head": "button",
+   "qty": 4,
+   "where": [
+    "motor clamp to side panel (heat-set insert)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x10",
+   "head": "set",
+   "qty": 1,
+   "where": [
+    "arm hard-stop pin (grub screw in a heat-set insert)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x12",
+   "head": "button",
+   "qty": 26,
+   "where": [
+    "belly plate to side panel (T-slot, from below)",
+    "deck to side panel (T-slot)",
+    "deck to wall (T-slot, from below)",
+    "mast bridge to sonar mast (T-slot, from below)",
+    "motor clamp cap to cradle (heat-set insert)",
+    "roof bridge to wall (T-slot)",
+    "tail arm to wall (nut inside)",
+    "wall to mast bridge (T-slot)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x6",
+   "head": "button",
+   "qty": 8,
+   "where": [
+    "Mega standoff (from below the deck)",
+    "Mega to standoff"
+   ]
+  },
+  {
+   "kind": "shoulder bolt",
+   "size": "M3 shoulder bolt (Pololu, with the track set), 12 mm thread",
+   "head": "",
+   "qty": 2,
+   "where": [
+    "idler axle"
+   ]
+  },
+  {
+   "kind": "spacer",
+   "size": "M3 nylon spacer 3 mm (ID 3.2, OD 6)",
+   "head": "",
+   "qty": 2,
+   "where": [
+    "idler offset (panel to shoulder)"
+   ]
+  },
+  {
+   "kind": "standoff",
+   "size": "M3 x 10 mm F-F brass/nylon hex standoff",
+   "head": "",
+   "qty": 4,
+   "where": [
+    "Mega"
+   ]
+  },
+  {
+   "kind": "strap",
+   "size": "hook-and-loop tape 25 mm x 60 mm (adhesive)",
+   "head": "",
+   "qty": 1,
+   "where": [
+    "battery to belly plate"
+   ]
+  },
+  {
+   "kind": "tape",
+   "size": "double-sided foam tape 15 x 20 mm",
+   "head": "",
+   "qty": 2,
+   "where": [
+    "MPU-6050, HC-05"
+   ]
+  },
+  {
+   "kind": "tape",
+   "size": "double-sided foam tape 20 x 20 mm",
+   "head": "",
+   "qty": 1,
+   "where": [
+    "TB6612FNG"
+   ]
+  },
+  {
+   "kind": "tape",
+   "size": "double-sided foam tape 20 x 30 mm",
+   "head": "",
+   "qty": 2,
+   "where": [
+    "LM2596 bucks"
+   ]
+  },
+  {
+   "kind": "threaded rod",
+   "size": "M3 stainless threaded rod, cut to 84 mm",
+   "head": "",
+   "qty": 1,
+   "where": [
+    "arm axle (through both walls + 2 x 623ZZ)"
+   ]
+  },
+  {
+   "kind": "washer",
+   "size": "M3",
+   "head": "",
+   "qty": 4,
+   "where": [
+    "arm hub spacer (left)",
+    "arm hub spacer (right)",
+    "idler shoulder bolt (Pololu washer)"
+   ]
+  }
+ ]
+}

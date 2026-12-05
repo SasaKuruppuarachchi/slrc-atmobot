@@ -1,0 +1,409 @@
+{
+ "note": "counted by cad/tools/build_manual_bot.py from the CAD fasteners (buy ~20 % spare M3 screws/nuts)",
+ "items": [
+  {
+   "kind": "glue",
+   "size": "2-part epoxy / CA (barrel + hopper tubes in their printed sockets)",
+   "head": "",
+   "qty": 1,
+   "where": [
+    "launcher tubes"
+   ]
+  },
+  {
+   "kind": "insert",
+   "size": "M3x4 heat-set (OD 4.2)",
+   "head": "",
+   "qty": 10,
+   "where": [
+    "claw head lugs",
+    "claw head servo strip",
+    "left arm hub"
+   ]
+  },
+  {
+   "kind": "nut",
+   "size": "M3",
+   "head": "",
+   "qty": 56,
+   "where": [
+    "L298N module",
+    "arm spacer through-bolt",
+    "breech flange to launcher plate (T-slot)",
+    "cheek to lower deck (T-slot)",
+    "cheek to upper deck (T-slot)",
+    "launcher plate to upper deck (T-slot)",
+    "lift MG996R flange to right cheek",
+    "motor clamp (trapped in the cradle)",
+    "rear column through-bolt",
+    "side wall to lower deck (T-slot)",
+    "side wall to upper deck (T-slot)",
+    "wheel grub screw captive nut"
+   ]
+  },
+  {
+   "kind": "nut",
+   "size": "M5 nyloc",
+   "head": "",
+   "qty": 1,
+   "where": [
+    "M5 pivot bolt"
+   ]
+  },
+  {
+   "kind": "o_ring",
+   "size": "metric 76 x 3.5 NBR70",
+   "head": "",
+   "qty": 20,
+   "where": [
+    "wheel tyres (5 per wheel)"
+   ]
+  },
+  {
+   "kind": "rod",
+   "size": "dia 4 x 63 mm steel rod (h6 linear shaft or silver steel)",
+   "head": "",
+   "qty": 4,
+   "where": [
+    "claw finger guides"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M2x18",
+   "head": "pan",
+   "qty": 1,
+   "where": [
+    "feeder pin (M2 shank in the slider slot, self-taps into the horn hole)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M2x20",
+   "head": "pan",
+   "qty": 2,
+   "where": [
+    "rack pin through carriage (self-tap)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M2x4",
+   "head": "pan",
+   "qty": 1,
+   "where": [
+    "SG90 horn screw (supplied)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M2x8",
+   "head": "pan",
+   "qty": 6,
+   "where": [
+    "SG90 to breech servo bracket (self-tap, supplied)",
+    "pod cap to breech (self-tap)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x12",
+   "head": "button",
+   "qty": 24,
+   "where": [
+    "L298N module (3 mm nylon spacer OD 7, from below)",
+    "breech flange to launcher plate (T-slot)",
+    "cheek to lower deck (T-slot, from below)",
+    "cheek to upper deck (T-slot)",
+    "launcher plate to upper deck (T-slot, from below)",
+    "lift MG996R flange to right cheek",
+    "side wall to lower deck (T-slot, from below)",
+    "side wall to upper deck (T-slot)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x16",
+   "head": "button",
+   "qty": 1,
+   "where": [
+    "stop pin bolt (self-taps into the printed sleeve)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x16",
+   "head": "pan",
+   "qty": 1,
+   "where": [
+    "claw MG996R horn screw through the pinion"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x30",
+   "head": "socket",
+   "qty": 24,
+   "where": [
+    "motor clamp cap + deck + cradle (nut trapped in the cradle)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x45",
+   "head": "socket",
+   "qty": 2,
+   "where": [
+    "arm spacer through-bolt"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x5",
+   "head": "button",
+   "qty": 8,
+   "where": [
+    "25GA-370 gearbox face to motor clamp (2 per motor)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x6",
+   "head": "button",
+   "qty": 12,
+   "where": [
+    "Mega standoff (below the upper deck)",
+    "Mega to standoff",
+    "right arm plate to lift horn (tapped M3)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x6",
+   "head": "set",
+   "qty": 4,
+   "where": [
+    "wheel grub screw on the D flat"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x60",
+   "head": "socket",
+   "qty": 2,
+   "where": [
+    "rear column through-bolt"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x8",
+   "head": "button",
+   "qty": 10,
+   "where": [
+    "arm plate to claw head (heat-set insert)",
+    "claw MG996R flange to servo strip (heat-set insert)",
+    "left arm plate to hub (heat-set insert)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x8",
+   "head": "csk",
+   "qty": 4,
+   "where": [
+    "pinion boss to claw horn (countersunk, tapped horn)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x8",
+   "head": "pan",
+   "qty": 1,
+   "where": [
+    "lift MG996R horn screw (supplied)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M5x25",
+   "head": "hex",
+   "qty": 1,
+   "where": [
+    "claw pivot M5 x 25 DIN 931 (head inside the arm, 625ZZ on the plain shank)"
+   ]
+  },
+  {
+   "kind": "spacer",
+   "size": "M3 nylon spacer 3 mm (OD 7)",
+   "head": "",
+   "qty": 8,
+   "where": [
+    "L298N modules"
+   ]
+  },
+  {
+   "kind": "standoff",
+   "size": "M3 x 6 mm F-F brass hex standoff",
+   "head": "",
+   "qty": 4,
+   "where": [
+    "Arduino Mega"
+   ]
+  },
+  {
+   "kind": "strap",
+   "size": "hook-and-loop strap 20 mm x 300 mm",
+   "head": "",
+   "qty": 1,
+   "where": [
+    "battery"
+   ]
+  },
+  {
+   "kind": "tape",
+   "size": "double-sided foam tape (battery pad, XL4015, D4184 module, SR560, HC-05)",
+   "head": "",
+   "qty": 1,
+   "where": [
+    "modules"
+   ]
+  },
+  {
+   "kind": "washer",
+   "size": "M5",
+   "head": "",
+   "qty": 2,
+   "where": [
+    "M5 pivot bolt",
+    "M5 pivot bolt (on the 625ZZ inner race)"
+   ]
+  }
+ ],
+ "threaded_into": [
+  [
+   "chassis_screw_1",
+   "chassis_motor_fl_gearbox"
+  ],
+  [
+   "chassis_screw_2",
+   "chassis_motor_fl_gearbox"
+  ],
+  [
+   "chassis_screw_1_rl",
+   "chassis_motor_rl_gearbox"
+  ],
+  [
+   "chassis_screw_1_rr",
+   "chassis_motor_rr_gearbox"
+  ],
+  [
+   "chassis_screw_1_fr",
+   "chassis_motor_fr_gearbox"
+  ],
+  [
+   "chassis_screw_2_rl",
+   "chassis_motor_rl_gearbox"
+  ],
+  [
+   "chassis_screw_2_rr",
+   "chassis_motor_rr_gearbox"
+  ],
+  [
+   "chassis_screw_2_fr",
+   "chassis_motor_fr_gearbox"
+  ],
+  [
+   "claw_arm_screw_71",
+   "claw_arm_lift_horn"
+  ],
+  [
+   "claw_arm_screw_72",
+   "claw_arm_lift_horn"
+  ],
+  [
+   "claw_arm_screw_73",
+   "claw_arm_lift_horn"
+  ],
+  [
+   "claw_arm_screw_74",
+   "claw_arm_lift_horn"
+  ],
+  [
+   "claw_arm_screw_75",
+   "chassis_lift_servo_spline"
+  ],
+  [
+   "claw_arm_screw_75",
+   "chassis_lift_servo_boss"
+  ],
+  [
+   "claw_arm_screw_78",
+   "claw_arm_stop_sleeve"
+  ],
+  [
+   "claw_arm_screw_95",
+   "claw_arm_claw_horn"
+  ],
+  [
+   "claw_arm_screw_96",
+   "claw_arm_claw_horn"
+  ],
+  [
+   "claw_arm_screw_97",
+   "claw_arm_claw_horn"
+  ],
+  [
+   "claw_arm_screw_98",
+   "claw_arm_claw_horn"
+  ],
+  [
+   "claw_arm_screw_99",
+   "claw_arm_claw_servo_spline"
+  ],
+  [
+   "claw_arm_screw_99",
+   "claw_arm_claw_servo_boss"
+  ],
+  [
+   "claw_finger_l_screw_100",
+   "claw_finger_l_finger"
+  ],
+  [
+   "claw_finger_r_screw_100",
+   "claw_finger_r_finger"
+  ],
+  [
+   "chassis_screw_105",
+   "chassis_breech"
+  ],
+  [
+   "chassis_screw_106",
+   "chassis_breech"
+  ],
+  [
+   "chassis_screw_107",
+   "chassis_breech"
+  ],
+  [
+   "chassis_screw_108",
+   "chassis_breech"
+  ],
+  [
+   "chassis_screw_109",
+   "chassis_breech"
+  ],
+  [
+   "chassis_screw_110",
+   "chassis_breech"
+  ],
+  [
+   "chassis_screw_111",
+   "chassis_feed_horn"
+  ],
+  [
+   "chassis_screw_112",
+   "chassis_feed_servo_spline"
+  ]
+ ]
+}

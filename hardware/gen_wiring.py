@@ -297,16 +297,17 @@ def draw_power(svg, P, y0, W):
 # AUTO bot
 # ----------------------------------------------------------------------------------------------
 def auto_spec():
-    """AUTO bot as photographed in 2016 (docs/img/build_2016): L298N, GB37Y3530 hall-encoder gearmotors,
-    3S LiPo, two LM2596 bucks (5 V logic / 6 V servos), HC-SR04 + Sharp GP2Y0A41SK0F, custom HyperMECH shield."""
+    """AUTO bot, buildable rebuild (cad/auto_bot): TB6612FNG driver, 2 x N20 12 V gearmotors with magnetic hall
+    encoders (coaxial, 150 mm track), 3S LiPo, two LM2596 bucks (5 V logic / 6 V servos), HC-SR04 + Sharp
+    GP2Y0A41SK0F, Mega shield. The 2016 robot used an L298N and GB37Y3530 motors on the same Mega pins."""
     L, M, R = 40, 300, 1080
-    mot_l = Box("motL", "Left motor + encoder", "GB37Y3530 12 V 366 rpm, hall 11 PPR", L, 100, 210,
-                right=["M+", "M-", "GND", "VCC", "A", "B"], fill="#f3e5f5")
-    mot_r = Box("motR", "Right motor + encoder", "GB37Y3530 12 V 366 rpm, hall 11 PPR", L, 280, 210,
-                right=["M+", "M-", "GND", "VCC", "A", "B"], fill="#f3e5f5")
-    drv = Box("drv", "L298N module", "red, heatsink; ENA/ENB jumpers OFF, 5V-EN ON", M + 60, 470, 200,
-              left=["OUT1", "OUT2", "OUT3", "OUT4", "+12V", "GND", "+5V (n.c.)"],
-              right=["ENA", "IN1", "IN2", "IN3", "IN4", "ENB"], fill="#fde0dc")
+    mot_l = Box("motL", "Left motor + encoder", "N20 12 V, magnetic hall encoder", L, 100, 210,
+                right=["M1", "M2", "GND", "VCC", "C1 (A)", "C2 (B)"], fill="#f3e5f5")
+    mot_r = Box("motR", "Right motor + encoder", "N20 12 V, magnetic hall encoder", L, 280, 210,
+                right=["M1", "M2", "GND", "VCC", "C1 (A)", "C2 (B)"], fill="#f3e5f5")
+    drv = Box("drv", "TB6612FNG breakout", "dual 1.2 A H-bridge, VM <= 13.5 V", M + 60, 470, 200,
+              left=["AO1", "AO2", "BO1", "BO2", "VM", "VCC", "GND"],
+              right=["PWMA", "AIN1", "AIN2", "BIN1", "BIN2", "PWMB", "STBY"], fill="#fde0dc")
     qtr = Box("qtr", "QTR-8RC array", "shield header QTR; sensor 1 = right", R, 100, 200,
               left=["VCC", "GND", "LEDON", "1", "2", "3", "4", "5", "6", "7", "8"], fill="#fff8e1")
     us = Box("us", "HC-SR04", "front, under the top deck", R, 350, 200, left=["VCC", "TRIG", "ECHO", "GND"],
@@ -331,16 +332,17 @@ def auto_spec():
         return dict(mega=mega, const=const, comp=comp, pin=pin, colour=colour, side=side, label=label)
 
     nets = [
-        n("D2", "PIN_ENC_LA", "motL", "A", "yellow", "L", "enc L A (INT)"),
-        n("D24", "PIN_ENC_LB", "motL", "B", "white", "L", "enc L B"),
-        n("D3", "PIN_ENC_RA", "motR", "A", "yellow", "L", "enc R A (INT)"),
-        n("D25", "PIN_ENC_RB", "motR", "B", "white", "L", "enc R B"),
-        n("D9", "PIN_ENA", "drv", "ENA", "yellow", "L", "PWM left (Timer2)"),
-        n("D30", "PIN_IN1", "drv", "IN1", "green", "L"),
-        n("D31", "PIN_IN2", "drv", "IN2", "blue", "L"),
-        n("D32", "PIN_IN3", "drv", "IN3", "green", "L"),
-        n("D33", "PIN_IN4", "drv", "IN4", "blue", "L"),
-        n("D10", "PIN_ENB", "drv", "ENB", "yellow", "L", "PWM right (Timer2)"),
+        n("D2", "PIN_ENC_LA", "motL", "C1 (A)", "yellow", "L", "enc L A (INT)"),
+        n("D24", "PIN_ENC_LB", "motL", "C2 (B)", "white", "L", "enc L B"),
+        n("D3", "PIN_ENC_RA", "motR", "C1 (A)", "yellow", "L", "enc R A (INT)"),
+        n("D25", "PIN_ENC_RB", "motR", "C2 (B)", "white", "L", "enc R B"),
+        n("D9", "PIN_ENA", "drv", "PWMA", "yellow", "L", "PWM left (Timer2)"),
+        n("D30", "PIN_IN1", "drv", "AIN1", "green", "L"),
+        n("D31", "PIN_IN2", "drv", "AIN2", "blue", "L"),
+        n("D32", "PIN_IN3", "drv", "BIN1", "green", "L"),
+        n("D33", "PIN_IN4", "drv", "BIN2", "blue", "L"),
+        n("D10", "PIN_ENB", "drv", "PWMB", "yellow", "L", "PWM right (Timer2)"),
+        n("D34", "PIN_STBY", "drv", "STBY", "pink", "L", "HIGH = run"),
         n("D47", "PIN_QTR_LEDON", "qtr", "LEDON", "pink", "R", "emitters on"),
     ]
     for k in range(8):
@@ -360,13 +362,13 @@ def auto_spec():
         n("A0", "PIN_VBAT", "div", "MID", "brown", "R", "VBAT / 3"),
     ]
     local = [
-        dict(a=("drv", "OUT1"), b=("motL", "M+"), colour="red", lane=310),
-        dict(a=("drv", "OUT2"), b=("motL", "M-"), colour="black", lane=322),
-        dict(a=("drv", "OUT3"), b=("motR", "M+"), colour="red", lane=334),
-        dict(a=("drv", "OUT4"), b=("motR", "M-"), colour="black", lane=346),
+        dict(a=("drv", "AO1"), b=("motL", "M1"), colour="red", lane=310),
+        dict(a=("drv", "AO2"), b=("motL", "M2"), colour="black", lane=322),
+        dict(a=("drv", "BO1"), b=("motR", "M1"), colour="red", lane=334),
+        dict(a=("drv", "BO2"), b=("motR", "M2"), colour="black", lane=346),
     ]
     flags = [("motL", "GND", "GND"), ("motL", "VCC", "+5V"), ("motR", "GND", "GND"), ("motR", "VCC", "+5V"),
-             ("drv", "+12V", "VBAT"), ("drv", "GND", "GND"),
+             ("drv", "VM", "VBAT"), ("drv", "VCC", "+5V"), ("drv", "GND", "GND"),
              ("qtr", "VCC", "+5V"), ("qtr", "GND", "GND"), ("us", "VCC", "+5V"), ("us", "GND", "GND"),
              ("sharp", "VCC", "+5V"), ("sharp", "GND", "GND"),
              ("arm", "V+", "+6V"), ("arm", "GND", "GND"), ("grip", "V+", "+6V"), ("grip", "GND", "GND"),
@@ -381,7 +383,7 @@ def auto_spec():
         consumers=[
             ("LM2596 #1 5.0V", "logic buck", [("IN+", "VBAT"), ("IN-", "GND"), ("OUT+", "+5V"), ("OUT-", "GND")]),
             ("LM2596 #2 6.0V", "servo buck", [("IN+", "VBAT"), ("IN-", "GND"), ("OUT+", "+6V"), ("OUT-", "GND")]),
-            ("L298N", "+12V, GND", [("+12V", "VBAT"), ("GND", "GND")]),
+            ("TB6612FNG", "VM, VCC, GND", [("VM", "VBAT"), ("VCC", "+5V"), ("GND", "GND")]),
             ("Mega 2560", "5V pin (no VIN)", [("5V", "+5V"), ("GND", "GND")]),
             ("Arm MG996R", "red/brown", [("V+", "+6V"), ("GND", "GND")]),
             ("Grip MG90S", "red/brown", [("V+", "+6V"), ("GND", "GND")]),
@@ -397,26 +399,29 @@ def auto_spec():
         ])
     notes = [
         "1. Custom 'HyperMECH [Auto]' shield on the Mega: headers QTR, Sharp, servos (arm + gripper), motors L/R, Bluetooth,",
-        "   plus buzzer, reset button and LED. One common ground: battery -, both LM2596 IN-/OUT-, L298N GND, Mega GND, servos.",
+        "   plus buzzer, reset button and LED. One common ground: battery -, both LM2596 IN-/OUT-, TB6612 GND, Mega GND, servos.",
         "2. LM2596 #1 (set to 5.0 V) feeds the Mega 5V pin (regulator bypassed), sensors, encoders and HC-05. Never also feed",
         "   VIN/barrel jack; for USB logging with the battery on, use a USB cable with its 5V wire cut (no back-feed into the PC).",
         "3. LM2596 #2 (set to 6.0 V BEFORE plugging the servos) feeds only MG996R + MG90S; 1000 uF at the servo header.",
-        "4. L298N: +12V = VBAT (3S, 12.6 V max), 5V-EN jumper ON (on-board 78M05 logic), +5V terminal NOT connected, ENA/ENB",
-        "   jumpers removed (driven by D9/D10 = Timer2; the Servo library owns Timer5 -> no PWM on 44/45/46). ~2 V drop.",
+        "4. TB6612FNG: VM = VBAT (3S, 12.6 V full: inside the 13.5 V rating, never use 4S), VCC = +5V logic, 10-47 uF at VM.",
+        "   PWMA/PWMB on D9/D10 = Timer2 (the Servo library owns Timer5 -> no PWM on 44/45/46). STBY D34 HIGH = run.",
+        "   Brake = AIN1 = AIN2 = HIGH. MOSFET bridge: ~0.5 V drop instead of the L298N's ~2 V. Firmware: DRIVER_TB6612.",
         "5. QTR sensor 1 is on the robot's RIGHT (-Y) so A8 = line[0]; the 8 outputs use one port (PORTK) for RC timing.",
         "6. HC-SR04 ECHO on an external-interrupt pin (D19, INT4): non-blocking ranging every 30 ms. Sharp GP2Y0A41SK0F on A1:",
         "   10 uF across VCC/GND at the sensor (current spikes); the HAL uses it below 250 mm, the HC-SR04 beyond.",
-        "7. GB37Y3530 hall encoders (6-wire: M+, M-, GND, VCC 3.3-5 V, A, B): A on INT pins D2/D3, B on D24/D25.",
+        "7. N20 magnetic encoders (Olimex MG-12V-1:100-DE, 6-pin M1, GND, C1, C2, VCC, M2 on the silkscreen - its datasheet",
+        "   table swaps GND/VCC: follow the board): A on INT pins D2/D3, B on D24/D25;"
+        "   both edges of A are counted. Swap C1/C2 (or flip ENC_L_SIGN / ENC_R_SIGN) if the bench 'k' check reports WRONG SIGN.",
         "8. Active buzzer only (tone() would take Timer2 = the motor PWM). HC-05 on Serial3: TX3 -> 1k -> RXD, RXD -> 2k -> GND.",
         "9. Hold the start button while switching on to calibrate the line sensors on the start square (stored in EEPROM).",
     ]
     legend = [("maroon", "VBAT 11.1 V switched/fused"), ("red", "+5 V logic / motor M+"), ("violet", "+6 V servo rail"),
-              ("black", "GND / motor M-"), ("yellow", "ENA/ENB PWM, encoder A, TX3"),
-              ("green", "IN1/IN3, echo, LED, RX3"), ("blue", "IN2/IN4, button, switch"), ("white", "encoder B"),
-              ("purple", "QTR outputs"), ("pink", "QTR LEDON"), ("cyan", "US trigger, buzzer"),
+              ("black", "GND / motor M-"), ("yellow", "PWMA/PWMB, encoder A, TX3"),
+              ("green", "AIN1/BIN1, echo, LED, RX3"), ("blue", "AIN2/BIN2, button, switch"), ("white", "encoder B"),
+              ("purple", "QTR outputs"), ("pink", "QTR LEDON, driver STBY"), ("cyan", "US trigger, buzzer"),
               ("grey", "Sharp analog out"), ("orange", "servo signal"), ("brown", "battery sense")]
     return dict(size=(1560, 2075), title="AUTO bot wiring - Arduino Mega 2560 + HyperMECH [Auto] shield",
-                subtitle="SLRC 2016 'Avengers' | 2016 hardware from the build photos | firmware/auto_bot/auto_bot.ino "
+                subtitle="SLRC 2016 'Avengers' | buildable rebuild (cad/auto_bot) | firmware/auto_bot/auto_bot.ino "
                          "| pins match hardware/PINOUT.md",
                 boxes=boxes, mega_x=640, mega_sub="ATmega2560 @ 16 MHz", nets=nets, local=local, flags=flags,
                 mega_power=[("5V", "+5V"), ("GND", "GND"), ("GND ", "GND")], power=power, power_y=1500,
@@ -443,7 +448,7 @@ def manual_spec():
     lift = Box("lift", "Lift servo MG996R", "claw arm psi", R, 214, 190, left=["SIG", "V+", "GND"], fill="#e0f7fa")
     claw = Box("claw", "Claw servo MG996R", "finger gap", R, 306, 190, left=["SIG", "V+", "GND"], fill="#e0f7fa")
     feed = Box("feed", "Feeder servo SG90", "ball pusher", R, 398, 190, left=["SIG", "V+", "GND"], fill="#e0f7fa")
-    fet = Box("fet", "IRF540N low-side switch", "220R gate, 10k G-S", R, 490, 190,
+    fet = Box("fet", "Logic-level MOSFET switch", "D4184 module (or IRLZ44N); 220R gate, 10k G-S", R, 490, 190,
               left=["GATE (220R)", "SOURCE"], right=["DRAIN"], fill="#fde0dc")
     fly = Box("fly", "Flywheel motors x2", "130 size, parallel, SR560 across", RR, 490, 160,
               left=["M- (both)", "M+ (both)"], fill="#f3e5f5")
@@ -513,8 +518,9 @@ def manual_spec():
         "2. L298N 5V-EN jumpers stay ON (on-board 78M05 powers its logic from +12V); their +5V terminals are NOT connected.",
         "3. Remove the ENA/ENB jumpers: each enable is driven by its own Mega PWM pin, both motors of a side get the same command.",
         "4. HC-05 RXD is 3.3 V logic: TX1 -> 1k -> RXD, RXD -> 2k -> GND. TXD -> RX1 directly.",
-        "5. Flywheels: both 130 motors in parallel between VBAT and the IRF540N drain, SR560 Schottky across them (cathode to VBAT).",
-        "   IRF540N is not logic-level (works at 5 V gate with higher Rds_on); IRLZ44N is a drop-in upgrade. 10k gate-source pull-down.",
+        "5. Flywheels: both 130 motors in parallel between VBAT and the MOSFET drain, SR560 Schottky across them (cathode to VBAT):",
+        "   the D4184 module has no flyback diode. Logic-level FET (D4184 / IRLZ44N; IRF540N only half-on at 5 V), 10k G-S pull-down.",
+        "   3-6 V 130 motors on 11.1 V: the HAL scales the flywheel command to FLY_PWM_MAX = 130 (~6 V average).",
         "6. The buck feeds the Mega through its 5V pin (regulator bypassed); 1000 uF on the servo rail for the two MG996R.",
     ]
     legend = [("maroon", "VBAT 11.1 V switched/fused"), ("red", "+5 V / motor +"), ("black", "GND / motor -"),

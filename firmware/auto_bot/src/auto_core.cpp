@@ -114,6 +114,15 @@ struct Core {
   // actuators
   float cmd_l, cmd_r;    // mm/s
   int16_t pwm_l, pwm_r;  // last output
+  // per-wheel speed loop (encoders): ring of (encoder - reference) travel, integral terms
+  float ref_l, ref_r;    // reference travel (mm), first-order response of the command
+  float enc_mm_l, enc_mm_r;
+  float hist_ref[2][cfg::SPD_WIN + 1], hist_enc[2][cfg::SPD_WIN + 1];
+  uint8_t hist_k, hist_n;
+  float pi_int[2];       // integral term (PWM)
+  float pi_cmd_prev[2];
+  float v_ref_w[2], v_enc_w[2];  // window speeds (telemetry)
+  int16_t pi_out[2];
   float arm_cur;
   int16_t arm_tgt, grip;
   // bookkeeping
@@ -214,10 +223,14 @@ float pwm_to_speed(int16_t pwm) {
   return pwm < 0 ? -v : v;
 }
 
+int16_t to_pwm(float v);
+
 void odometry(const AutoInputs *in) {
   const float tau = cfg::LAG_MS * 0.001f;
   float a = expf(-C.dt / tau);
-  float al = pwm_to_speed(C.pwm_l), ar = pwm_to_speed(C.pwm_r);
+  // model response to the command applied over the last step (= the feed-forward PWM). Without encoders this is
+  // the dead reckoning; with them it is the speed loop's reference.
+  float al = pwm_to_speed(to_pwm(C.cmd_l)), ar = pwm_to_speed(to_pwm(C.cmd_r));
   // exact travel of a first-order lag towards the applied command over dt
   float dl = al * C.dt + (C.vl - al) * tau * (1.0f - a);
   float dr = ar * C.dt + (C.vr - ar) * tau * (1.0f - a);
@@ -228,6 +241,29 @@ void odometry(const AutoInputs *in) {
   C.enc_l_prev = in->enc_l;
   C.enc_r_prev = in->enc_r;
   if (el != 0 || er != 0) C.enc_ok = true;
+  // speed loop bookkeeping: reference travel vs encoder travel over a window of SPD_WIN steps
+  C.ref_l += dl;
+  C.ref_r += dr;
+  C.enc_mm_l += (float)el * cfg::MM_PER_TICK;
+  C.enc_mm_r += (float)er * cfg::MM_PER_TICK;
+  C.hist_k = (uint8_t)((C.hist_k + 1) % (cfg::SPD_WIN + 1));
+  C.hist_ref[0][C.hist_k] = C.ref_l; C.hist_ref[1][C.hist_k] = C.ref_r;
+  C.hist_enc[0][C.hist_k] = C.enc_mm_l; C.hist_enc[1][C.hist_k] = C.enc_mm_r;
+  if (C.hist_n < cfg::SPD_WIN) ++C.hist_n;
+  {
+    int k0 = (C.hist_k + cfg::SPD_WIN + 1 - C.hist_n) % (cfg::SPD_WIN + 1);
+    float span = (float)C.hist_n * C.dt;
+    for (int w = 0; w < 2; ++w) {
+      C.v_ref_w[w] = C.hist_n ? (C.hist_ref[w][C.hist_k] - C.hist_ref[w][k0]) / span : 0.0f;
+      C.v_enc_w[w] = C.hist_n ? (C.hist_enc[w][C.hist_k] - C.hist_enc[w][k0]) / span : 0.0f;
+    }
+  }
+  // integral term: travel error of this step (exact, quantised to one tick)
+  if (C.enc_ok) {
+    float de[2] = {dl - (float)el * cfg::MM_PER_TICK, dr - (float)er * cfg::MM_PER_TICK};
+    for (int w = 0; w < 2; ++w)
+      C.pi_int[w] = clampf(C.pi_int[w] + cfg::SPD_KI * de[w], -cfg::SPD_I_MAX, cfg::SPD_I_MAX);
+  }
   if (C.enc_ok) { dl = (float)el * cfg::MM_PER_TICK; dr = (float)er * cfg::MM_PER_TICK; }
   C.odo += 0.5f * (dl + dr);
   C.dyaw = (dr - dl) / cfg::TRACK;
@@ -1353,6 +1389,29 @@ int16_t to_pwm(float v) {
   return v < 0 ? (int16_t)-q : q;
 }
 
+// Per-wheel speed loop: feed-forward + PI on the encoder speed error relative to the model reference.
+// Command 0 = brake (PWM 0, L298N fast brake) and a cleared integral; a direction change also clears it.
+int16_t wheel_pwm(int w, float cmd) {
+  if (fabsf(cmd) < 0.5f) { C.pi_int[w] = 0; C.pi_cmd_prev[w] = 0; C.pi_out[w] = 0; return 0; }
+  if (cmd * C.pi_cmd_prev[w] < 0.0f) C.pi_int[w] = 0;
+  C.pi_cmd_prev[w] = cmd;
+  float ff = (float)to_pwm(cmd);
+  if (!C.enc_ok) { C.pi_out[w] = 0; return (int16_t)ff; }
+  float corr = cfg::SPD_KP * (C.v_ref_w[w] - C.v_enc_w[w]) + C.pi_int[w];
+  float u = ff + corr;
+  if (u > 255.0f || u < -255.0f) {   // anti-windup: do not let the integral grow into saturation
+    float lim = u > 0 ? 255.0f : -255.0f;
+    C.pi_int[w] = clampf(C.pi_int[w] - (u - lim), -cfg::SPD_I_MAX, cfg::SPD_I_MAX);
+    u = lim;
+  }
+  // never reverse the wheel against the command: at worst coast the motor (PWM 0)
+  if (cmd > 0 && u < 0) u = 0;
+  if (cmd < 0 && u > 0) u = 0;
+  int16_t q = (int16_t)(u >= 0 ? u + 0.5f : u - 0.5f);
+  C.pi_out[w] = (int16_t)(q - (int16_t)ff);
+  return q;
+}
+
 }  // namespace
 
 // =============================================================================================
@@ -1428,8 +1487,8 @@ void auto_step(const AutoInputs *in, AutoOutputs *out) {
   float da = cfg::ARM_RATE * C.dt;
   float diff = (float)C.arm_tgt - C.arm_cur;
   C.arm_cur += clampf(diff, -da, da);
-  C.pwm_l = to_pwm(C.cmd_l);
-  C.pwm_r = to_pwm(C.cmd_r);
+  C.pwm_l = wheel_pwm(0, C.cmd_l);
+  C.pwm_r = wheel_pwm(1, C.cmd_r);
 
   if (out) {
     out->pwm_l = C.pwm_l;
@@ -1466,6 +1525,13 @@ void auto_get_debug(AutoDebug *d) {
   d->clone_a_sticker = C.ca_node >= 0 ? (uint8_t)C.ca_node : 255;
   d->clone_b_sticker = C.cb_node >= 0 ? (uint8_t)C.cb_node : 255;
   d->jedi_node = C.jedi_node >= 0 ? (uint8_t)C.jedi_node : 255;
+  d->v_ref_l = C.v_ref_w[0];
+  d->v_ref_r = C.v_ref_w[1];
+  d->v_enc_l = C.v_enc_w[0];
+  d->v_enc_r = C.v_enc_w[1];
+  d->pi_l = C.pi_out[0];
+  d->pi_r = C.pi_out[1];
+  d->spd_loop = C.enc_ok;
 }
 
 const char *auto_prim_name(uint8_t prim) { return prim < P_COUNT ? kPrimNames[prim] : "?"; }

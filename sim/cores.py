@@ -30,7 +30,9 @@ class AutoDebug(C.Structure):
                 ("seg_phase", C.c_uint8), ("box_found", C.c_uint8), ("clone2_found", C.c_uint8),
                 ("map_valid", C.c_uint8), ("enc_used", C.c_uint8), ("pit_tries", C.c_uint16), ("err_code", C.c_int16),
                 ("clone_a_node", C.c_uint8), ("sticker_mask", C.c_uint8),
-                ("clone_a_sticker", C.c_uint8), ("clone_b_sticker", C.c_uint8), ("jedi_node", C.c_uint8)]
+                ("clone_a_sticker", C.c_uint8), ("clone_b_sticker", C.c_uint8), ("jedi_node", C.c_uint8),
+                ("v_ref_l", C.c_float), ("v_ref_r", C.c_float), ("v_enc_l", C.c_float), ("v_enc_r", C.c_float),
+                ("pi_l", C.c_int16), ("pi_r", C.c_int16), ("spd_loop", C.c_uint8)]
 
 
 class ManualInputs(C.Structure):

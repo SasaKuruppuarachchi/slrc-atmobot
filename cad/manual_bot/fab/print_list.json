@@ -1,0 +1,248 @@
+{
+ "material": "PETG",
+ "density_g_cm3": 1.27,
+ "nozzle_mm": 0.4,
+ "rate_g_per_h": 12,
+ "total_g": 569,
+ "total_h": 47.6,
+ "parts": [
+  {
+   "part": "wheel",
+   "qty": 4,
+   "volume_cm3": 48.63,
+   "grams_each": 37.1,
+   "minutes_each": 185,
+   "size_mm": [
+    80.0,
+    80.0,
+    35.0
+   ],
+   "settings": "outer face (web) on the bed, cup opening up: no supports. 0.2 mm layers, 4 perimeters, 30 % gyroid. The radial M3 grub hole and the rim access hole print horizontal (dia 3.2 / 3.5, fine without support); the M3 nut slides into the trap from the hub face. 5 O-ring grooves: print the groove test ring first",
+   "stl": "fab/print/wheel.stl"
+  },
+  {
+   "part": "motor_cap",
+   "qty": 4,
+   "volume_cm3": 21.46,
+   "grams_each": 20.4,
+   "minutes_each": 102,
+   "size_mm": [
+    44.0,
+    55.5,
+    15.2
+   ],
+   "settings": "top face (z 58) on the bed, half-bore opening up: no supports. 4 perimeters, 40 %; the face-plate counterbore prints as an overhang of 1.8 mm (fine)",
+   "stl": "fab/print/motor_cap.stl"
+  },
+  {
+   "part": "motor_cradle",
+   "qty": 4,
+   "volume_cm3": 20.47,
+   "grams_each": 19.5,
+   "minutes_each": 97,
+   "size_mm": [
+    44.0,
+    55.5,
+    15.2
+   ],
+   "settings": "bottom face (z 27) on the bed, half-bore opening up: no supports. 4 perimeters, 40 %; the 6 hex nut traps are on the bed side (bridged by the bolt holes)",
+   "stl": "fab/print/motor_cradle.stl"
+  },
+  {
+   "part": "rear_column",
+   "qty": 2,
+   "volume_cm3": 3.54,
+   "grams_each": 4.5,
+   "minutes_each": 22,
+   "size_mm": [
+    10.0,
+    10.0,
+    51.0
+   ],
+   "settings": "standing, 100 % infill (print both together)",
+   "stl": "fab/print/rear_column.stl"
+  },
+  {
+   "part": "pivot_sleeve",
+   "qty": 1,
+   "volume_cm3": 0.07,
+   "grams_each": 0.1,
+   "minutes_each": 8,
+   "size_mm": [
+    7.0,
+    7.0,
+    4.0
+   ],
+   "settings": "standing, 100 % infill",
+   "stl": "fab/print/pivot_sleeve.stl"
+  },
+  {
+   "part": "arm_hub",
+   "qty": 1,
+   "volume_cm3": 3.53,
+   "grams_each": 3.8,
+   "minutes_each": 19,
+   "size_mm": [
+    32.0,
+    32.0,
+    6.0
+   ],
+   "settings": "arm-plate face (y 21) on the bed, 625ZZ pocket opening up: no supports. 0.15 mm layers, 5 perimeters, 60 %; 2 heat-set inserts; seat 16.0 nominal: print the test ring first",
+   "stl": "fab/print/arm_hub.stl"
+  },
+  {
+   "part": "stop_sleeve",
+   "qty": 1,
+   "volume_cm3": 0.14,
+   "grams_each": 0.2,
+   "minutes_each": 8,
+   "size_mm": [
+    5.0,
+    5.0,
+    10.0
+   ],
+   "settings": "standing, 100 % infill; dia 5.0 outside (it is the lift hard-stop pin in the left cheek's arc slot: check with calipers), 2.6 bore: the M3 x 16 self-taps into it",
+   "stl": "fab/print/stop_sleeve.stl"
+  },
+  {
+   "part": "arm_spacer",
+   "qty": 1,
+   "volume_cm3": 4.15,
+   "grams_each": 5.3,
+   "minutes_each": 26,
+   "size_mm": [
+    7.0,
+    34.0,
+    20.0
+   ],
+   "settings": "flat (z face down), 100 % infill; 2 x dia 3.4 through-holes",
+   "stl": "fab/print/arm_spacer.stl"
+  },
+  {
+   "part": "claw_head",
+   "qty": 1,
+   "volume_cm3": 53.29,
+   "grams_each": 40.6,
+   "minutes_each": 203,
+   "size_mm": [
+    75.0,
+    67.0,
+    58.0
+   ],
+   "settings": "front face (x 216) on the bed, lugs and servo strip up: the servo window and the pinion cavity are vertical; the rack window is a horizontal tunnel (6.6 mm) bridged 77 mm - slow bridging, fan 100 %. 0.2 mm, 4 perimeters, 30 %; 8 heat-set inserts (strip 4, lugs 4)",
+   "stl": "fab/print/claw_head.stl"
+  },
+  {
+   "part": "rod_end_block",
+   "qty": 2,
+   "volume_cm3": 3.55,
+   "grams_each": 4.5,
+   "minutes_each": 23,
+   "size_mm": [
+    11.0,
+    56.0,
+    6.0
+   ],
+   "settings": "outer face on the bed, 100 %; dia 3.9 holes: press onto the rod ends + a drop of CA",
+   "stl": "fab/print/rod_end_block.stl"
+  },
+  {
+   "part": "pinion",
+   "qty": 1,
+   "volume_cm3": 4.43,
+   "grams_each": 5.6,
+   "minutes_each": 28,
+   "size_mm": [
+    24.0,
+    24.0,
+    14.0
+   ],
+   "settings": "gear face (x 213) on the bed, boss up: no supports. 0.15 mm layers, 100 %; the 4 countersinks face up (print as drawn)",
+   "stl": "fab/print/pinion.stl"
+  },
+  {
+   "part": "finger",
+   "qty": 2,
+   "volume_cm3": 31.66,
+   "grams_each": 24.1,
+   "minutes_each": 121,
+   "size_mm": [
+    89.0,
+    56.0,
+    18.0
+   ],
+   "settings": "pad outer face on the bed (carriage up, rod bores vertical = good bushings): no supports. 0.2 mm, 4 perimeters, 25 %; ream the dia 4.3 bores with a 4.2 drill if tight",
+   "stl": "fab/print/finger.stl"
+  },
+  {
+   "part": "rack",
+   "qty": 2,
+   "volume_cm3": 4.16,
+   "grams_each": 5.3,
+   "minutes_each": 26,
+   "size_mm": [
+    85.0,
+    7.2,
+    8.0
+   ],
+   "settings": "front face (x 213) on the bed: teeth are vertical prisms, no supports. 0.15 mm layers, 100 %",
+   "stl": "fab/print/rack.stl"
+  },
+  {
+   "part": "breech",
+   "qty": 1,
+   "volume_cm3": 109.54,
+   "grams_each": 83.5,
+   "minutes_each": 417,
+   "size_mm": [
+    110.5,
+    74.0,
+    114.0
+   ],
+   "settings": "rear face (u -188) on the bed, barrel socket up: chamber, bore, sockets and motor pods print as vertical walls. The hopper outlet (dia 44) and the flywheel slots are horizontal openings: tree supports only under the hopper-socket ring, the slots bridge 6.6 / 13 mm. 0.2 mm, 4 perimeters, 30 %",
+   "stl": "fab/print/breech.stl"
+  },
+  {
+   "part": "feed_slider",
+   "qty": 1,
+   "volume_cm3": 37.96,
+   "grams_each": 19.3,
+   "minutes_each": 96,
+   "size_mm": [
+    30.0,
+    44.3,
+    30.0
+   ],
+   "settings": "+y side face on the bed (pin slot side up): no supports; 3 perimeters, 15 % (light: it is a 30 x 30 x 41.5 block); sand the face that pushes the ball and the keel",
+   "stl": "fab/print/feed_slider.stl"
+  },
+  {
+   "part": "flywheel",
+   "qty": 2,
+   "volume_cm3": 8.91,
+   "grams_each": 11.3,
+   "minutes_each": 57,
+   "size_mm": [
+    45.0,
+    45.0,
+    13.5
+   ],
+   "settings": "rim face (w +5) on the bed, hub up: no supports. 0.15 mm, 100 % (balance!); dia 1.9 bore: press on the dia 2 motor shaft",
+   "stl": "fab/print/flywheel.stl"
+  },
+  {
+   "part": "pod_cap",
+   "qty": 2,
+   "volume_cm3": 1.4,
+   "grams_each": 1.8,
+   "minutes_each": 9,
+   "size_mm": [
+    28.0,
+    24.0,
+    3.0
+   ],
+   "settings": "flat, 100 %",
+   "stl": "fab/print/pod_cap.stl"
+  }
+ ]
+}

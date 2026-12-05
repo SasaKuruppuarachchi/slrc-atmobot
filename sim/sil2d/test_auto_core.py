@@ -118,7 +118,7 @@ class AutoCoreTest(unittest.TestCase):
     def test_debug_struct_defaults(self):
         d = cores.AutoDebug()
         self.lib.auto_get_debug(d)
-        self.assertEqual(C.sizeof(cores.AutoDebug), 28)
+        self.assertEqual(C.sizeof(cores.AutoDebug), 52)
         self.assertEqual(d.clone_a_node, 255)        # no clone grabbed yet
         self.assertEqual(d.sticker_mask, 0)
         self.assertEqual((d.clone_a_sticker, d.clone_b_sticker, d.jedi_node), (255, 255, 255))

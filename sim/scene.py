@@ -324,13 +324,25 @@ def build_objects(stage, box_junction=A.BOX_DEFAULT):
 
 # ======================================================================= robots
 AUTO = dict(
-    wheel_r=0.033, track=0.150, wheel_w=0.026, deck=(-0.080, 0.100), deck_w=0.130,
-    caster=(-0.065, 0.0127), pivot=(0.070, 0.085), arm_L=0.180,
-    qtr_x=0.085, qtr_pitch=0.009525, us=(0.105, 0.040), mass=0.85, vmax=1.15,
+    # buildable rebuild (cad/auto_bot/manifest.json): axle 20 mm further forward under the chassis, so the decks,
+    # casters, skid, sonar and shoulder sit 20 mm further back in the robot frame; the QTR line stays at 85
+    wheel_r=0.033, track=0.150, wheel_w=0.026, deck=(-0.100, 0.080), deck_w=0.130,
+    caster=(-0.085, 0.0127), skid=(0.060, 0.0125), pivot=(0.050, 0.085), arm_L=0.180, head_split=0.170,
+    qtr_x=0.085, qtr_pitch=0.009525, us=(0.085, 0.040), mass=1.089, vmax=1.00,
+    m_chassis=0.843, com_chassis=(-0.0265, -0.0033, 0.0488), m_wheel=0.037, m_arm=0.134,
+    com_arm=(0.0807, 0.0002, 0.0003),   # relative to the shoulder pivot
+    # DC gearmotor at the tyre, same model and numbers as sim/sil2d/world.py: F = F_stall*duty - b*v - F_c,
+    # F_c = F_stall*deadband/255 (the 20-count dead band), b = (F_stall - F_c)/vmax (back-EMF: 1.00 m/s at 255)
+    f_stall=4.7, deadband=20,
 )
+AUTO["f_c"] = AUTO["f_stall"] * AUTO["deadband"] / 255.0
+AUTO["b_emf"] = (AUTO["f_stall"] - AUTO["f_c"]) / AUTO["vmax"]
 MANUAL = dict(
     wheel_r=0.0425, wheelbase=0.160, track=0.200, wheel_w=0.035, deck=(-0.130, 0.130), deck_w=0.170,
-    pivot=(0.130, 0.100), claw_L=0.120, muzzle=(0.060, 0.180), pitch=12.0, mass=1.9, vmax=0.55,
+    pivot=(0.130, 0.100), claw_L=0.120, head_split=0.184, muzzle=(0.060, 0.180), pitch=12.0, mass=2.243, vmax=0.55,
+    # buildable rebuild (cad/manual_bot/manifest.json, masses from the CAD volumes + datasheets)
+    m_chassis=1.7635, com_chassis=(-0.0022, -0.0030, 0.0754), m_wheel=0.0587, m_claw=0.1892,
+    com_claw=(0.0479, 0.0001, 0.0032),   # relative to the lift pivot
 )
 
 
@@ -357,7 +369,7 @@ def _load_cad(stage, robot, link, parent_path, link_origin, split=None):
     """Attach CAD STL visual for a link if available. link_origin: link frame origin in robot frame (m).
 
     split = (x_mm, other_parent_path, other_origin): triangles whose centroid lies beyond x_mm (robot frame)
-    go to another link (used to put the gripper crossbar of the CAD arm on the level-kept head link)."""
+    go to another link (used to put the gripper crossbar of the CAD arm on the head link)."""
     man = os.path.join(REPO, "cad", robot, "manifest.json")
     if not os.path.exists(man):
         return False
@@ -419,14 +431,14 @@ def build_auto_bot(stage, root="/World/AutoBot", pose=(0, 0, 0), use_cad=True):
     grip = K.physics_material(stage, "Rubber", 0.6, 0.55, combine="min")
 
     d0, d1 = P["deck"]
-    ch = _link(stage, root + "/chassis", (0, 0, 0), P["mass"] - 0.2, (0.18, 0.13, 0.05))
-    UsdPhysics.MassAPI(ch).CreateCenterOfMassAttr(Gf.Vec3f(-0.035, 0, 0.045))   # battery at the rear
+    ch = _link(stage, root + "/chassis", (0, 0, 0), P["m_chassis"], (0.18, 0.13, 0.05))
+    UsdPhysics.MassAPI(ch).CreateCenterOfMassAttr(Gf.Vec3f(*P["com_chassis"]))   # battery at the rear
     K.box(stage, root + "/chassis/col", (d1 - d0, P["deck_w"], 0.043), ((d0 + d1) / 2, 0, 0.0415), visible=False)
     for k, cy in enumerate((0.045, -0.045)):   # two rear ball casters at the corners (2016 build photos)
         cs = K.sphere(stage, root + f"/chassis/caster{k}", P["caster"][1], (P["caster"][0], cy, P["caster"][1]), visible=False)
         K.bind_physics_material(cs, slick)
     # PTFE skid under the QTR bracket: stops the bot nosing over when the arm/payload is forward
-    sk = K.sphere(stage, root + "/chassis/front_skid", 0.010, (0.070, 0, 0.013), visible=False)  # Ø20, 3 mm clear: only touches when pitched forward
+    sk = K.sphere(stage, root + "/chassis/front_skid", 0.010, (P["skid"][0], 0, P["skid"][1]), visible=False)  # Ø20: only touches when pitched forward
     K.bind_physics_material(sk, slick)
     cad = use_cad and _load_cad(stage, "auto_bot", "chassis", root + "/chassis", (0, 0, 0))
     if not cad:
@@ -444,28 +456,31 @@ def build_auto_bot(stage, root="/World/AutoBot", pose=(0, 0, 0), use_cad=True):
 
     for side, sy in (("l", 1), ("r", -1)):
         wp = (0, sy * P["track"] / 2, P["wheel_r"])
-        w = _link(stage, root + f"/wheel_{side}", wp, 0.05, (0.066, 0.026, 0.066))
+        w = _link(stage, root + f"/wheel_{side}", wp, P["m_wheel"], (0.066, 0.026, 0.066))
         c = K.sphere(stage, root + f"/wheel_{side}/col", P["wheel_r"], visible=False)
         K.bind_physics_material(c, grip)
         if not (use_cad and _load_cad(stage, "auto_bot", f"wheel_{side}", root + f"/wheel_{side}", wp)):
             K.cylinder(stage, root + f"/wheel_{side}/tyre", P["wheel_r"], P["wheel_w"], axis="Y", mat=tyre)
             K.cylinder(stage, root + f"/wheel_{side}/hub", P["wheel_r"] * 0.55, P["wheel_w"] + 0.002, axis="Y", mat=blue)
+        # wheel drive = the DC gearmotor: velocity drive with damping b*r^2 (back-EMF; USD angular damping is per
+        # degree) and the stall torque as force limit; runtime.AutoBotRT sets the no-load target from the PWM
         K.revolute(stage, root + f"/joints/wheel_{side}", root + "/chassis", root + f"/wheel_{side}", wp, axis="Y",
-                   drive=dict(stiffness=0.0, damping=1e4, max_force=5.0))
+                   drive=dict(stiffness=0.0, damping=P["b_emf"] * P["wheel_r"] ** 2 * math.pi / 180.0,
+                              max_force=P["f_stall"] * P["wheel_r"]))
 
     pv = (P["pivot"][0], 0, P["pivot"][1])
-    arm = _link(stage, root + "/arm", pv, 0.08, (0.18, 0.03, 0.02))
-    UsdPhysics.MassAPI(arm).CreateCenterOfMassAttr(Gf.Vec3f(0.09, 0, 0))
+    arm = _link(stage, root + "/arm", pv, P["m_arm"], (0.18, 0.03, 0.02))
+    UsdPhysics.MassAPI(arm).CreateCenterOfMassAttr(Gf.Vec3f(*P["com_arm"]))
     head_o = (pv[0] + P["arm_L"], 0, pv[2])
     if not (use_cad and _load_cad(stage, "auto_bot", "arm", root + "/arm", pv,
-                                  split=(1000 * (head_o[0] - 0.022), root + "/head", head_o))):
+                                  split=(1000 * P["head_split"], root + "/head", head_o))):
         L = P["arm_L"]
         for sy in (-1, 1):
             K.box(stage, root + f"/arm/beam{sy+1}", (L - 0.02, 0.004, 0.02), ((L - 0.02) / 2, sy * 0.022, 0), mat=camo, collide=False)
         K.box(stage, root + "/arm/head", (0.03, 0.16, 0.012), (L - 0.035, 0, 0.012), mat=camo2, collide=False)
     K.revolute(stage, root + "/joints/shoulder", root + "/chassis", root + "/arm", pv, axis="Y",
-               drive=dict(stiffness=40.0, damping=2.0, max_force=8.0, target_pos=-90.0), lower=-100, upper=60)
-    # gripper head on a parallel-bar linkage: the 'wrist' joint is driven to -shoulder so the head stays level
+               drive=dict(stiffness=40.0, damping=2.0, max_force=8.0, target_pos=-90.0), lower=-98, upper=15)  # = -phi: CAD hard stops -15 / +98
+    # gripper head on its own link behind the "wrist" joint: held at 0 (rigid, as in the CAD) unless runtime.LEVEL_HEAD
     _head(stage, root, "arm", "head", (pv[0] + P["arm_L"], 0, pv[2]), P["arm_L"], 0.070, (0.08, 0.004, 0.04),
           camo2, "auto_bot", "finger", use_cad)
     return root
@@ -482,7 +497,7 @@ def _head(stage, root, arm, head, head_origin, L, half_gap, pad, mat, robot, fin
                                       (head_origin[0], sy * half_gap, head_origin[2]))):
             K.box(stage, fp + "/pad", pad, (0, sy * pad[1] / 2, 0), mat=mat, collide=False)
     K.revolute(stage, root + f"/joints/wrist", root + f"/{arm}", root + f"/{head}", (L, 0, 0), axis="Y",
-               drive=dict(stiffness=20.0, damping=0.5, max_force=6.0, target_pos=90.0), lower=-120, upper=120)
+               drive=dict(stiffness=20.0, damping=0.5, max_force=6.0, target_pos=0.0), lower=-120, upper=120)  # rigid head (runtime.LEVEL_HEAD)
 
 
 def build_manual_bot(stage, root="/World/ManualBot", pose=(0, 0, 0), use_cad=True):
@@ -499,8 +514,8 @@ def build_manual_bot(stage, root="/World/ManualBot", pose=(0, 0, 0), use_cad=Tru
     grip = K.physics_material(stage, "Rubber", 0.6, 0.55, combine="min")
 
     d0, d1 = P["deck"]
-    ch = _link(stage, root + "/chassis", (0, 0, 0), P["mass"] - 0.4, (0.26, 0.17, 0.08))
-    UsdPhysics.MassAPI(ch).CreateCenterOfMassAttr(Gf.Vec3f(0.0, 0, 0.07))
+    ch = _link(stage, root + "/chassis", (0, 0, 0), P["m_chassis"], (0.26, 0.17, 0.08))
+    UsdPhysics.MassAPI(ch).CreateCenterOfMassAttr(Gf.Vec3f(*P["com_chassis"]))
     K.box(stage, root + "/chassis/col", (d1 - d0, P["deck_w"], 0.06), (0, 0, 0.07), visible=False)
     if not (use_cad and _load_cad(stage, "manual_bot", "chassis", root + "/chassis", (0, 0, 0))):
         K.box(stage, root + "/chassis/deck_lo", (d1 - d0, P["deck_w"], 0.003), (0, 0, 0.0415), mat=camo, collide=False)
@@ -522,7 +537,7 @@ def build_manual_bot(stage, root="/World/ManualBot", pose=(0, 0, 0), use_cad=Tru
 
     for name, sx, sy in (("fl", 1, 1), ("fr", 1, -1), ("rl", -1, 1), ("rr", -1, -1)):
         wp = (sx * P["wheelbase"] / 2, sy * P["track"] / 2, P["wheel_r"])
-        _link(stage, root + f"/wheel_{name}", wp, 0.08, (0.085, 0.035, 0.085))
+        _link(stage, root + f"/wheel_{name}", wp, P["m_wheel"], (0.085, 0.035, 0.085))
         c = K.sphere(stage, root + f"/wheel_{name}/col", P["wheel_r"], visible=False)
         K.bind_physics_material(c, grip)
         if not (use_cad and _load_cad(stage, "manual_bot", f"wheel_{name}", root + f"/wheel_{name}", wp)):
@@ -532,17 +547,17 @@ def build_manual_bot(stage, root="/World/ManualBot", pose=(0, 0, 0), use_cad=Tru
                    drive=dict(stiffness=0.0, damping=1e4, max_force=12.0))
 
     pv = (P["pivot"][0], 0, P["pivot"][1])
-    arm = _link(stage, root + "/claw", pv, 0.10, (0.12, 0.05, 0.02))
-    UsdPhysics.MassAPI(arm).CreateCenterOfMassAttr(Gf.Vec3f(0.06, 0, 0))
+    arm = _link(stage, root + "/claw", pv, P["m_claw"], (0.12, 0.05, 0.02))
+    UsdPhysics.MassAPI(arm).CreateCenterOfMassAttr(Gf.Vec3f(*P["com_claw"]))
     head_o = (pv[0] + P["claw_L"], 0, pv[2])
     if not (use_cad and _load_cad(stage, "manual_bot", "claw_arm", root + "/claw", pv,
-                                  split=(1000 * (head_o[0] - 0.022), root + "/head", head_o))):
+                                  split=(1000 * P["head_split"], root + "/head", head_o))):
         L = P["claw_L"]
         for sy in (-1, 1):
             K.box(stage, root + f"/claw/beam{sy+1}", (L - 0.02, 0.005, 0.025), ((L - 0.02) / 2, sy * 0.03, 0), mat=camo, collide=False)
         K.box(stage, root + "/claw/head", (0.025, 0.17, 0.015), (L - 0.04, 0, 0.015), mat=camo2, collide=False)
     K.revolute(stage, root + "/joints/lift", root + "/chassis", root + "/claw", pv, axis="Y",
-               drive=dict(stiffness=60.0, damping=3.0, max_force=12.0, target_pos=-30.0), lower=-60, upper=60)
+               drive=dict(stiffness=60.0, damping=3.0, max_force=12.0, target_pos=-30.0), lower=-38, upper=33)  # = -psi: CAD hard stops psi -33 / +38
     _head(stage, root, "claw", "head", (pv[0] + P["claw_L"], 0, pv[2]), P["claw_L"], 0.075, (0.07, 0.004, 0.05),
           camo2, "manual_bot", "claw_finger", use_cad)
     return root

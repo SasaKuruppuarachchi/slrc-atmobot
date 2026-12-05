@@ -1,133 +1,433 @@
 {
-  "robot": "MANUAL (SLRC 2016 Avengers, 4WD skid steer)",
+  "robot": "MANUAL (SLRC 2016 Avengers, 4WD skid steer), 2026 buildable revision: 4 mm perspex + PETG",
   "units": "mm",
   "frame": "robot frame per docs/SPEC.md s.2: origin = chassis centre on the ground, +X forward, +Y left, +Z up",
   "home_pose": {
     "claw_psi_deg": 0.0,
-    "claw_gap_mm": 150.0
+    "claw_gap_mm": 150.0,
+    "feeder_deg": 20.0
   },
-  "mesh_convention": "every STL is in the robot frame at the home pose (no per-link offset); in a URDF set each child link's visual/collision origin to -(joint origin_mm)",
+  "mesh_convention": "every STL is in the robot frame at the home pose (no per-link offset); in a URDF set each child link's visual/collision origin to -(joint origin_mm). Render EITHER the link stl OR all of its visual_parts (they sum to the link stl)",
   "links": {
     "chassis": {
       "stl": "stl/chassis.stl",
-      "color": [
-        0.42,
-        0.44,
-        0.25
-      ],
-      "mass_kg_estimate": 1.55,
       "step": "step/chassis.step",
-      "note": "includes the launcher (barrel, flywheel pods + motors, breech, hopper, feeder servo) and both decks"
+      "color": [
+        0.784,
+        0.871,
+        0.91
+      ],
+      "visual_parts": {
+        "acrylic": {
+          "stl": "stl/parts/chassis__acrylic.stl",
+          "color": [
+            0.784,
+            0.871,
+            0.91
+          ],
+          "opacity": 0.35
+        },
+        "metal": {
+          "stl": "stl/parts/chassis__metal.stl",
+          "color": [
+            0.753,
+            0.761,
+            0.776
+          ]
+        },
+        "steel": {
+          "stl": "stl/parts/chassis__steel.stl",
+          "color": [
+            0.588,
+            0.596,
+            0.62
+          ]
+        },
+        "black": {
+          "stl": "stl/parts/chassis__black.stl",
+          "color": [
+            0.094,
+            0.094,
+            0.102
+          ]
+        },
+        "brass": {
+          "stl": "stl/parts/chassis__brass.stl",
+          "color": [
+            0.71,
+            0.569,
+            0.259
+          ]
+        },
+        "petg": {
+          "stl": "stl/parts/chassis__petg.stl",
+          "color": [
+            0.922,
+            0.431,
+            0.137
+          ]
+        },
+        "battery": {
+          "stl": "stl/parts/chassis__battery.stl",
+          "color": [
+            0.157,
+            0.235,
+            0.471
+          ]
+        },
+        "red": {
+          "stl": "stl/parts/chassis__red.stl",
+          "color": [
+            0.745,
+            0.11,
+            0.118
+          ]
+        },
+        "pcb_blue": {
+          "stl": "stl/parts/chassis__pcb_blue.stl",
+          "color": [
+            0.098,
+            0.294,
+            0.706
+          ]
+        },
+        "nylon": {
+          "stl": "stl/parts/chassis__nylon.stl",
+          "color": [
+            0.882,
+            0.871,
+            0.804
+          ]
+        },
+        "white": {
+          "stl": "stl/parts/chassis__white.stl",
+          "color": [
+            0.941,
+            0.941,
+            0.925
+          ]
+        },
+        "tube": {
+          "stl": "stl/parts/chassis__tube.stl",
+          "color": [
+            0.839,
+            0.91,
+            0.941
+          ],
+          "opacity": 0.35
+        },
+        "tyre": {
+          "stl": "stl/parts/chassis__tyre.stl",
+          "color": [
+            0.078,
+            0.078,
+            0.078
+          ]
+        },
+        "ball": {
+          "stl": "stl/parts/chassis__ball.stl",
+          "color": [
+            0.98,
+            0.98,
+            0.961
+          ]
+        }
+      },
+      "mass_kg_estimate": 1.7635,
+      "com_mm": [
+        -2.2,
+        -3.0,
+        75.4
+      ],
+      "note": "includes the launcher (breech, tubes, flywheels + 130 motors, SG90 feeder), both decks, 4 drive motors in their clamps, electronics, 3 ping-pong balls and a 60 g wiring allowance at (-10, 0, 75); acrylic and tubes are clear (render the visual_parts)"
+    },
+    "claw_arm": {
+      "stl": "stl/claw_arm.stl",
+      "step": "step/claw_arm.step",
+      "color": [
+        0.922,
+        0.431,
+        0.137
+      ],
+      "visual_parts": {
+        "acrylic": {
+          "stl": "stl/parts/claw_arm__acrylic.stl",
+          "color": [
+            0.784,
+            0.871,
+            0.91
+          ],
+          "opacity": 0.35
+        },
+        "metal": {
+          "stl": "stl/parts/claw_arm__metal.stl",
+          "color": [
+            0.753,
+            0.761,
+            0.776
+          ]
+        },
+        "steel": {
+          "stl": "stl/parts/claw_arm__steel.stl",
+          "color": [
+            0.588,
+            0.596,
+            0.62
+          ]
+        },
+        "petg": {
+          "stl": "stl/parts/claw_arm__petg.stl",
+          "color": [
+            0.922,
+            0.431,
+            0.137
+          ]
+        },
+        "black": {
+          "stl": "stl/parts/claw_arm__black.stl",
+          "color": [
+            0.094,
+            0.094,
+            0.102
+          ]
+        }
+      },
+      "mass_kg_estimate": 0.1892,
+      "com_mm": [
+        177.9,
+        0.1,
+        103.2
+      ]
     },
     "wheel_fl": {
       "stl": "stl/wheel_fl.stl",
-      "color": [
-        0.08,
-        0.08,
-        0.08
-      ],
-      "mass_kg_estimate": 0.06,
       "step": "step/wheel_fl.step",
-      "visual_accents": [
-        {
-          "stl": "stl/wheel_fl_hub.stl",
-          "color": [
-            0.78,
-            0.1,
-            0.1
-          ]
-        }
-      ]
-    },
-    "wheel_fr": {
-      "stl": "stl/wheel_fr.stl",
       "color": [
-        0.08,
-        0.08,
-        0.08
+        0.078,
+        0.078,
+        0.078
       ],
-      "mass_kg_estimate": 0.06,
-      "step": "step/wheel_fr.step",
-      "visual_accents": [
-        {
-          "stl": "stl/wheel_fr_hub.stl",
+      "visual_parts": {
+        "petg": {
+          "stl": "stl/parts/wheel_fl__petg.stl",
           "color": [
-            0.78,
-            0.1,
-            0.1
+            0.922,
+            0.431,
+            0.137
+          ]
+        },
+        "tyre": {
+          "stl": "stl/parts/wheel_fl__tyre.stl",
+          "color": [
+            0.078,
+            0.078,
+            0.078
+          ]
+        },
+        "steel": {
+          "stl": "stl/parts/wheel_fl__steel.stl",
+          "color": [
+            0.588,
+            0.596,
+            0.62
           ]
         }
+      },
+      "mass_kg_estimate": 0.0587,
+      "com_mm": [
+        80.0,
+        103.6,
+        42.5
       ]
     },
     "wheel_rl": {
       "stl": "stl/wheel_rl.stl",
-      "color": [
-        0.08,
-        0.08,
-        0.08
-      ],
-      "mass_kg_estimate": 0.06,
       "step": "step/wheel_rl.step",
-      "visual_accents": [
-        {
-          "stl": "stl/wheel_rl_hub.stl",
+      "color": [
+        0.078,
+        0.078,
+        0.078
+      ],
+      "visual_parts": {
+        "petg": {
+          "stl": "stl/parts/wheel_rl__petg.stl",
           "color": [
-            0.78,
-            0.1,
-            0.1
+            0.922,
+            0.431,
+            0.137
+          ]
+        },
+        "steel": {
+          "stl": "stl/parts/wheel_rl__steel.stl",
+          "color": [
+            0.588,
+            0.596,
+            0.62
+          ]
+        },
+        "tyre": {
+          "stl": "stl/parts/wheel_rl__tyre.stl",
+          "color": [
+            0.078,
+            0.078,
+            0.078
           ]
         }
+      },
+      "mass_kg_estimate": 0.0587,
+      "com_mm": [
+        -80.0,
+        103.6,
+        42.5
       ]
     },
     "wheel_rr": {
       "stl": "stl/wheel_rr.stl",
-      "color": [
-        0.08,
-        0.08,
-        0.08
-      ],
-      "mass_kg_estimate": 0.06,
       "step": "step/wheel_rr.step",
-      "visual_accents": [
-        {
-          "stl": "stl/wheel_rr_hub.stl",
+      "color": [
+        0.078,
+        0.078,
+        0.078
+      ],
+      "visual_parts": {
+        "petg": {
+          "stl": "stl/parts/wheel_rr__petg.stl",
           "color": [
-            0.78,
-            0.1,
-            0.1
+            0.922,
+            0.431,
+            0.137
+          ]
+        },
+        "steel": {
+          "stl": "stl/parts/wheel_rr__steel.stl",
+          "color": [
+            0.588,
+            0.596,
+            0.62
+          ]
+        },
+        "tyre": {
+          "stl": "stl/parts/wheel_rr__tyre.stl",
+          "color": [
+            0.078,
+            0.078,
+            0.078
           ]
         }
+      },
+      "mass_kg_estimate": 0.0587,
+      "com_mm": [
+        -80.0,
+        -103.6,
+        42.5
       ]
     },
-    "claw_arm": {
-      "stl": "stl/claw_arm.stl",
+    "wheel_fr": {
+      "stl": "stl/wheel_fr.stl",
+      "step": "step/wheel_fr.step",
       "color": [
-        0.76,
-        0.7,
-        0.5
+        0.078,
+        0.078,
+        0.078
       ],
-      "mass_kg_estimate": 0.09,
-      "step": "step/claw_arm.step"
+      "visual_parts": {
+        "petg": {
+          "stl": "stl/parts/wheel_fr__petg.stl",
+          "color": [
+            0.922,
+            0.431,
+            0.137
+          ]
+        },
+        "steel": {
+          "stl": "stl/parts/wheel_fr__steel.stl",
+          "color": [
+            0.588,
+            0.596,
+            0.62
+          ]
+        },
+        "tyre": {
+          "stl": "stl/parts/wheel_fr__tyre.stl",
+          "color": [
+            0.078,
+            0.078,
+            0.078
+          ]
+        }
+      },
+      "mass_kg_estimate": 0.0587,
+      "com_mm": [
+        80.0,
+        -103.6,
+        42.5
+      ]
     },
     "claw_finger_l": {
       "stl": "stl/claw_finger_l.stl",
+      "step": "step/claw_finger_l.step",
       "color": [
-        0.33,
-        0.37,
-        0.2
+        0.922,
+        0.431,
+        0.137
       ],
-      "mass_kg_estimate": 0.005,
-      "step": "step/claw_finger_l.step"
+      "visual_parts": {
+        "petg": {
+          "stl": "stl/parts/claw_finger_l__petg.stl",
+          "color": [
+            0.922,
+            0.431,
+            0.137
+          ]
+        },
+        "steel": {
+          "stl": "stl/parts/claw_finger_l__steel.stl",
+          "color": [
+            0.588,
+            0.596,
+            0.62
+          ]
+        }
+      },
+      "mass_kg_estimate": 0.0279,
+      "com_mm": [
+        222.9,
+        68.2,
+        101.6
+      ]
     },
     "claw_finger_r": {
       "stl": "stl/claw_finger_r.stl",
+      "step": "step/claw_finger_r.step",
       "color": [
-        0.33,
-        0.37,
-        0.2
+        0.922,
+        0.431,
+        0.137
       ],
-      "mass_kg_estimate": 0.005,
-      "step": "step/claw_finger_r.step"
+      "visual_parts": {
+        "petg": {
+          "stl": "stl/parts/claw_finger_r__petg.stl",
+          "color": [
+            0.922,
+            0.431,
+            0.137
+          ]
+        },
+        "steel": {
+          "stl": "stl/parts/claw_finger_r__steel.stl",
+          "color": [
+            0.588,
+            0.596,
+            0.62
+          ]
+        }
+      },
+      "mass_kg_estimate": 0.0279,
+      "com_mm": [
+        222.9,
+        -68.2,
+        98.4
+      ]
     }
   },
   "joints": {
@@ -240,10 +540,14 @@
       ],
       "home_deg": 0.0,
       "limit_deg": [
-        -30.0,
-        40.0
+        -33.0,
+        38.0
       ],
-      "note": "q = psi (elevation from +X). Presets PICK=-25, CARRY=30 deg; grip centre = pivot + 120*(cos psi, 0, sin psi)"
+      "soft_limit_deg": [
+        -30.0,
+        35.0
+      ],
+      "note": "q = psi (elevation from +X). MG996R direct drive (horn bolted to the right arm plate, + = up), 625ZZ on a stationary M5 bolt in the left cheek. Hard stops (pin in the left cheek's arc slot) -33 / +38, firmware soft range -30..35 (joints_manual.h). Presets PICK=-25, CARRY=30; grip centre = pivot + 120*(cos psi, 0, sin psi). Below psi ~ -30 the pad tips reach the floor"
     },
     "claw_finger_l_joint": {
       "parent": "claw_arm",
@@ -266,10 +570,14 @@
       ],
       "home_gap_mm": 150.0,
       "limit_mm": [
-        0.0,
-        75.0
+        -3.5,
+        23.5
       ],
-      "note": "q = (150 - gap)/2 mm; OPEN 150 -> q=0, CLOSED 110 -> q=20"
+      "soft_limit_mm": [
+        -2.5,
+        22.5
+      ],
+      "note": "q = (150 - gap)/2 mm; rack end stops at gap 157 (q=-3.5) and 103 (q=23.5), firmware gap 105..155; OPEN 150 -> q=0, CLOSED 116 -> q=17"
     },
     "claw_finger_r_joint": {
       "parent": "claw_arm",
@@ -292,8 +600,12 @@
       ],
       "home_gap_mm": 150.0,
       "limit_mm": [
-        0.0,
-        75.0
+        -3.5,
+        23.5
+      ],
+      "soft_limit_mm": [
+        -2.5,
+        22.5
       ],
       "mimic": {
         "joint": "claw_finger_l_joint",
@@ -301,6 +613,63 @@
         "offset": 0.0
       },
       "note": "q = (150 - gap)/2 mm"
+    }
+  },
+  "mass_kg_total_estimate": 2.243,
+  "com_mm_estimate": {
+    "home_psi0": {
+      "mass_g": 2243,
+      "com_mm": [
+        18.8,
+        -2.3,
+        74.9
+      ],
+      "support_margin_mm": 61.2
+    },
+    "home_psi0_with_cube": {
+      "mass_g": 2323,
+      "com_mm": [
+        27.6,
+        -2.3,
+        75.8
+      ],
+      "support_margin_mm": 52.4
+    },
+    "pick_psi-25": {
+      "mass_g": 2243,
+      "com_mm": [
+        18.3,
+        -2.3,
+        72.2
+      ],
+      "support_margin_mm": 61.7
+    },
+    "pick_psi-25_with_cube": {
+      "mass_g": 2323,
+      "com_mm": [
+        26.7,
+        -2.3,
+        71.0
+      ],
+      "support_margin_mm": 53.3
+    },
+    "carry_psi30": {
+      "mass_g": 2243,
+      "com_mm": [
+        17.8,
+        -2.3,
+        78.0
+      ],
+      "support_margin_mm": 62.2
+    },
+    "carry_psi30_with_cube": {
+      "mass_g": 2323,
+      "com_mm": [
+        26.0,
+        -2.3,
+        81.3
+      ],
+      "support_margin_mm": 54.0
     }
   },
   "launcher_mm": {
@@ -316,16 +685,238 @@
     ],
     "pitch_deg": 12.0,
     "bore_diameter": 46.0,
+    "breech_bore_diameter": 44.0,
     "outer_diameter": 50.0,
     "length": 150.0,
     "breech_center": [
-      -86.722,
-      0.0,
-      148.813
+      -86.72,
+      0,
+      148.81
     ],
-    "note": "spawn the ball at the muzzle centre (or inside the bore) with velocity along direction"
+    "tube": "clear acrylic (PMMA) tube 50 OD x 46 ID (2 mm wall), 86 long (u -86..0), or 50 mm uPVC pressure pipe, OD 50, ID ~45.5; the printed breech carries the bore from u -150 to -86",
+    "ball": {
+      "diameter": 40.0,
+      "mass_g": 2.7,
+      "rest_center": [
+        -71.01,
+        0,
+        151.85
+      ],
+      "hopper_capacity": 3
+    },
+    "flywheels": {
+      "diameter": 50.0,
+      "squeeze_mm": 3.5,
+      "axes_mm": [
+        {
+          "point": [
+            -47.6,
+            43.25,
+            157.13
+          ],
+          "direction": [
+            -0.207912,
+            0.0,
+            0.978148
+          ]
+        },
+        {
+          "point": [
+            -47.6,
+            -43.25,
+            157.13
+          ],
+          "direction": [
+            -0.207912,
+            0.0,
+            0.978148
+          ]
+        }
+      ],
+      "nip_center": [
+        -47.6,
+        0,
+        157.13
+      ],
+      "motors": "2 x 130-size DC (2 x 8 shaft) on a D4184 logic-level MOSFET module (PWM capped to ~6 V average) with an external SR560 flyback diode across the motors; opposite polarity so both throw forward",
+      "tyres": "2 x O-ring metric 42 x 3.5 NBR70 per flywheel"
+    },
+    "hopper": {
+      "axis_point": [
+        -74.31,
+        0,
+        177.01
+      ],
+      "axis_direction": [
+        -0.207912,
+        0.0,
+        0.978148
+      ],
+      "tube_length": 80.0,
+      "top_center": [
+        -90.95,
+        0,
+        255.26
+      ]
+    },
+    "feeder": {
+      "servo": "SG90",
+      "joint": "servo degrees (joints_manual.h FEED)",
+      "rest_deg": 20.0,
+      "push_deg": 110.0,
+      "mechanism": "scotch yoke: pin in the horn at r 14 drives a slider along the barrel axis; its flat top closes the hopper outlet while pushed (one ball per push)",
+      "stroke_mm": 19.8,
+      "ball_travel_u_mm": [
+        -134.0,
+        -114.2
+      ],
+      "tyre_contact_u_mm": -122.4
+    },
+    "note": "spawn the ball at the muzzle centre (or inside the bore) with velocity along direction; muzzle speed set by the flywheel PWM (SPEC: 0..255 <-> 0..10 m/s)"
   },
-  "glb_preview": "manual_bot.glb (whole assembly, per-body colours; glTF convention: metres, Y up)",
+  "mechanisms": {
+    "claw_lift": {
+      "servo": "MG996R",
+      "drive": "direct: aluminium disc horn bolted (4 x M3) to the right arm plate on the pivot axis",
+      "second_support": "625ZZ in the printed left hub on a stationary M5 x 25 DIN 931 (clamped to the left cheek)",
+      "servo_deg_per_psi_deg": 1.0
+    },
+    "claw": {
+      "servo": "MG996R",
+      "pinion": "PETG, module 1, 20 T, pitch radius 10",
+      "racks": "2 x PETG racks (pitch lines z 110 / 90) pinned in the finger carriages; 4 x dia 4 steel guide rods",
+      "servo_deg_per_gap_mm": -2.8648
+    },
+    "firmware": "firmware/manual_bot/src/joints_manual.h (CLAW_R_PINION 10, LIFT -30..35, CLAW 105..155, FEED rest 20 / push 110)"
+  },
+  "drive": {
+    "motor": "4 x 25GA-370 12 V 300 rpm gearmotor, coaxial with the axles, split PETG clamps + 2 x M3 into the gearbox face",
+    "gearbox_face_y_mm": 101.0,
+    "wheel": "printed PETG wheel (rim 35 wide, y 82.5..117.5) with 5 x metric 76 x 3.5 NBR70 O-ring tyres; 4 mm D bore + M3 grub; the motor clamp nests inside the wheel",
+    "shaft_overhang_mm": "wheel load enters the shaft 3..10 mm from the gearbox face (tread centre y 100 is inboard of the face at y 101); hub engages 6.8 mm of the shortest (9.8) shaft"
+  },
+  "sim_hints": {
+    "wheels": "cylinders r 42.5 x 35 at (+-80, +-100, 42.5) (O-ring tread 31 wide)",
+    "chassis_collider_boxes_mm": [
+      {
+        "center": [
+          0.0,
+          0.0,
+          69.5
+        ],
+        "size": [
+          260.0,
+          170.0,
+          59.0
+        ],
+        "note": "both decks and everything between (z 40..99)"
+      },
+      {
+        "center": [
+          0.0,
+          0.0,
+          33.5
+        ],
+        "size": [
+          208.0,
+          30.0,
+          13.0
+        ],
+        "note": "belly: battery strap / lower deck"
+      },
+      {
+        "center": [
+          -72.0,
+          0.0,
+          128.0
+        ],
+        "size": [
+          116.0,
+          112.0,
+          58.0
+        ],
+        "note": "breech block + flywheel pods + SG90 (x -130..-14, z 99..157)"
+      },
+      {
+        "center": [
+          18.0,
+          0.0,
+          171.0
+        ],
+        "size": [
+          97.0,
+          50.0,
+          50.0
+        ],
+        "note": "barrel tube (approx.; it is pitched 12 deg)"
+      },
+      {
+        "center": [
+          -83.0,
+          0.0,
+          216.0
+        ],
+        "size": [
+          66.0,
+          50.0,
+          89.0
+        ],
+        "note": "hopper tube"
+      },
+      {
+        "center": [
+          140.0,
+          -48.0,
+          100.0
+        ],
+        "size": [
+          41.0,
+          37.0,
+          20.0
+        ],
+        "note": "lift MG996R (x 120..161, y -66..-29)"
+      }
+    ],
+    "claw_collider_boxes_mm_home": [
+      {
+        "center": [
+          150.0,
+          0.0,
+          100.0
+        ],
+        "size": [
+          72.0,
+          42.0,
+          32.0
+        ],
+        "note": "arm plates + hub (x 114..186)"
+      },
+      {
+        "center": [
+          200.0,
+          0.0,
+          105.0
+        ],
+        "size": [
+          32.0,
+          177.0,
+          67.0
+        ],
+        "note": "claw head + rod end blocks (x 183..216, |y| <= 88.5)"
+      }
+    ],
+    "finger_pads": "box 70 x 4 x 50 per finger (x 215..285, z 75..125), inner faces at y +-gap/2",
+    "cube_in_claw": "the 120 mm cube sits against the head front (x 215): its centre is 145 mm from the pivot along the arm, not at the 120 mm grip centre"
+  },
+  "fab": {
+    "dxf": "fab/dxf/*.dxf (4 mm clear cast acrylic)",
+    "cut_sheet": "fab/dxf/manual_bot_cut_sheet.dxf",
+    "print": "fab/print/*.stl (PETG)",
+    "print_list": "fab/print_list.json",
+    "fasteners": "fab/fasteners.json (counted from the CAD)",
+    "interference": "interference.json"
+  },
   "native": "manual_bot.sc (SolidCraft 0.44.1)",
-  "step_assembly": "step/manual_bot.step"
+  "step_assembly": "step/manual_bot.step",
+  "glb_preview": "manual_bot.glb (decimated, metres, Y up, acrylic see-through)"
 }

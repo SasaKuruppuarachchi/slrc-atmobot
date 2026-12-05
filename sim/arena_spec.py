@@ -109,7 +109,7 @@ JEDI = (5, 3)                # Jedi zone: a junction (white 90 mm square), same 
 JEDI_SIZE = 0.09
 # Handover (2016): AUTO stands on a junction of the grid's west edge facing W and sets clone A down
 # AUTO_GRIP_REACH ahead of its axle, beside the grid, in front of the manual bot (firmware auto_config.h).
-AUTO_GRIP_REACH = 0.248
+AUTO_GRIP_REACH = 0.228
 HANDOVER_ROWS = (7, 6, 8)
 
 

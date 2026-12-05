@@ -1,4 +1,5 @@
-"""Write cad/<robot>/manifest.json and cad/arena/manifest.json.
+"""Write cad/arena/manifest.json (AUTO: auto_postprocess.py, MANUAL: manual_postprocess.py, TRACKED:
+tracked_postprocess.py write the robot manifests from their CAD).
 
 All numbers come from docs/SPEC.md sections 1-2 and sim/arena_spec.py.
 Conventions (see cad/README.md):
@@ -7,184 +8,13 @@ Conventions (see cad/README.md):
   * joint "origin_mm" is in the robot frame at the home pose;
     "origin_in_parent_mm" is the same point relative to the parent joint
     frame (all joint frames are axis-aligned with the robot frame at home);
-  * revolute joints: q in rad, positive about "axis" (right-hand rule);
-  * prismatic finger joints: q in mm along "axis" (which points INWARD, so
-    positive q closes the gripper): pad gap = home_gap - 2 q.
 usage: python3 write_manifests.py
 """
 import json
-import math
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CAD = os.path.dirname(HERE)
-
-KHAKI = [0.76, 0.70, 0.50]
-OLIVE = [0.42, 0.44, 0.25]
-DARK_OLIVE = [0.33, 0.37, 0.20]
-BLACK = [0.08, 0.08, 0.08]
-BLUE = [0.12, 0.35, 0.84]
-RED = [0.78, 0.10, 0.10]
-CARBON = [0.09, 0.09, 0.10]
-# colour groups of the AUTO bot (same as tools/build_auto_bot.py)
-AUTO_GROUPS = {"carbon": [0.09, 0.09, 0.10], "brass": [0.71, 0.57, 0.26], "blue": [0.12, 0.43, 0.78],
-               "pcb_blue": [0.10, 0.29, 0.71], "alu": [0.75, 0.76, 0.78], "red": [0.75, 0.11, 0.12],
-               "black": [0.06, 0.06, 0.06], "orange": [0.80, 0.47, 0.16], "white": [0.92, 0.92, 0.92],
-               "acrylic": [0.80, 0.88, 0.92], "tyre": [0.05, 0.05, 0.05]}
-
-
-def add_visual_parts(robot_dir, links):
-    """visual_parts = the link split by colour group (stl/parts/<link>__<group>.stl); together they make up
-    exactly the link's main STL, so render EITHER the main stl OR all of its parts."""
-    pdir = os.path.join(robot_dir, "stl", "parts")
-    if not os.path.isdir(pdir):
-        return
-    for f in sorted(os.listdir(pdir)):
-        link, group = f[:-4].split("__")
-        part = {"stl": f"stl/parts/{f}", "color": AUTO_GROUPS[group]}
-        if group == "acrylic":
-            part["opacity"] = 0.35
-        links[link].setdefault("visual_parts", {})[group] = part
-
-
-def sub(a, b):
-    return [round(x - y, 4) for x, y in zip(a, b)]
-
-
-def joint(parent, child, jtype, origin, axis, parent_origin, **extra):
-    j = {"parent": parent, "child": child, "type": jtype, "origin_mm": origin, "axis": axis,
-         "origin_in_parent_mm": sub(origin, parent_origin)}
-    j.update(extra)
-    return j
-
-
-def auto_manifest():
-    pivot = [70.0, 0.0, 85.0]
-    grip = [70.0 + 180.0, 0.0, 85.0]
-    links = {
-        "chassis": {"stl": "stl/chassis.stl", "color": CARBON, "mass_kg_estimate": 0.655,
-                    "step": "step/chassis.step"},
-        "wheel_l": {"stl": "stl/wheel_l.stl", "color": BLACK, "mass_kg_estimate": 0.03, "step": "step/wheel_l.step"},
-        "wheel_r": {"stl": "stl/wheel_r.stl", "color": BLACK, "mass_kg_estimate": 0.03, "step": "step/wheel_r.step"},
-        "arm": {"stl": "stl/arm.stl", "color": CARBON, "mass_kg_estimate": 0.105, "step": "step/arm.step"},
-        "finger_l": {"stl": "stl/finger_l.stl", "color": CARBON, "mass_kg_estimate": 0.015,
-                     "step": "step/finger_l.step"},
-        "finger_r": {"stl": "stl/finger_r.stl", "color": CARBON, "mass_kg_estimate": 0.015,
-                     "step": "step/finger_r.step"},
-    }
-    add_visual_parts(os.path.join(CAD, "auto_bot"), links)
-    zero = [0.0, 0.0, 0.0]
-    joints = {
-        "wheel_l_joint": joint("chassis", "wheel_l", "revolute", [0.0, 75.0, 33.0], [0, 1, 0], zero,
-                               note="continuous; +q rolls the robot forward (+X)", wheel_radius_mm=33.0),
-        "wheel_r_joint": joint("chassis", "wheel_r", "revolute", [0.0, -75.0, 33.0], [0, 1, 0], zero,
-                               note="continuous; +q rolls the robot forward (+X)", wheel_radius_mm=33.0),
-        "shoulder": joint("chassis", "arm", "revolute", pivot, [0, -1, 0], zero,
-                          home_deg=0.0, limit_deg=[-10.0, 95.0],
-                          note="q = phi (elevation from +X). Presets GRIP=-8, CARRY=60, DROP=40, STOW=90 deg; "
-                               "grip centre = pivot + 180*(cos phi, 0, sin phi)"),
-        "finger_l_joint": joint("arm", "finger_l", "prismatic", grip, [0, -1, 0], pivot,
-                                home_gap_mm=140.0, limit_mm=[0.0, 70.0],
-                                note="q = (140 - gap)/2 mm; OPEN gap 140 -> q=0, CLOSED gap 110 -> q=15"),
-        "finger_r_joint": joint("arm", "finger_r", "prismatic", grip, [0, 1, 0], pivot,
-                                home_gap_mm=140.0, limit_mm=[0.0, 70.0],
-                                mimic={"joint": "finger_l_joint", "multiplier": 1.0, "offset": 0.0},
-                                note="q = (140 - gap)/2 mm"),
-    }
-    return {
-        "robot": "AUTO (SLRC 2016 Avengers, 2WD grid follower)",
-        "units": "mm",
-        "frame": "robot frame per docs/SPEC.md s.1: origin on the ground midway between the drive-wheel "
-                 "contact points, +X forward, +Y left, +Z up",
-        "home_pose": {"shoulder_phi_deg": 0.0, "gripper_gap_mm": 140.0},
-        "mesh_convention": "every STL is in the robot frame at the home pose (no per-link offset); "
-                           "in a URDF set each child link's visual/collision origin to -(joint origin_mm)",
-        "links": links,
-        "joints": joints,
-        "sensors_mm": {
-            "qtr8rc": {"sensor_face_z": 5.0, "x": 85.0, "pitch_y": 9.525,
-                       "y_index0_rightmost": -33.3375, "y_index7_leftmost": 33.3375},
-            "hc_sr04": {"front_face_x": 105.0, "z": 40.0, "y_transducers": [13.0, -13.0], "facing": [1, 0, 0]},
-            "caster_balls": [
-                {"center": [-65.0, 45.0, 12.7], "radius": 12.7},
-                {"center": [-65.0, -45.0, 12.7], "radius": 12.7}],
-            "caster_note": "two 1 inch (Ø25.4) ball casters at the rear corners, balls touch z=0 (the 2016 robot "
-                           "used smaller metal casters; the sim needs 1 inch)",
-            "sharp_gp2y0a41": {"front_face_x": 105.0, "body_center": [98.25, 0.0, 23.5],
-                               "body_size": [13.5, 29.5, 13.0], "beam_origin": [105.0, 0.0, 23.5],
-                               "facing": [1, 0, 0], "range_mm": [40, 300],
-                               "note": "mounted directly below the HC-SR04, in a notch of the lower deck front edge"},
-            "front_skid": {"center": [70.0, 0.0, 13.0], "radius": 10.0, "lowest_point": [70.0, 0.0, 3.0],
-                           "shape": "hemisphere, flat face up at z=13", "material": "PTFE",
-                           "note": "3 mm above the floor; only touches when the robot pitches forward"},
-        },
-        "shoulder_drive": {"servo_shaft_mm": [40.0, 0.0, 85.0], "servo_gear_pitch_radius": 12.0,
-                           "arm_sector_pitch_radius": 18.0, "ratio_servo_per_arm": 1.5,
-                           "note": "MG996R drives a spur gear meshing a sector on the arm; the shoulder joint "
-                                   "(q = phi) is unchanged"},
-        "glb_preview": "auto_bot.glb (whole assembly, per-body colours; glTF convention: metres, Y up)",
-        "native": "auto_bot.sc (SolidCraft 0.44.1)",
-        "step_assembly": "step/auto_bot.step",
-    }
-
-
-def manual_manifest():
-    pivot = [130.0, 0.0, 100.0]
-    grip = [130.0 + 120.0, 0.0, 100.0]
-    zero = [0.0, 0.0, 0.0]
-    links = {"chassis": {"stl": "stl/chassis.stl", "color": OLIVE, "mass_kg_estimate": 1.55,
-                         "step": "step/chassis.step",
-                         "note": "includes the launcher (barrel, flywheel pods + motors, breech, hopper, "
-                                 "feeder servo) and both decks"}}
-    wheels = {"fl": [80.0, 100.0], "fr": [80.0, -100.0], "rl": [-80.0, 100.0], "rr": [-80.0, -100.0]}
-    joints = {}
-    for w, (x, y) in wheels.items():
-        links["wheel_" + w] = {"stl": f"stl/wheel_{w}.stl", "color": BLACK, "mass_kg_estimate": 0.06,
-                               "step": f"step/wheel_{w}.step",
-                               "visual_accents": [{"stl": f"stl/wheel_{w}_hub.stl", "color": RED}]}
-        joints[f"wheel_{w}_joint"] = joint("chassis", "wheel_" + w, "revolute", [x, y, 42.5], [0, 1, 0], zero,
-                                           note="continuous; +q rolls the robot forward (+X)",
-                                           wheel_radius_mm=42.5)
-    links["claw_arm"] = {"stl": "stl/claw_arm.stl", "color": KHAKI, "mass_kg_estimate": 0.09,
-                         "step": "step/claw_arm.step"}
-    links["claw_finger_l"] = {"stl": "stl/claw_finger_l.stl", "color": DARK_OLIVE, "mass_kg_estimate": 0.005,
-                              "step": "step/claw_finger_l.step"}
-    links["claw_finger_r"] = {"stl": "stl/claw_finger_r.stl", "color": DARK_OLIVE, "mass_kg_estimate": 0.005,
-                              "step": "step/claw_finger_r.step"}
-    joints["claw_lift"] = joint("chassis", "claw_arm", "revolute", pivot, [0, -1, 0], zero,
-                                home_deg=0.0, limit_deg=[-30.0, 40.0],
-                                note="q = psi (elevation from +X). Presets PICK=-25, CARRY=30 deg; "
-                                     "grip centre = pivot + 120*(cos psi, 0, sin psi)")
-    joints["claw_finger_l_joint"] = joint("claw_arm", "claw_finger_l", "prismatic", grip, [0, -1, 0], pivot,
-                                          home_gap_mm=150.0, limit_mm=[0.0, 75.0],
-                                          note="q = (150 - gap)/2 mm; OPEN 150 -> q=0, CLOSED 110 -> q=20")
-    joints["claw_finger_r_joint"] = joint("claw_arm", "claw_finger_r", "prismatic", grip, [0, 1, 0], pivot,
-                                          home_gap_mm=150.0, limit_mm=[0.0, 75.0],
-                                          mimic={"joint": "claw_finger_l_joint", "multiplier": 1.0, "offset": 0.0},
-                                          note="q = (150 - gap)/2 mm")
-    a = math.radians(12.0)
-    muzzle = [60.0, 0.0, 180.0]
-    return {
-        "robot": "MANUAL (SLRC 2016 Avengers, 4WD skid steer)",
-        "units": "mm",
-        "frame": "robot frame per docs/SPEC.md s.2: origin = chassis centre on the ground, +X forward, "
-                 "+Y left, +Z up",
-        "home_pose": {"claw_psi_deg": 0.0, "claw_gap_mm": 150.0},
-        "mesh_convention": "every STL is in the robot frame at the home pose (no per-link offset); "
-                           "in a URDF set each child link's visual/collision origin to -(joint origin_mm)",
-        "links": links,
-        "joints": joints,
-        "launcher_mm": {
-            "muzzle_center": muzzle,
-            "direction": [round(math.cos(a), 6), 0.0, round(math.sin(a), 6)],
-            "pitch_deg": 12.0, "bore_diameter": 46.0, "outer_diameter": 50.0, "length": 150.0,
-            "breech_center": [round(60 - 150 * math.cos(a), 3), 0.0, round(180 - 150 * math.sin(a), 3)],
-            "note": "spawn the ball at the muzzle centre (or inside the bore) with velocity along direction",
-        },
-        "glb_preview": "manual_bot.glb (whole assembly, per-body colours; glTF convention: metres, Y up)",
-        "native": "manual_bot.sc (SolidCraft 0.44.1)",
-        "step_assembly": "step/manual_bot.step",
-    }
 
 
 def arena_manifest():
@@ -260,8 +90,8 @@ def arena_manifest():
     }
 
 
-for rel, m in (("auto_bot/manifest.json", auto_manifest()), ("manual_bot/manifest.json", manual_manifest()),
-               ("arena/manifest.json", arena_manifest())):
+# the robot manifests are written by auto_postprocess.py / manual_postprocess.py (masses / COM from the CAD)
+for rel, m in (("arena/manifest.json", arena_manifest()),):
     p = os.path.join(CAD, rel)
     with open(p, "w") as f:
         json.dump(m, f, indent=2)

@@ -1,0 +1,102 @@
+{
+ "material": "4 mm clear cast acrylic (PMMA)",
+ "sheet_mm": [
+  400.0,
+  225.0
+ ],
+ "total_cut_mm": 6067,
+ "total_area_cm2": 518.9,
+ "plates": [
+  {
+   "part": "lower_deck",
+   "qty": 1,
+   "size_mm": [
+    180.0,
+    130.0
+   ],
+   "area_cm2": 170.1,
+   "cut_length_mm": 1267,
+   "holes": 21,
+   "note": "4 mm: motors, casters, front plate, side walls, bucks; QTR + skid bracket below",
+   "dxf": "fab/dxf/lower_deck.dxf"
+  },
+  {
+   "part": "upper_deck",
+   "qty": 1,
+   "size_mm": [
+    180.0,
+    130.0
+   ],
+   "area_cm2": 187.7,
+   "cut_length_mm": 1627,
+   "holes": 14,
+   "note": "4 mm: Arduino Mega + shield, TB6612, rocker switch, shoulder (MG996R + arm)",
+   "dxf": "fab/dxf/upper_deck.dxf"
+  },
+  {
+   "part": "front_plate",
+   "qty": 1,
+   "size_mm": [
+    128.0,
+    47.0
+   ],
+   "area_cm2": 46.6,
+   "cut_length_mm": 714,
+   "holes": 6,
+   "note": "sensor bulkhead: HC-SR04 (4 x M2), Sharp GP2Y0A41 (2 x M3), tongue through the lower deck",
+   "dxf": "fab/dxf/front_plate.dxf"
+  },
+  {
+   "part": "side_wall",
+   "qty": 2,
+   "size_mm": [
+    28.5,
+    44.0
+   ],
+   "area_cm2": 8.5,
+   "cut_length_mm": 252,
+   "holes": 0,
+   "note": "front side walls (identical): close the front box with the front plate and both decks",
+   "dxf": "fab/dxf/side_wall.dxf"
+  },
+  {
+   "part": "shoulder_plate_l",
+   "qty": 1,
+   "size_mm": [
+    52.0,
+    46.0
+   ],
+   "area_cm2": 20.2,
+   "cut_length_mm": 301,
+   "holes": 1,
+   "note": "left shoulder plate: M5 axle, arc slot = arm hard stops (-15 / +98 deg)",
+   "dxf": "fab/dxf/shoulder_plate_l.dxf"
+  },
+  {
+   "part": "shoulder_plate_r",
+   "qty": 1,
+   "size_mm": [
+    98.0,
+    46.0
+   ],
+   "area_cm2": 31.9,
+   "cut_length_mm": 522,
+   "holes": 5,
+   "note": "right shoulder plate: M5 axle, MG996R through the window, flange on the outer face",
+   "dxf": "fab/dxf/shoulder_plate_r.dxf"
+  },
+  {
+   "part": "arm_plate",
+   "qty": 2,
+   "size_mm": [
+    137.6,
+    32.0
+   ],
+   "area_cm2": 22.7,
+   "cut_length_mm": 566,
+   "holes": 9,
+   "note": "arm side plates (identical): pivot, 2 drive bolts, head bolts, lightening slot",
+   "dxf": "fab/dxf/arm_plate.dxf"
+  }
+ ]
+}

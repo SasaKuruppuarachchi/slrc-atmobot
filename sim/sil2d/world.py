@@ -1,9 +1,13 @@
 """2-D world model for the AUTO bot software-in-the-loop harness (pure Python).
 
-* unicycle robot with the SPEC geometry, PWM -> wheel speed with a 30 ms first-order lag. Motor model of
-  the 2016 GB37Y3530 366 rpm gearmotors on an L298N at 11.1 V (same as firmware auto_config.h VMAX/PWM_MIN):
-  |PWM| <= PWM_DEADBAND (12) -> 0, else (|PWM| - 12) / (255 - 12) * 1.15 m/s; optional model mismatch
-  (wheel scale, different dead band) to test robustness
+* differential-drive rigid body (mass, yaw inertia, no wheel slip) with the SPEC geometry, driven by two DC
+  gearmotor models (2016: GB37Y3530 366 rpm on an L298N at 11.1 V). Per wheel, at the tyre:
+      F = s * F_STALL * PWM/255  -  B_EMF * v  -  F_C * sgn(v)      (L298N PWM 0 = fast brake: back-EMF only)
+  F_C (gearbox + rolling friction) makes the dead band, B_EMF (back-EMF) the top speed: unloaded, the steady
+  speed is exactly the firmware's open-loop model (|PWM| - 20) / 235 * 1.00 m/s, the time constant
+  M / (2 B_EMF) ~ 125 ms. Loads change the speed: the latched gate (GATE_PUSH_N), the carried block, a dragging
+  wheel (wheel_drag), a weaker motor (wheel_scale = s), more friction (deadband). Integrated implicitly
+  (Coulomb friction as velocity-dependent damping), so stiction is stable at any step.
 * range sensor: HC-SR04 model (default) or the HAL's fused HC-SR04 + Sharp GP2Y0A41SK0F reading
   (range="fused": Sharp below 250 mm, clamped to its 40 mm minimum)
 * 8 QTR sensors sampled with arena_spec.qtr_reading at their true world positions
@@ -31,18 +35,27 @@ import arena_spec as A  # noqa: E402
 TRACK = 0.150
 WHEEL_D = 0.066
 TICKS_PER_REV = 360
-VMAX = 1.15             # m/s wheel surface speed at PWM 255 (366 rpm, 66 mm wheel, 11.1 V)
-PWM_DEADBAND = 12       # |PWM| at or below this: the motor does not turn
-TAU = 0.030
-SENSOR_X = 0.085
+VMAX = 1.00             # m/s wheel surface speed at PWM 255 (N20 1:100, ~300 rpm at ~10.9 V, 66 mm wheel)
+PWM_DEADBAND = 20       # |PWM| at or below this: the motor does not turn
+# DC gearmotor + chassis model (see the module doc)
+M_ROBOT = 1.09          # kg, AUTO bot with battery (CAD estimate, buildable rebuild)
+I_YAW = 0.0093          # kg m^2 about the axle centre (scaled with the mass)
+F_STALL = 4.7           # N at the tyre per wheel, PWM 255, v = 0 (N20 1:100: 0.17 N m at 12 V -> 0.154 at 10.9 V / 33 mm)
+F_C_NOM = F_STALL * PWM_DEADBAND / 255.0       # N, Coulomb friction = the 12-count dead band
+B_EMF = (F_STALL - F_C_NOM) / VMAX              # N s/m, back-EMF damping -> 1.15 m/s at PWM 255
+V_EPS = 0.0005          # m/s, Coulomb friction regularisation
+GATE_PUSH_N = 3.0       # N, resistance of the latched gate panel while the robot shoves it
+SENSOR_X = 0.085      # kept at 85 in the buildable rebuild: at 65 the array sits inside a 150 mm clone sticker while turning
 QTR_PITCH = 0.009525
-US_X = 0.105
-PIVOT_X, PIVOT_Z, ARM_L = 0.070, 0.085, 0.180
+US_X = 0.085
+PIVOT_X, PIVOT_Z, ARM_L = 0.050, 0.085, 0.180
 ARM_RATE = 300.0        # deg/s physical servo speed (MG996R ~0.17 s / 60 deg)
 GRIP_RATE = 400.0       # mm/s pad gap
 # chassis footprint in the robot frame (x0, y0, x1, y1): lower deck and the wheel band
-BODY_PARTS = ((-0.080, -0.065, 0.100, 0.065), (-0.033, -0.088, 0.033, 0.088), (0.090, -0.025, 0.105, 0.025))
-# (last part: HC-SR04 nose, the first thing to touch an obstacle straight ahead)
+# buildable rebuild (axle 20 mm further forward under the chassis): decks x -100..80, HC-SR04 face at 85, and a PETG
+# bumper (face x 91, y +-40, z 5..18) in front of the QTR array, which stays at 85 (it pushes the gate panel)
+BODY_PARTS = ((-0.100, -0.065, 0.080, 0.065), (-0.033, -0.088, 0.033, 0.088), (0.070, -0.025, 0.085, 0.025),
+              (0.075, -0.040, 0.091, 0.040))
 ATTACH_TOL = 0.025
 
 
@@ -135,10 +148,15 @@ class Gate:
 
 
 class World:
-    def __init__(self, box=A.BOX_DEFAULT, pit_state="open", fill_delay=20.0, encoders=False,
+    def __init__(self, box=A.BOX_DEFAULT, pit_state="open", fill_delay=20.0, encoders=True,
                  wheel_scale=(1.0, 1.0), with_box=True, with_gate=True, noise=0.0, seed=1,
-                 with_clone_b=None, pickup_delay=4.0, deadband=PWM_DEADBAND, range_sensor="us"):
+                 with_clone_b=None, pickup_delay=4.0, deadband=PWM_DEADBAND, range_sensor="us",
+                 wheel_drag=(0.0, 0.0), mass=M_ROBOT):
         self.t = 0.0
+        self.wheel_drag = wheel_drag  # extra Coulomb friction per wheel (N): dragging bearing / tyre rub
+        self.mass = mass
+        self.v = self.w = 0.0       # forward speed (m/s), yaw rate (rad/s)
+        self.gate_load = False
         self.deadband = deadband
         self.range_sensor = range_sensor
         self.x, self.y = A.AUTO_START
@@ -273,7 +291,7 @@ class World:
 
     # ---------------------------------------------------------------- dynamics
     def motor_speed(self, pwm):
-        """Steady-state wheel surface speed (m/s) for a PWM command: dead band, then linear to VMAX at 255."""
+        """Unloaded steady-state wheel surface speed (m/s) for a PWM command (the firmware's open-loop model)."""
         a = min(255.0, abs(float(pwm)))
         if a <= self.deadband:
             return 0.0
@@ -283,21 +301,36 @@ class World:
     def step(self, pwm_l, pwm_r, arm_cmd, grip_cmd, dt=0.01):
         n = 2
         h = dt / n
-        cl = self.motor_speed(pwm_l) * self.wheel_scale[0]
-        cr = self.motor_speed(pwm_r) * self.wheel_scale[1]
-        a = math.exp(-h / TAU)
+        a = TRACK / 2
+        fc0 = F_STALL * self.deadband / 255.0
+        d = [F_STALL * max(-1.0, min(1.0, pwm / 255.0)) * sc for pwm, sc in ((pwm_l, self.wheel_scale[0]),
+                                                                              (pwm_r, self.wheel_scale[1]))]
+        m = self.mass + (A.BOX_MASS if self.held is not None else 0.0)
+        k_enc = TICKS_PER_REV / (math.pi * WHEEL_D)
         for _ in range(n):
-            dl = cl * h + (self.vl - cl) * TAU * (1 - a)
-            dr = cr * h + (self.vr - cr) * TAU * (1 - a)
-            self.vl = cl + (self.vl - cl) * a
-            self.vr = cr + (self.vr - cr) * a
+            vw = (self.v - a * self.w, self.v + a * self.w)
+            # per-wheel damping: back-EMF + regularised Coulomb friction (implicit)
+            c = [B_EMF + (fc0 + self.wheel_drag[k]) / max(abs(vw[k]), V_EPS) for k in range(2)]
+            cg = GATE_PUSH_N / max(abs(self.v), V_EPS) if self.gate_load else 0.0
+            # (m/h + cl + cr + cg) v' + a (cr - cl) w' = m v/h + dl + dr
+            # a (cr - cl) v' + (I/h + a^2 (cl + cr)) w' = I w/h + a (dr - dl)
+            a11 = m / h + c[0] + c[1] + cg
+            a12 = a * (c[1] - c[0])
+            a22 = I_YAW / h + a * a * (c[0] + c[1])
+            b1 = m * self.v / h + d[0] + d[1]
+            b2 = I_YAW * self.w / h + a * (d[1] - d[0])
+            det = a11 * a22 - a12 * a12
+            v1 = (b1 * a22 - a12 * b2) / det
+            w1 = (a11 * b2 - a12 * b1) / det
+            dl, dr = (v1 - a * w1) * h, (v1 + a * w1) * h
+            self.v, self.w = v1, w1
+            self.vl, self.vr = v1 - a * w1, v1 + a * w1
             ds, dth = 0.5 * (dl + dr), (dr - dl) / TRACK
             self.x += ds * math.cos(self.th + dth / 2)
             self.y += ds * math.sin(self.th + dth / 2)
             self.th += dth
-            k = TICKS_PER_REV / (math.pi * WHEEL_D)
-            self.enc[0] += dl * k
-            self.enc[1] += dr * k
+            self.enc[0] += dl * k_enc
+            self.enc[1] += dr * k_enc
         self.t += dt
         # servos
         self.arm_cmd, self.grip_cmd = arm_cmd, grip_cmd
@@ -373,10 +406,12 @@ class World:
 
     def _gate_logic(self):
         g = self.gate
+        self.gate_load = False
         if g is None or g.open:
             return
         if not self._gate_hits(g.ang):
             return
+        self.gate_load = True       # the latch resists: load on the drive next step
         g.contacts.append((round(self.t, 2), self.robot_state))
         # the robot pushes the panel away from itself: robot south of the panel pushing its east half
         # (r > 0) turns it CCW (+), on the west half CW; mirrored for a robot north of the panel
@@ -420,7 +455,7 @@ class World:
                 self._collide(o.name)
         if self.pit_state == "open":
             pr = A.pit_rect()
-            for px, py in ((0.0, TRACK / 2), (0.0, -TRACK / 2), (-0.065, 0.0)):
+            for px, py in ((0.0, TRACK / 2), (0.0, -TRACK / 2), (-0.085, 0.0)):
                 wx, wy = self.to_world(px, py)
                 if pr[0] <= wx <= pr[2] and pr[1] <= wy <= pr[3]:
                     if not self.fell_in_pit:

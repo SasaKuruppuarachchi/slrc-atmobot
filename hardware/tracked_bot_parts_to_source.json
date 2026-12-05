@@ -1,0 +1,1557 @@
+{
+ "robot": "TRACKED bot (rough-terrain mini tracked robot, 2016, rebuilt)",
+ "note": "parts needing purchase links and prices; quantities per robot (2026 redesign: Pololu 30T tracks, staggered coaxial N20 drives, TB6612FNG, front gripper); fastener counts from cad/tracked_bot/fab/fasteners.json; rows with qty 0 are obsolete (kept with their sourcing data, see 'obsolete')",
+ "bom": "hardware/BOM_tracked_bot.md",
+ "items": [
+  {
+   "name": "Arduino Mega 2560 R3",
+   "category": "electronics",
+   "spec": "ATmega2560 board, original or CH340 clone",
+   "qty": 1,
+   "key_dimensions": "101.6 x 53.3 mm; Rev3 hole pattern (4 corner holes on M3 x 10 standoffs, low on the deck between the walls)",
+   "link": "https://alphatronic.lk/product/arduino-compatible-mega-2560-with-usb-cable/",
+   "price": "Rs 5,450",
+   "store": "alphatronic.lk",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "tronic.lk",
+     "url": "https://tronic.lk/product/arduino-mega-normal-development-board-with-usb-cable",
+     "price": 4300,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "Price from tronic.lk featured listing; stock not confirmed. The 'Original' version (Rs 5,600) is out of stock and branded 'Arduino Compatibles', so it is not a genuine board."
+    },
+    {
+     "store": "Arduino Store (official)",
+     "url": "https://store.arduino.cc/products/arduino-mega-2560-rev3",
+     "price": 52.8,
+     "currency": "EUR",
+     "price_source": "page",
+     "notes": "Genuine board, 101.52 x 53.3 mm. Alternative: ProtoSupplies Mega 2560 R3 with 16U2 USB, USD 21.95 (page) https://protosupplies.com/product/mega-2560-r3-atmega16u2-usb-with-cable/"
+    }
+   ],
+   "sourcing_note": "Buy the alphatronic.lk compatible Mega (Rs 5,450, in stock) x3, one per robot. Buy genuine only if you need it.",
+   "sourcing_open": "Clone USB chip (16U2 or CH340) not stated. The CH340 version needs a driver on Windows."
+  },
+  {
+   "name": "L298N dual H-bridge motor driver module",
+   "category": "electronics",
+   "spec": "red module with heatsink, 5V-EN jumper",
+   "qty": 0,
+   "key_dimensions": "43 x 43 mm, M3 holes on 37 x 37 mm, ~27 mm tall",
+   "link": "https://tronic.lk/product/l298n-motor-driver-module-for-arduino-normal",
+   "price": "Rs 520",
+   "store": "Tronic.lk",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "Alphatronic",
+     "url": "https://alphatronic.lk/product/l298n-motor-driver-module/",
+     "price": 520,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "13 in stock. 43.6 x 43.6 x 25.5 mm, VM 5-35 V, 2 A avg / 3 A peak, onboard 5 V regulator (use when VM > 7 V)."
+    }
+   ],
+   "sourcing_note": "Same as id 47: Tronic MD0085 (43 x 43 x 27, Rs 520, in stock; CAD says ~27 mm tall) or Alphatronic (Rs 520, 25.5 mm tall). x1 for tracked_bot. Both have the 5V-EN jumper/regulator (Alphatronic page confirms the onboard 5 V regulator).",
+   "sourcing_open": "No international listing could be verified (eBay/AliExpress blocked fetches); generic boards are about USD 2-3. Measure the hole pitch (36.5-37.5 seen on clones) and check that the 'Duino mini L298N' style without a heatsink is not supplied.",
+   "obsolete": "not used in the 2026 redesign (Pololu tracks, N20 drives, front gripper): replaced by the TB6612FNG breakout (fits between the motors, no 2 V drop)"
+  },
+  {
+   "name": "JGA25-370 gearmotor with hall encoder",
+   "category": "electronics",
+   "spec": "12 V, ~280 rpm no-load (gear ratio ~1:21.3), 11 PPR magnetic hall encoder, 6-wire",
+   "qty": 0,
+   "key_dimensions": "gearbox dia 25 mm; 4 mm D-shaft >= 12 mm long; 2 x M3 face holes 17 mm apart; total body incl. encoder <= 68 mm",
+   "link": "https://alphatronic.lk/product/dc-gear-motor-with-encoder-12v-280-rpm-25ga-370/",
+   "price": "Rs 2,950",
+   "store": "Alphatronic",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "Duino.lk",
+     "url": "https://www.duino.lk/product/jga25-370-12v-280rpm-encoder-gear-motor/",
+     "price": 2850,
+     "currency": "LKR",
+     "price_source": "snippet",
+     "notes": "Snippet: Rs 2,850 (was 2,990), in stock about 69 days before the search; older snapshots showed Rs 2,690-2,790. 12 V, 280 rpm, 4 mm D shaft, 24.5 mm motor; encoder 3.3-5 V. The page blocks fetches (403)."
+    },
+    {
+     "store": "RobotShop",
+     "url": "https://www.robotshop.com/products/dyna-engine-25d-12v-280rpm-05kgcm-brushed-dc-gear-motor-w-encoder",
+     "price": 14.5,
+     "currency": "USD",
+     "price_source": "page",
+     "notes": "In stock. Ratio, PPR and dimensions not listed. International fallback only; local stock exists."
+    }
+   ],
+   "sourcing_note": "Duino MOT0753 (Rs ~2,850) or Alphatronic MDG03 (Rs 2,950, 15 in stock), x2. Prefer Alphatronic because stock is confirmed, but verify the ratio (1:21.3 vs claimed 1:37) on arrival by counting encoder pulses per output turn (234 vs 407 per channel).",
+   "sourcing_open": "Gear ratio conflict on Alphatronic. Stall torque for the sim is not published (estimate ~4-5 kg·cm at 1:21.3 from the Seeed 350 rpm data: 5.2 kg·cm / 2.2 A). Shaft length is <= 12 mm (CAD needs >= 12). Measure the total length incl. encoder vs the 68 mm limit.",
+   "obsolete": "not used in the 2026 redesign (Pololu tracks, N20 drives, front gripper): replaced by 2 x Olimex MG-12V-1:100-DE N20 (3 mm D shaft = the Pololu sprocket bore)"
+  },
+  {
+   "name": "LM2596 DC-DC step-down module",
+   "category": "electronics",
+   "spec": "#1 set to 5.0 V (logic), #2 set to 6.0 V (MG90S + SG90 servo rail)",
+   "qty": 2,
+   "key_dimensions": "43 x 21 mm",
+   "link": "https://tronic.lk/product/lm2596s-3-40v-to-1-5-35v-4a-dc-to-dc-adjustable-step-do",
+   "price": "Rs 250",
+   "store": "tronic.lk",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "nilambaraelectronics.com",
+     "url": "https://nilambaraelectronics.com/product/lm2596-dc-dc-buck-converter-3a/",
+     "price": 250,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "From site search listing ('Add to cart'); stock count not shown. The alphatronic version (Rs 250) is out of stock."
+    },
+    {
+     "store": "ProtoSupplies",
+     "url": "https://protosupplies.com/product/lm2596s-adjustable-dc-dc-step-down-module/",
+     "price": 1.59,
+     "currency": "USD",
+     "price_source": "page",
+     "notes": "40 in stock, 43 x 21 x 13 mm, 2 holes for M3."
+    }
+   ],
+   "sourcing_note": "Buy 3 locally (tronic.lk Rs 250 each): two for auto_bot (5.0 V and 6.0 V) and one for tracked_bot. Servo rail at 6 V and 2 A is near the limit, so add a heatsink.",
+   "sourcing_open": "Mounting-hole pitch is not verified against CAD +-15 x +-8; measure the boards on arrival. Clones vary."
+  },
+  {
+   "name": "HC-SR04 ultrasonic distance sensor",
+   "category": "electronics",
+   "spec": "5 V, 2-400 cm",
+   "qty": 1,
+   "key_dimensions": "45 x 20 mm board, transducers dia 16 mm",
+   "link": "https://alphatronic.lk/product/hc-sr04-ultrasonic-sensor-module/",
+   "price": "Rs 280",
+   "store": "alphatronic.lk",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "tronic.lk",
+     "url": "https://tronic.lk/product/hc-sr04-4pin-ultrasonic-sensor-module",
+     "price": 280,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "Price from tronic.lk featured listing."
+    },
+    {
+     "store": "ProtoSupplies",
+     "url": "https://protosupplies.com/product/hc-sr04-ultrasonic-range-finder-module/",
+     "price": 1.95,
+     "currency": "USD",
+     "price_source": "page",
+     "notes": "13 in stock. Page gives the PCB as 45 x 21 mm."
+    }
+   ],
+   "sourcing_note": "Buy locally (Rs 280, either shop), 2 pcs.",
+   "sourcing_open": "Hole centres are about +-21.0 x +-8.5 by forum measurement against CAD +-20.5 x +-8.3, a difference of about 0.5 mm. Holes are only about 2 mm, so M2 screws may need the holes opened to 2.2-2.4 mm. Measure a real board before finalising."
+  },
+  {
+   "name": "MPU-6050 IMU breakout GY-521",
+   "category": "electronics",
+   "spec": "6-axis accel + gyro, I2C, on-board 3.3 V LDO",
+   "qty": 1,
+   "key_dimensions": "~21 x 16 mm",
+   "link": "https://lk-tronics.com/product/mpu6050-acceleration-sensor/",
+   "price": "Rs 900",
+   "store": "lk-tronics.com",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "tronic.lk",
+     "url": "https://tronic.lk/product/mpu-6050-triple-axis-analog-accelerometer-gyroscope-mod",
+     "price": 730,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "OUT OF STOCK. alphatronic (Rs 730/790) and nilambara (Rs 560) are also out of stock."
+    },
+    {
+     "store": "ProtoSupplies",
+     "url": "https://protosupplies.com/product/mpu-6050-gy-521-3-axis-accel-gryo-sensor-module/",
+     "price": 3.95,
+     "currency": "USD",
+     "price_source": "snippet",
+     "notes": "14 in stock per search page (product page not opened). GY-521 is typically about 21 x 16 mm."
+    }
+   ],
+   "sourcing_note": "lk-tronics MPU6050 (Rs 900); check that it is the GY-521 board.",
+   "sourcing_open": "Local stock is thin: 3 of 4 shops are out."
+  },
+  {
+   "name": "HC-05 Bluetooth serial module on breakout",
+   "category": "electronics",
+   "spec": "SPP slave/master, 9600 baud default, 3.6-6 V supply",
+   "qty": 1,
+   "key_dimensions": "~37 x 16 mm",
+   "link": "https://alphatronic.lk/product/hc05-wireless-bluetooth-module/",
+   "price": "Rs 1,100",
+   "store": "alphatronic.lk",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "ProtoSupplies",
+     "url": "https://protosupplies.com/product/hc-05-zs-040-bluetooth-module/",
+     "price": 9.95,
+     "currency": "USD",
+     "price_source": "page",
+     "notes": "3 in stock, 37 x 16 mm, 3.6-6 V supply. RX needs a divider from 5 V."
+    }
+   ],
+   "sourcing_note": "alphatronic HC-05, Rs 1,100 (2 total for both robots)."
+  },
+  {
+   "name": "3S LiPo battery 11.1 V 1200 mAh 25C",
+   "category": "electronics",
+   "spec": "XT60 lead, balance lead",
+   "qty": 1,
+   "key_dimensions": "battery bay 84 (y) x 61 (x) x 25 (z) under the deck; designed to <= 75 x 36 x 24 + 1 mm pad",
+   "link": "https://alphatronic.lk/product/3s-lipo-battery-11-1v-1200mah-25c-xt60/",
+   "price": "Rs 3,350",
+   "store": "alphatronic.lk",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "lk-tronics.com",
+     "url": "https://lk-tronics.com/product/tcb-11-1v-1500mah-25c-4000mah-75c-xt60-model-lithium-battery/",
+     "price": 4900,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "OUT OF STOCK. 1500 mAh variant listed at 70 x 34 x 18 mm, 120 g, so it fits 75 x 36 x 24. Price is the lower end of the Rs 4,900-13,900 variant range."
+    },
+    {
+     "store": "Ampow (Ovonic official)",
+     "url": "https://www.ampow.com/products/ovonic-35c-1000mah-3s1p-xt60-2pcs-lipo-battery",
+     "price": 37.78,
+     "currency": "EUR",
+     "price_source": "page",
+     "notes": "SOLD OUT when checked; 71 x 31 x 20 mm, about 93 g each."
+    }
+   ],
+   "sourcing_note": "alphatronic 1200 mAh 25C (Rs 3,350, in stock). Check the size in the shop; it should be <= 75 x 36 x 24.",
+   "sourcing_open": "No in-stock pack with verified dimensions. Turnigy 1000 40C is 78 mm long and does not fit."
+  },
+  {
+   "name": "XT60 connector pair",
+   "category": "electronics",
+   "spec": "male + female",
+   "qty": 1,
+   "key_dimensions": "",
+   "link": "https://alphatronic.lk/product/xt60-connector-pair/",
+   "price": "Rs 200",
+   "store": "alphatronic.lk",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "AliExpress",
+     "url": "https://www.aliexpress.us/item/2251832530594741.html",
+     "price": 9.64,
+     "currency": "USD",
+     "price_source": "snippet",
+     "notes": "Snippet price; genuine Amass not confirmed."
+    }
+   ],
+   "sourcing_note": "alphatronic XT60 pair, Rs 200."
+  },
+  {
+   "name": "Rocker switch KCD1 SPST",
+   "category": "electronics",
+   "spec": "6-10 A, snap-in",
+   "qty": 1,
+   "key_dimensions": "panel cut-out 13 x 19.2 mm",
+   "link": "https://alphatronic.lk/product/kcd1-2-101-2-pin-on-off-rocker-spst-switch-medium/",
+   "price": "Rs 40",
+   "store": "alphatronic.lk",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "alphatronic.lk",
+     "url": "https://alphatronic.lk/product/kcd1-102-3-pin-on-off-on-spdt-rocker-switch-medium/",
+     "price": 50,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "Same body; 3-position, so only use it if you want a spare."
+    }
+   ],
+   "sourcing_note": "alphatronic KCD1-2-101, Rs 40.",
+   "sourcing_open": "Check snap-in panel thickness as for id 17."
+  },
+  {
+   "name": "Inline mini blade fuse holder + 5 A fuse",
+   "category": "electronics",
+   "spec": "18 AWG leads; fit a 3 A fuse (2 x N20 stall 0.8 A + servos)",
+   "qty": 1,
+   "key_dimensions": "",
+   "link": "https://www.aliexpress.us/item/3256809852448505.html",
+   "price": "USD 1.41 *",
+   "store": "AliExpress",
+   "price_source": "snippet",
+   "alternatives": [
+    {
+     "store": "alphatronic.lk",
+     "url": "https://alphatronic.lk/product/car-automobile-fuse-5a-30a/",
+     "price": 20,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "Variants 5-30 A; buy 5 A and 10 A. Alphatronic's 'Car Automobile Fuse Holder 2-30A' (Rs 280) is out of stock."
+    },
+    {
+     "store": "nilambaraelectronics.com",
+     "url": "https://nilambaraelectronics.com/product/mini-blade-flat-car-fuse-10mm/",
+     "price": 20,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "Mini-blade (ATM) fuses with rating variants; 5 A availability not confirmed. No mini inline holder was found locally."
+    }
+   ],
+   "sourcing_note": "AliExpress inline holder (the 5-pack is standard ATO with 5 A fuses). For a true mini-blade holder, search 'inline mini blade fuse holder 18AWG'.",
+   "sourcing_open": "Holder type (mini vs standard) must match the fuses bought."
+  },
+  {
+   "name": "Momentary push button 12 mm",
+   "category": "electronics",
+   "spec": "normally open, panel mount",
+   "qty": 1,
+   "key_dimensions": "12 mm mounting hole",
+   "link": "https://alphatronic.lk/product/panel-mount-momentary-push-button-pbs-11b/",
+   "price": "Rs 40",
+   "store": "alphatronic.lk",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "alphatronic.lk",
+     "url": "https://alphatronic.lk/product/m12-metal-push-button-momentary-12mm/",
+     "price": 180,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "Stainless, more robust; from search listing."
+    }
+   ],
+   "sourcing_note": "PBS-11B, Rs 40."
+  },
+  {
+   "name": "Active buzzer 5 V 12 mm",
+   "category": "electronics",
+   "spec": "continuous tone, PCB/wire leads",
+   "qty": 1,
+   "key_dimensions": "dia 12 mm",
+   "link": "https://nilambaraelectronics.com/product/buzzers-small-5v-6v-9v-12v/",
+   "price": "Rs 60",
+   "store": "nilambaraelectronics.com",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "alphatronic.lk",
+     "url": "https://alphatronic.lk/product/ky-012-active-buzzer-module/",
+     "price": 100,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "Module on an 18.5 x 15 mm PCB, not a bare 12 mm buzzer."
+    }
+   ],
+   "sourcing_note": "Nilambara active buzzer, 5 V variant, Rs 60.",
+   "sourcing_open": "Confirm 12 mm diameter."
+  },
+  {
+   "name": "LED 5 mm + 330 ohm resistor",
+   "category": "electronics",
+   "spec": "",
+   "qty": 1,
+   "key_dimensions": "",
+   "link": "https://alphatronic.lk/product/led-5mm-bulb-common-anode/",
+   "price": "Rs 5",
+   "store": "alphatronic.lk",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "alphatronic.lk",
+     "url": "https://alphatronic.lk/product/resistor-1-4w-10w-to-1mw/",
+     "price": 1,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "Rs 1 each, minimum order 10."
+    }
+   ],
+   "sourcing_note": "alphatronic, Rs 5 + 10 x Rs 1."
+  },
+  {
+   "name": "Small components kit",
+   "category": "electronics",
+   "spec": "2N2222 NPN; resistors 20k, 10k, 2k, 1k x2; 100 nF; 470 uF 16 V",
+   "qty": 1,
+   "key_dimensions": "",
+   "link": "https://alphatronic.lk/product/2n2222-npn-transistor/",
+   "price": "Rs 10",
+   "store": "alphatronic.lk",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "alphatronic.lk",
+     "url": "https://alphatronic.lk/product/resistor-1-4w-10w-to-1mw/",
+     "price": 1,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "Rs 1 each, minimum 10 per value."
+    },
+    {
+     "store": "alphatronic.lk",
+     "url": "https://alphatronic.lk/product/electrolytic-capacitor-16-18-25-50-100v-0-1uf-4700uf/",
+     "price": null,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "Variant range Rs 5-180; 470 uF 16/25 V price not shown separately. 100 nF ceramic not searched; widely available."
+    }
+   ],
+   "sourcing_note": "Buy everything at alphatronic in one order (about Rs 100-200 total).",
+   "sourcing_open": "100 nF ceramic not confirmed."
+  },
+  {
+   "name": "Wire and connectors",
+   "category": "electronics",
+   "spec": "silicone wire 18 AWG red/black, 24 AWG hookup wire, Dupont jumpers M-F and F-F, heat-shrink",
+   "qty": 1,
+   "key_dimensions": "",
+   "link": "https://alphatronic.lk/product/14awg-silicone-wire-1m-red-black/",
+   "price": "Rs 340",
+   "store": "alphatronic.lk",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "alphatronic.lk",
+     "url": "https://alphatronic.lk/product/24awg-silicone-jacket-wire-1-meter/",
+     "price": 120,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "Stands in for 22/26 AWG signal wire. Dupont jumpers: Rs 240 per 40 pcs (M-M, F-F, M-F 20 cm), https://alphatronic.lk/product/jumper-wire-male-female/ ; 40-pin header Rs 20; heat-shrink 1-28 mm Rs 20-200 https://alphatronic.lk/product/heat-shrink-tubing-1mm-28mm/ ; cable ties Rs 3-5 at https://nilambaraelectronics.com/product/3-6-x-150mm-nylon-cable-wire-tie-clip/"
+    },
+    {
+     "store": "AliExpress",
+     "url": "https://www.aliexpress.com/item/1005011653715947.html",
+     "price": null,
+     "currency": "USD",
+     "price_source": "snippet",
+     "notes": "No price visible in search. 16 AWG = 6 x 4 m, 18 AWG = 6 x 5 m, 22/26 AWG = 6 x 10 m."
+    },
+    {
+     "store": "tronic.lk",
+     "url": "https://tronic.lk/product/circuit-wire-white-per-meter-24awg",
+     "price": 20,
+     "currency": "LKR",
+     "price_source": "snippet",
+     "notes": "24 AWG PVC hookup wire, per metre (several colours)."
+    }
+   ],
+   "sourcing_note": "24 AWG hookup + Dupont + heat-shrink locally. For 18 AWG silicone red/black, use 14 AWG locally (heavier) or the AliExpress kit.",
+   "sourcing_open": "18 AWG silicone not found locally."
+  },
+  {
+   "name": "HTD 300-5M-15 closed-loop rubber timing belt",
+   "category": "mechanical",
+   "spec": "HTD 5M profile, 60 teeth, rubber with fibreglass cord",
+   "qty": 0,
+   "key_dimensions": "pitch length 300 mm, pitch 5 mm, width 15 mm, thickness 3.8 mm",
+   "link": "https://www.aliexpress.com/item/10000039086637.html",
+   "price": "EUR 6.09 * per pack (shared purchase 'htd_belt', see SOURCING.md)",
+   "store": "AliExpress (search page)",
+   "price_source": "snippet",
+   "alternatives": [
+    {
+     "store": "AliExpress (search page)",
+     "url": "https://www.aliexpress.com/item/4000068371290.html",
+     "price": 9.69,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "C=300 / 60 T / 15 mm option."
+    },
+    {
+     "store": "RS Components (web search snippet)",
+     "url": "https://sg.rs-online.com/web/p/timing-belts/1755198",
+     "price": null,
+     "currency": null,
+     "price_source": "snippet",
+     "notes": "Branded exact part (also Optibelt 300 5M 15, RS 217-1373). Page 403 to fetcher; price not seen."
+    }
+   ],
+   "sourcing_note": "AliExpress 300 mm / 60 T / 15 mm HTD5M rubber belt x 2 (~EUR 6-10 each). Local: ask power-transmission/bearing dealers (e.g. PT Bearings & Machinery, Douglas & Sons) for '300-5M-15' (Gates/Optibelt/Bando) - no online LK listing found.",
+   "sourcing_open": "No Sri Lankan online listing for 300-5M-15; desertcart.lk only has other lengths (HTD5M-355 at LKR 22,807) at import prices.",
+   "obsolete": "not used in the 2026 redesign (Pololu tracks, N20 drives, front gripper): replaced by the Pololu 30T Track Set #3035"
+  },
+  {
+   "name": "623ZZ ball bearing",
+   "category": "mechanical",
+   "spec": "shielded deep-groove",
+   "qty": 2,
+   "key_dimensions": "3 x 10 x 4 mm (pressed into the arm hub ends)",
+   "link": "https://tronic.lk/product/623zz-deep-groove-ball-bearing-3x10x4mm",
+   "price": "Rs 35 per pack (shared purchase 'bearing_623zz', see SOURCING.md)",
+   "store": "Tronic.lk",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "Alphatronic.lk",
+     "url": "https://alphatronic.lk/product/flange-ball-bearing-miniature-deep-groove/",
+     "price": "80-120",
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "Description says flanged outer race - may be F623ZZ; confirm before buying if housing bore has no flange recess."
+    },
+    {
+     "store": "AliExpress (search page)",
+     "url": "https://www.aliexpress.com/item/32820352277.html",
+     "price": 4.16,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "From AliExpress search results page (EUR). Buy 2 packs for 12 pcs + spares."
+    },
+    {
+     "store": "eBay (web search snippet)",
+     "url": "https://www.ebay.com/itm/314826144654",
+     "price": 7.14,
+     "currency": "USD",
+     "price_source": "snippet",
+     "notes": "USD from search snippet; not fetched."
+    }
+   ],
+   "sourcing_note": "Tronic.lk 623ZZ at LKR 35 ea when back in stock (buy 12-15); otherwise AliExpress 2 x 10-pack (~EUR 8).",
+   "sourcing_open": "Tronic.lk out of stock on 2026-12-04; Alphatronic variant may be flanged."
+  },
+  {
+   "name": "Clear cast acrylic sheet 4 mm",
+   "category": "mechanical",
+   "spec": "cast PMMA (laser-cuttable); or a laser-cutting service using the DXFs",
+   "qty": 1,
+   "key_dimensions": ">= 400 x 232 mm (cut sheet 400 x 232, 9 plates)",
+   "link": "https://printworks.lk/product/acrylic-cutting-and-engraving/",
+   "price": "n/a per pack (shared purchase 'acrylic_sheet_4mm', see SOURCING.md)",
+   "store": "PrintWorks.lk (Biyagama) - material supplied with laser cutting",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "Stockpile.lk",
+     "url": "https://stockpile.lk/clear-acrylic-sheet-4mm-6-x-4.html",
+     "price": 7745,
+     "currency": "LKR",
+     "price_source": "snippet",
+     "notes": "Page returned HTTP 403 to fetch; price from search snippets. Snippet text: 6 ft x 4 ft (~1829x1219 mm), 4 mm, transparent, 'In stock', 'Minimum Qty. To Order - 2', weight 10 kg, origin Taiwan, 'also referred to as Perspex Sheets in Sri Lanka'. Cast vs extruded NOT specified (Taiwan-origin sheet is often extruded; ask). Unclear if the minimum order of 2 means 2 full sheets (~Rs 15,490). One 6x4 sheet covers all three robots many times over. Delivery of a full sheet / cutting to size not stated."
+    },
+    {
+     "store": "RS Online (international, RS PRO 824519)",
+     "url": "https://sg.rs-online.com/web/p/plastic-sheets/0824519",
+     "price": 867.86,
+     "currency": "THB",
+     "price_source": "snippet",
+     "notes": "Page 403 to fetch; THB 867.86 (~USD 25-27) from Thai RS site snippet for qty 1-14. 500x400 would fit robots A and C but NOT robot B (600 mm). Cast/extruded not confirmed. Shipping to LK and duty would dominate; only a fallback. No AliExpress listing with a verifiable price for 4 mm clear cast in 300x400/600x300 was found."
+    }
+   ],
+   "sourcing_note": "Buy locally. Simplest: let the laser cutter (PrintWorks) supply the acrylic as part of the job, specifying 4 mm clear (ask for cast). Otherwise buy one 6x4 ft 4 mm clear sheet from Stockpile.lk (~Rs 7,745 snippet price; confirm min-order-2 and cast vs extruded) and bring it to the cutter.",
+   "sourcing_open": "No Colombo dealer publishes whether its clear sheet is cast or extruded. Stockpile.lk min order (2 sheets?) and delivery unconfirmed. PrintWorks lists 4.5 mm not 4 mm - must ask before cutting a 4 mm-slotted design. Call/WhatsApp to confirm."
+  },
+  {
+   "name": "PETG filament 1.75 mm",
+   "category": "mechanical",
+   "spec": "any colour (white matches the 2016 robot)",
+   "qty": 1,
+   "key_dimensions": "~90 g needed",
+   "link": "https://alphatronic.lk/product/esun-petg-1-75mm-1kg-solid-white-filament/",
+   "price": "Rs 4,700 per pack (shared purchase 'petg', see SOURCING.md)",
+   "store": "Alphatronic.lk",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "Master3D.lk",
+     "url": "https://master3d.lk/product/esun-petg-3d-printer-filament-1-75mm-1kg/",
+     "price": 5200,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "Fetched: LKR 5,200 by bank transfer/COD (5,434 PayHere, 5,928 Paykoko). 11 colours. Stock not shown - 'contact to confirm'."
+    },
+    {
+     "store": "Tronic.lk",
+     "url": "https://tronic.lk/product/esun-petg-solid-white-1-75mm-1kg-3d-printer-filament",
+     "price": 4680,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "Fetched: Rs 4,680 but OUT OF STOCK at check time."
+    },
+    {
+     "store": "SUNLU official store (international)",
+     "url": "https://store.sunlu.com/products/over-6kg-bundle-sale-petg-3d-printer-filament-1-75mm-1kg-roll",
+     "price": 10.59,
+     "currency": "USD",
+     "price_source": "snippet",
+     "notes": "Fetch truncated; USD 10.59/kg (was 18.99) from search snippet, URL implies bulk/6 kg MOQ offer, US shipping. AliExpress item pages could not be fetched (login redirect); AliExpress PETG multi-packs reported ~USD 6-7.5/kg in deal posts (Kingroon/Sunlu 10-packs) - not verified. Shipping + LK import duty make single spools uneconomic vs local Rs 4,700-5,200."
+    }
+   ],
+   "sourcing_note": "Buy locally: eSUN PETG 1 kg at Alphatronic (Rs 4,700, in stock) or Master3D (Rs 5,200 bank/COD). Local is competitive enough that 2 spools (~Rs 9,400-10,400) is reasonable for margin.",
+   "sourcing_open": "Alphatronic item is labelled PETG+ (fine for this use). Confirm colour availability."
+  },
+  {
+   "name": "M3 x 12 button head screw ISO 7380",
+   "category": "fastener",
+   "spec": "A2 stainless or black steel",
+   "qty": 26,
+   "key_dimensions": "T-slot joints (deck, belly, walls, mast bridge, roof, mast), motor clamp caps, rear tail arms (4)",
+   "link": "https://www.aliexpress.com/item/1005012590966356.html",
+   "price": "EUR 4.87 * per pack (shared purchase 'm3_button_head_iso7380', see SOURCING.md)",
+   "store": "AliExpress (search-results page)",
+   "price_source": "snippet",
+   "alternatives": [
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005012170974352.html",
+     "price": 5.1,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified."
+    },
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005008579825389.html",
+     "price": 3.05,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified."
+    },
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/4000981220901.html",
+     "price": 3.32,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified."
+    },
+    {
+     "store": "Desertcart.lk (import)",
+     "url": "https://www.desertcart.lk/products/547117689-amlooph-m3-bolts-m3-x-10mm-hex-socket-button-head",
+     "price": null,
+     "currency": "LKR",
+     "price_source": "snippet",
+     "notes": "Search snippet confirms product/spec, no price seen; Desertcart import prices are typically several x AliExpress."
+    },
+    {
+     "store": "tronic.lk",
+     "url": "https://tronic.lk/product/m3-allen-bolt-16mm-stainless-steel-hex-socket-head-cap-",
+     "price": 15,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "Same seller has 6 mm (TA0758), 8 mm (TA0759), 10 mm (TA0760) at Rs 15 each (snippet). Head 5.5 dia x 3 high vs ISO 7380 5.7 x 1.65: only usable where the extra 1.35 mm head height clears (no counterbore depth / no moving part above)."
+    }
+   ],
+   "sourcing_note": "No Sri Lankan shop found that lists ISO 7380 button heads. Order per-length packs from one AliExpress A2-304 ISO7380 listing (e.g. 1005012590966356 or 1005012170974352): M3x5 x20, M3x6 x50, M3x8 x50, M3x10 x50, M3x12 x100, M3x16 x10 (~EUR 12-18 total). Do NOT rely on a mixed 'M3 assortment' box: typical 250-300 pc kits split ~25-40 pcs per length and include no 5 mm or too few 12 mm (60 needed). Coverage check: variant packs are single-length, so qty = pack qty >= need (12 mm: 100 >= 60; 6 mm: 50 >= 38; 8 mm: 50 >= 25; 10 mm: 50 >= 17; 5 mm: 20 >= 8; 16 mm: 10 >= 3).",
+   "sourcing_open": "Variant lengths/pack sizes on the chosen AliExpress listing must be confirmed in the app (item pages not readable by the fetcher). Local fallback is socket-head (tronic.lk) only where head height clears."
+  },
+  {
+   "name": "M3 x 6 button head screw ISO 7380",
+   "category": "fastener",
+   "spec": "",
+   "qty": 8,
+   "key_dimensions": "",
+   "link": "https://www.aliexpress.com/item/1005012590966356.html",
+   "price": "EUR 4.87 * per pack (shared purchase 'm3_button_head_iso7380', see SOURCING.md)",
+   "store": "AliExpress (search-results page)",
+   "price_source": "snippet",
+   "alternatives": [
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005012170974352.html",
+     "price": 5.1,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified."
+    },
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005008579825389.html",
+     "price": 3.05,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified."
+    },
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/4000981220901.html",
+     "price": 3.32,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified."
+    },
+    {
+     "store": "Desertcart.lk (import)",
+     "url": "https://www.desertcart.lk/products/547117689-amlooph-m3-bolts-m3-x-10mm-hex-socket-button-head",
+     "price": null,
+     "currency": "LKR",
+     "price_source": "snippet",
+     "notes": "Search snippet confirms product/spec, no price seen; Desertcart import prices are typically several x AliExpress."
+    },
+    {
+     "store": "tronic.lk",
+     "url": "https://tronic.lk/product/m3-allen-bolt-16mm-stainless-steel-hex-socket-head-cap-",
+     "price": 15,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "Same seller has 6 mm (TA0758), 8 mm (TA0759), 10 mm (TA0760) at Rs 15 each (snippet). Head 5.5 dia x 3 high vs ISO 7380 5.7 x 1.65: only usable where the extra 1.35 mm head height clears (no counterbore depth / no moving part above)."
+    }
+   ],
+   "sourcing_note": "No Sri Lankan shop found that lists ISO 7380 button heads. Order per-length packs from one AliExpress A2-304 ISO7380 listing (e.g. 1005012590966356 or 1005012170974352): M3x5 x20, M3x6 x50, M3x8 x50, M3x10 x50, M3x12 x100, M3x16 x10 (~EUR 12-18 total). Do NOT rely on a mixed 'M3 assortment' box: typical 250-300 pc kits split ~25-40 pcs per length and include no 5 mm or too few 12 mm (60 needed). Coverage check: variant packs are single-length, so qty = pack qty >= need (12 mm: 100 >= 60; 6 mm: 50 >= 38; 8 mm: 50 >= 25; 10 mm: 50 >= 17; 5 mm: 20 >= 8; 16 mm: 10 >= 3).",
+   "sourcing_open": "Variant lengths/pack sizes on the chosen AliExpress listing must be confirmed in the app (item pages not readable by the fetcher). Local fallback is socket-head (tronic.lk) only where head height clears."
+  },
+  {
+   "name": "M3 x 10 button head screw ISO 7380",
+   "category": "fastener",
+   "spec": "",
+   "qty": 4,
+   "key_dimensions": "motor clamps to the side panels (into heat-set inserts)",
+   "link": "https://www.aliexpress.com/item/1005012590966356.html",
+   "price": "EUR 4.87 * per pack (shared purchase 'm3_button_head_iso7380', see SOURCING.md)",
+   "store": "AliExpress (search-results page)",
+   "price_source": "snippet",
+   "alternatives": [
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005012170974352.html",
+     "price": 5.1,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified."
+    },
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005008579825389.html",
+     "price": 3.05,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified."
+    },
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/4000981220901.html",
+     "price": 3.32,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified."
+    },
+    {
+     "store": "Desertcart.lk (import)",
+     "url": "https://www.desertcart.lk/products/547117689-amlooph-m3-bolts-m3-x-10mm-hex-socket-button-head",
+     "price": null,
+     "currency": "LKR",
+     "price_source": "snippet",
+     "notes": "Search snippet confirms product/spec, no price seen; Desertcart import prices are typically several x AliExpress."
+    },
+    {
+     "store": "tronic.lk",
+     "url": "https://tronic.lk/product/m3-allen-bolt-16mm-stainless-steel-hex-socket-head-cap-",
+     "price": 15,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "Same seller has 6 mm (TA0758), 8 mm (TA0759), 10 mm (TA0760) at Rs 15 each (snippet). Head 5.5 dia x 3 high vs ISO 7380 5.7 x 1.65: only usable where the extra 1.35 mm head height clears (no counterbore depth / no moving part above)."
+    }
+   ],
+   "sourcing_note": "No Sri Lankan shop found that lists ISO 7380 button heads. Order per-length packs from one AliExpress A2-304 ISO7380 listing (e.g. 1005012590966356 or 1005012170974352): M3x5 x20, M3x6 x50, M3x8 x50, M3x10 x50, M3x12 x100, M3x16 x10 (~EUR 12-18 total). Do NOT rely on a mixed 'M3 assortment' box: typical 250-300 pc kits split ~25-40 pcs per length and include no 5 mm or too few 12 mm (60 needed). Coverage check: variant packs are single-length, so qty = pack qty >= need (12 mm: 100 >= 60; 6 mm: 50 >= 38; 8 mm: 50 >= 25; 10 mm: 50 >= 17; 5 mm: 20 >= 8; 16 mm: 10 >= 3).",
+   "sourcing_open": "Variant lengths/pack sizes on the chosen AliExpress listing must be confirmed in the app (item pages not readable by the fetcher). Local fallback is socket-head (tronic.lk) only where head height clears."
+  },
+  {
+   "name": "M3 x 30 socket head screw ISO 4762",
+   "category": "fastener",
+   "spec": "",
+   "qty": 0,
+   "key_dimensions": "",
+   "link": "https://www.aliexpress.com/item/1005001975621423.html",
+   "price": "EUR 2.83 * per pack (shared purchase 'm3_socket_head_iso4762', see SOURCING.md)",
+   "store": "AliExpress (search-results page)",
+   "price_source": "snippet",
+   "alternatives": [
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005012684736399.html",
+     "price": 4.74,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified."
+    },
+    {
+     "store": "tronic.lk",
+     "url": "https://tronic.lk/product/m3-bolt-nut-3x30mm-approx-10pcs",
+     "price": 50,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "In stock. Head type and material NOT stated on the page (likely cross/pan head zinc) - fine for the clamp through-bolts only if the head type suits the counterbores. 3 packs cover 28."
+    },
+    {
+     "store": "Desertcart.lk (import)",
+     "url": "https://www.desertcart.lk/products/706196996-50-pcs-m3-x-80mm-thread-pitch-0-5-mm",
+     "price": 11159,
+     "currency": "LKR",
+     "price_source": "snippet",
+     "notes": "Shows long M3 SHCS exist locally only as expensive imports; not recommended."
+    }
+   ],
+   "sourcing_note": "AliExpress DIN912 A2 listing, variants: M3x30 x50, M3x20 x10, M3x35 x10, M3x50 x10, M3x60 x5-10 (and M3x45 x5 if substituting the button heads). Coverage: single-length packs, 50 >= 28, 10 >= 2 each. Local stop-gap for the 28 x M3x30: tronic.lk NB0009 packs (Rs 50 / ~10).",
+   "sourcing_open": "M3x35/50/60 variant availability to confirm in the AliExpress app; tronic.lk 3x30 head type unknown.",
+   "obsolete": "not used in the 2026 redesign (Pololu tracks, N20 drives, front gripper): replaced by nothing (no road wheels)"
+  },
+  {
+   "name": "M3 x 35 socket head screw ISO 4762",
+   "category": "fastener",
+   "spec": "",
+   "qty": 0,
+   "key_dimensions": "",
+   "link": "https://www.aliexpress.com/item/1005001975621423.html",
+   "price": "EUR 2.83 * per pack (shared purchase 'm3_socket_head_iso4762', see SOURCING.md)",
+   "store": "AliExpress (search-results page)",
+   "price_source": "snippet",
+   "alternatives": [
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005012684736399.html",
+     "price": 4.74,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified."
+    },
+    {
+     "store": "tronic.lk",
+     "url": "https://tronic.lk/product/m3-bolt-nut-3x30mm-approx-10pcs",
+     "price": 50,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "In stock. Head type and material NOT stated on the page (likely cross/pan head zinc) - fine for the clamp through-bolts only if the head type suits the counterbores. 3 packs cover 28."
+    },
+    {
+     "store": "Desertcart.lk (import)",
+     "url": "https://www.desertcart.lk/products/706196996-50-pcs-m3-x-80mm-thread-pitch-0-5-mm",
+     "price": 11159,
+     "currency": "LKR",
+     "price_source": "snippet",
+     "notes": "Shows long M3 SHCS exist locally only as expensive imports; not recommended."
+    }
+   ],
+   "sourcing_note": "AliExpress DIN912 A2 listing, variants: M3x30 x50, M3x20 x10, M3x35 x10, M3x50 x10, M3x60 x5-10 (and M3x45 x5 if substituting the button heads). Coverage: single-length packs, 50 >= 28, 10 >= 2 each. Local stop-gap for the 28 x M3x30: tronic.lk NB0009 packs (Rs 50 / ~10).",
+   "sourcing_open": "M3x35/50/60 variant availability to confirm in the AliExpress app; tronic.lk 3x30 head type unknown.",
+   "obsolete": "not used in the 2026 redesign (Pololu tracks, N20 drives, front gripper): replaced by the Pololu M3 shoulder bolts (in the track set)"
+  },
+  {
+   "name": "M3 x 20 socket head screw ISO 4762",
+   "category": "fastener",
+   "spec": "",
+   "qty": 0,
+   "key_dimensions": "",
+   "link": "https://www.aliexpress.com/item/1005001975621423.html",
+   "price": "EUR 2.83 * per pack (shared purchase 'm3_socket_head_iso4762', see SOURCING.md)",
+   "store": "AliExpress (search-results page)",
+   "price_source": "snippet",
+   "alternatives": [
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005012684736399.html",
+     "price": 4.74,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified."
+    },
+    {
+     "store": "tronic.lk",
+     "url": "https://tronic.lk/product/m3-bolt-nut-3x30mm-approx-10pcs",
+     "price": 50,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "In stock. Head type and material NOT stated on the page (likely cross/pan head zinc) - fine for the clamp through-bolts only if the head type suits the counterbores. 3 packs cover 28."
+    },
+    {
+     "store": "Desertcart.lk (import)",
+     "url": "https://www.desertcart.lk/products/706196996-50-pcs-m3-x-80mm-thread-pitch-0-5-mm",
+     "price": 11159,
+     "currency": "LKR",
+     "price_source": "snippet",
+     "notes": "Shows long M3 SHCS exist locally only as expensive imports; not recommended."
+    }
+   ],
+   "sourcing_note": "AliExpress DIN912 A2 listing, variants: M3x30 x50, M3x20 x10, M3x35 x10, M3x50 x10, M3x60 x5-10 (and M3x45 x5 if substituting the button heads). Coverage: single-length packs, 50 >= 28, 10 >= 2 each. Local stop-gap for the 28 x M3x30: tronic.lk NB0009 packs (Rs 50 / ~10).",
+   "sourcing_open": "M3x35/50/60 variant availability to confirm in the AliExpress app; tronic.lk 3x30 head type unknown.",
+   "obsolete": "not used in the 2026 redesign (Pololu tracks, N20 drives, front gripper): replaced by nothing (no idler tensioner)"
+  },
+  {
+   "name": "M3 x 6 set screw (grub), cup point",
+   "category": "fastener",
+   "spec": "",
+   "qty": 0,
+   "key_dimensions": "",
+   "link": "https://www.aliexpress.com/item/4001081433504.html",
+   "price": "EUR 2.83 * per pack (shared purchase 'm3_grub_screw', see SOURCING.md)",
+   "store": "AliExpress (search-results page)",
+   "price_source": "snippet",
+   "alternatives": [
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005007168175945.html",
+     "price": 1.05,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified. 10 >= 8 needed, but no spare."
+    },
+    {
+     "store": "Desertcart.lk (import)",
+     "url": "https://www.desertcart.lk/products/19263872",
+     "price": 3762,
+     "currency": "LKR",
+     "price_source": "snippet",
+     "notes": "Per-size counts not visible; import."
+    }
+   ],
+   "sourcing_note": "AliExpress M3x6 DIN916 cup point, 20-50 pack (>= 8). Not found at tronic.lk.",
+   "sourcing_open": "No local LK listing found.",
+   "obsolete": "not used in the 2026 redesign (Pololu tracks, N20 drives, front gripper): replaced by one M3 x 10 set screw (arm hard-stop pin)"
+  },
+  {
+   "name": "M3 hex nut ISO 4032",
+   "category": "fastener",
+   "spec": "5.5 mm AF",
+   "qty": 26,
+   "key_dimensions": "T-slots, rear tail arms (4), idler shoulder bolts (Pololu nuts supplied), MG90S... (2 nyloc on the arm axle)",
+   "link": "https://tronic.lk/product/m3-stainless-steel-hex-nut",
+   "price": "Rs 10 per pack (shared purchase 'm3_nuts_washers', see SOURCING.md)",
+   "store": "tronic.lk",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005013675780322.html",
+     "price": 2.25,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified. Buy 2 x 100 or 1 x 100 + 1 x 50."
+    },
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005013690105282.html",
+     "price": 4.51,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Mixed sizes: will NOT contain 116 x M3 - don't use as the main source."
+    }
+   ],
+   "sourcing_note": "Buy 150 x M3 nuts: either tronic.lk TA1608 (Rs 10 each, local, ~Rs 1,500) or AliExpress 2 x 100 DIN934 A2. Washers: AliExpress DIN125 M3 x50 or any hardware shop (2 needed).",
+   "sourcing_open": "M3 washer listing not individually checked (trivial item)."
+  },
+  {
+   "name": "M3 washer DIN 125",
+   "category": "fastener",
+   "spec": "",
+   "qty": 4,
+   "key_dimensions": "",
+   "link": "https://tronic.lk/product/m3-stainless-steel-hex-nut",
+   "price": "Rs 10 per pack (shared purchase 'm3_nuts_washers', see SOURCING.md)",
+   "store": "tronic.lk",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005013675780322.html",
+     "price": 2.25,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified. Buy 2 x 100 or 1 x 100 + 1 x 50."
+    },
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005013690105282.html",
+     "price": 4.51,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Mixed sizes: will NOT contain 116 x M3 - don't use as the main source."
+    }
+   ],
+   "sourcing_note": "Buy 150 x M3 nuts: either tronic.lk TA1608 (Rs 10 each, local, ~Rs 1,500) or AliExpress 2 x 100 DIN934 A2. Washers: AliExpress DIN125 M3 x50 or any hardware shop (2 needed).",
+   "sourcing_open": "M3 washer listing not individually checked (trivial item)."
+  },
+  {
+   "name": "M3 heat-set threaded insert",
+   "category": "fastener",
+   "spec": "brass, for 3-D prints",
+   "qty": 9,
+   "key_dimensions": "M3 x 4 mm long, OD ~4.2 mm (for a 4.0 mm hole)",
+   "link": "https://www.aliexpress.com/item/1005004629314742.html",
+   "price": "EUR 6.23 * per pack (shared purchase 'm3_heat_set_insert', see SOURCING.md)",
+   "store": "AliExpress (search-results page)",
+   "price_source": "snippet",
+   "alternatives": [
+    {
+     "store": "tronic.lk",
+     "url": "https://tronic.lk/product/m3-brass-heat-staking-threaded-insert-nut-3x4-2mm-for-p",
+     "price": 80,
+     "currency": "LKR",
+     "price_source": "snippet",
+     "notes": "OUT OF STOCK on 2026-12-04 (snippet). Length 3 mm (not 4), OD 4.2. 4 packs needed. Listing states pitch 0.35 (probably a typo for 0.5)."
+    },
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005013541292161.html",
+     "price": 6.44,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "CNC-Kitchen-style 'standard' insert: OD 4.6 also goes in a 4.0 hole but is 5.7 long - only if every boss has >= 6.5 mm hole depth."
+    },
+    {
+     "store": "Desertcart.lk (import)",
+     "url": "https://www.desertcart.lk/products/812137818-100-pack-m3-threaded-inserts-heat-set-inserts-m3x4x5-female",
+     "price": 940,
+     "currency": "LKR",
+     "price_source": "snippet",
+     "notes": "OD 5 (too big for the 4.0 mm holes) and listed out of stock."
+    }
+   ],
+   "sourcing_note": "AliExpress M3 x 4 x 4.2 (L x OD) variant, 100 pcs (>= 38). Local fallback when back in stock: tronic.lk TA1187 (3 mm long, OD 4.2), 4-5 packs.",
+   "sourcing_open": "Exact M3x4xOD4.2 variant to be selected in the AliExpress app; tronic.lk out of stock."
+  },
+  {
+   "name": "M3 x 10 female-female hex standoff",
+   "category": "fastener",
+   "spec": "brass or nylon",
+   "qty": 4,
+   "key_dimensions": "Arduino Mega on the deck (2026 follow-up: the Mega moved down from the top plate; was M3 x 6)",
+   "link": "https://www.aliexpress.com/item/32841023756.html",
+   "price": "EUR 13.28 * per pack (shared purchase 'm3_standoffs', see SOURCING.md)",
+   "store": "AliExpress (search-results page)",
+   "price_source": "snippet",
+   "alternatives": [
+    {
+     "store": "tronic.lk",
+     "url": "https://tronic.lk/product/nylon-m3-hex-standoff-female-female-3x6mm",
+     "price": 10,
+     "currency": "LKR",
+     "price_source": "snippet",
+     "notes": "tronic.lk lists nylon M3 F-F hex standoffs (the 6 mm page is linked); a 10 mm length was not confirmed (the site renders no content to the fetcher): ask in the shop, or stack 2 + 8 / 4 + 6 nylon spacers."
+    },
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/32841023756.html",
+     "price": 13.28,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified. Choose the 10 mm variant for the tracked bot (4) and the 6 mm variant for ATMoBOT / manual (8)."
+    },
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/32823612285.html",
+     "price": 11.37,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "M-F variant; F-F not confirmed."
+    }
+   ],
+   "sourcing_note": "Local: 12-15 x tronic.lk nylon M3x6 F-F (Rs 10 each). Brass alternative: AliExpress M3x6 F-F 50 pack."
+  },
+  {
+   "name": "M3 nylon spacer 3 mm",
+   "category": "fastener",
+   "spec": "round, ID 3.2 mm",
+   "qty": 2,
+   "key_dimensions": "ID 3.2-3.3, OD 6-7, 3 mm: offsets each idler on its shoulder bolt",
+   "link": "https://tronic.lk/product/spacer-m3-h-3mm-id-3mm-od-7mm-nylon-standoff-washer",
+   "price": "Rs 1 * per pack (shared purchase 'nylon_spacers', see SOURCING.md)",
+   "store": "tronic.lk",
+   "price_source": "snippet",
+   "alternatives": [
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005012892736385.html",
+     "price": 3.12,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified."
+    },
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005006297491445.html",
+     "price": 5.25,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified. Use for M2 x 5 and M2 x 8 (OD ~4)."
+    }
+   ],
+   "sourcing_note": "M3 spacers locally at tronic.lk (H3 x10, H4 x10, H5 x4; ~Rs 100 total) if OD 7 fits; M2 x5 and M2 x8 from AliExpress (or substitute 2 extra M2 nuts / printed spacers).",
+   "sourcing_open": "OD 7 vs CAD OD 5.5-6 to verify; no local M2 round spacer found."
+  },
+  {
+   "name": "M2 x 16 socket screw",
+   "category": "fastener",
+   "spec": "",
+   "qty": 0,
+   "key_dimensions": "",
+   "link": "https://www.aliexpress.com/item/1005012824693936.html",
+   "price": "n/a per pack (shared purchase 'm2_screws_nuts', see SOURCING.md)",
+   "store": "AliExpress (search-results page)",
+   "price_source": "snippet",
+   "alternatives": [
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005006995078610.html",
+     "price": 5.95,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified. Lengths not stated; kits like this normally stop at 12-16 mm for M2 -> buy M2x20 separately."
+    },
+    {
+     "store": "eBay (web search snippet)",
+     "url": "https://www.ebay.com/itm/354589703168",
+     "price": null,
+     "currency": "USD",
+     "price_source": "snippet",
+     "notes": "Confirms M2x18 and M2x20 pan head exist as 50-packs; price not captured."
+    }
+   ],
+   "sourcing_note": "AliExpress: M2 pan-head A2 per-length packs (x8 x20, x16 x20, x20 x20) + 20 x M2 nuts; M2x18 -> use the M2x20 (feeder pin self-taps into the horn; shorten if it bottoms) and M2x4 comes with the SG90. Coverage: 20 >= 11 (x8), 20 >= 6 (x16 incl. the 2 socket-head), 20 >= 5 (x18/x20), nuts 20 >= 6.",
+   "sourcing_open": "No M2 screw listing found at Sri Lankan shops (tronic.lk shows only M2 heat inserts). M2x18 rare.",
+   "obsolete": "not used in the 2026 redesign (Pololu tracks, N20 drives, front gripper): replaced by M2 x 10 pan head (HC-SR04), M2 x 8 / x 4 (servos, gripper)"
+  },
+  {
+   "name": "M2 hex nut",
+   "category": "fastener",
+   "spec": "",
+   "qty": 4,
+   "key_dimensions": "",
+   "link": "https://www.aliexpress.com/item/1005012824693936.html",
+   "price": "n/a per pack (shared purchase 'm2_screws_nuts', see SOURCING.md)",
+   "store": "AliExpress (search-results page)",
+   "price_source": "snippet",
+   "alternatives": [
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005006995078610.html",
+     "price": 5.95,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified. Lengths not stated; kits like this normally stop at 12-16 mm for M2 -> buy M2x20 separately."
+    },
+    {
+     "store": "eBay (web search snippet)",
+     "url": "https://www.ebay.com/itm/354589703168",
+     "price": null,
+     "currency": "USD",
+     "price_source": "snippet",
+     "notes": "Confirms M2x18 and M2x20 pan head exist as 50-packs; price not captured."
+    }
+   ],
+   "sourcing_note": "AliExpress: M2 pan-head A2 per-length packs (x8 x20, x16 x20, x20 x20) + 20 x M2 nuts; M2x18 -> use the M2x20 (feeder pin self-taps into the horn; shorten if it bottoms) and M2x4 comes with the SG90. Coverage: 20 >= 11 (x8), 20 >= 6 (x16 incl. the 2 socket-head), 20 >= 5 (x18/x20), nuts 20 >= 6.",
+   "sourcing_open": "No M2 screw listing found at Sri Lankan shops (tronic.lk shows only M2 heat inserts). M2x18 rare."
+  },
+  {
+   "name": "M2 nylon spacer 8 mm",
+   "category": "fastener",
+   "spec": "round, ID 2.2 mm",
+   "qty": 0,
+   "key_dimensions": "",
+   "link": "https://tronic.lk/product/spacer-m3-h-3mm-id-3mm-od-7mm-nylon-standoff-washer",
+   "price": "Rs 1 * per pack (shared purchase 'nylon_spacers', see SOURCING.md)",
+   "store": "tronic.lk",
+   "price_source": "snippet",
+   "alternatives": [
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005012892736385.html",
+     "price": 3.12,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified."
+    },
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005006297491445.html",
+     "price": 5.25,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified. Use for M2 x 5 and M2 x 8 (OD ~4)."
+    }
+   ],
+   "sourcing_note": "M3 spacers locally at tronic.lk (H3 x10, H4 x10, H5 x4; ~Rs 100 total) if OD 7 fits; M2 x5 and M2 x8 from AliExpress (or substitute 2 extra M2 nuts / printed spacers).",
+   "sourcing_open": "OD 7 vs CAD OD 5.5-6 to verify; no local M2 round spacer found.",
+   "obsolete": "not used in the 2026 redesign (Pololu tracks, N20 drives, front gripper): replaced by nothing (the HC-SR04 sits directly behind the mast)"
+  },
+  {
+   "name": "Velcro strap 20 x 200 mm",
+   "category": "mechanical",
+   "spec": "battery strap",
+   "qty": 1,
+   "key_dimensions": "",
+   "link": "https://www.duino.lk/product/li-po-battery-strap-battery-tie/",
+   "price": "Rs 140 * per pack (shared purchase 'velcro', see SOURCING.md)",
+   "store": "Duino.lk",
+   "price_source": "snippet",
+   "alternatives": [
+    {
+     "store": "Techrolk.com",
+     "url": "https://techrolk.com/shop/product/iflight-20x250mm-microfiber-pu-leather-battery-straps/",
+     "price": 700,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "Fetched: Rs 700 per strap, 26 in stock. Same shop: FlyFishRC 20x250 Rs 700, iFlight 20x300 Rs 875 (category page). Premium non-slip FPV straps; 3 pcs = Rs 2,100."
+    },
+    {
+     "store": "iFlight shop (international)",
+     "url": "https://shop.iflight.com/20mm-microfiber-pu-leather-battery-straps-5pcs-pro1269",
+     "price": 7.99,
+     "currency": "USD",
+     "price_source": "page",
+     "notes": "Fetched: USD 7.99 per 5, in stock, 200/300 mm options (spec text also mentions 250). Shipping extra. No AliExpress page could be fetched."
+    }
+   ],
+   "sourcing_note": "Duino.lk generic velcro straps 20x200/250 mm (~Rs 140-280 each) if the price holds; otherwise Techrolk iFlight 20x250 at Rs 700 each (verified in stock).",
+   "sourcing_open": "Duino.lk price/size per variant only from snippet - confirm 20 mm width at chosen length."
+  },
+  {
+   "name": "Zip ties 3.6 x 150 mm",
+   "category": "mechanical",
+   "spec": "",
+   "qty": 0,
+   "key_dimensions": "",
+   "link": "https://tronic.lk/product/cable-tie-6-inch",
+   "price": "n/a per pack (shared purchase 'zip_ties', see SOURCING.md)",
+   "store": "tronic.lk",
+   "price_source": "snippet",
+   "alternatives": [
+    {
+     "store": "Kumarasinghe Radio Institute (KRI)",
+     "url": "https://krielectronic.com/shop/shop/cable-tie-sri-lanka-zip-ties-plastic-ties-nylon-cable-tie/cable-tie-6-inches-3-6-x-150mm-black-white/",
+     "price": null,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "Fetched: exact size, 100 pcs/pack, black or white, but NO price shown ('Call us to Order' on category page)."
+    },
+    {
+     "store": "Oldpinch.com",
+     "url": "https://oldpinch.com/100pcs-nylon-cable-tie-4x150mm-white-black-color-self-locking-plastic-wire-zip-tie.html",
+     "price": 425,
+     "currency": "LKR",
+     "price_source": "snippet",
+     "notes": "Page now 404; snippet: Rs 425, out of stock, actual width 3.0 mm, PA66. Indicates typical local price level only."
+    },
+    {
+     "store": "RS Online Singapore (RS PRO 178478)",
+     "url": "https://sg.rs-online.com/web/p/products/178478",
+     "price": 3.98,
+     "currency": "SGD",
+     "price_source": "snippet",
+     "notes": "Snippet: SGD 3.65 ex GST / 3.98 inc (~USD 2.8-3.1). International reference only; AliExpress item pages not fetchable (login redirect)."
+    }
+   ],
+   "sourcing_note": "Buy locally from any electronics/hardware shop (KRI stocks the exact 3.6x150 mm 100-pack; expect ~Rs 300-500). Not worth importing.",
+   "sourcing_open": "No verified in-stock local LKR price for exactly 3.6x150 mm x100 (KRI has no price online; Daraz.lk listings not indexable).",
+   "obsolete": "not used in the 2026 redesign (Pololu tracks, N20 drives, front gripper): replaced by printed motor clamps (cradle + cap)"
+  },
+  {
+   "name": "Double-sided foam tape + 2 mm foam pad",
+   "category": "mechanical",
+   "spec": "",
+   "qty": 1,
+   "key_dimensions": "",
+   "link": "https://www.shanscraftsstore.com/product/double-foam-tape-scsl7/",
+   "price": "Rs 250 per pack (shared purchase 'foam_tape', see SOURCING.md)",
+   "store": "Shan's Crafts Store",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "Alston (shop.alston.lk)",
+     "url": "https://shop.alston.lk/product/double-side-tape-1-foam-thick/",
+     "price": 140,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "Fetched: LKR 140, OUT OF STOCK. Snippet also shows a 2 inch foam version at Rs 200."
+    },
+    {
+     "store": "Kapruka",
+     "url": "https://kapruka.com/lkt/buyonline/3m-type-double-sided-tape-self/kid/ef_pc_auto0v2148pod00148",
+     "price": 940,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "Fetched: Rs 940 (was 990), OUT OF STOCK; foam core not stated (likely acrylic 'VHB-type')."
+    }
+   ],
+   "sourcing_note": "Any stationery/hardware shop 1-inch double-sided foam tape (~Rs 140-250). For the 2 mm pad, buy a 2 mm EVA craft-foam sheet at a local stationery/craft shop, or just stack foam tape.",
+   "sourcing_open": "No local listing found for a separate 2 mm foam pad with LKR price (only overpriced Desertcart imports, e.g. 30-pack 2 mm EVA Rs 15,843). Foam tape thickness/length not published on the local listings."
+  },
+  {
+   "name": "Pololu 30T Track Set - White (#3035)",
+   "category": "mechanical",
+   "spec": "2 silicone tracks (30 links, 15 mm wide), 2 drive sprockets (3 mm D bore, press fit), 2 idler sprockets + M3 shoulder bolts, washers, nuts",
+   "qty": 1,
+   "key_dimensions": "sprockets dia 35, track 39 mm tall over the sprockets, 123 mm long at the ideal 85 mm centre distance; drive sprocket 9.5 wide, idler 11 wide (bore 4)",
+   "link": "https://www.pololu.com/product/3035",
+   "price": "USD 17.49",
+   "store": "Pololu",
+   "price_source": "brief (user)",
+   "alternatives": [],
+   "sourcing_note": "Order from Pololu together with the TB6612FNG (#713). One set covers both tracks.",
+   "sourcing_open": "No Sri Lankan stockist checked; import shipping/duty not included."
+  },
+  {
+   "name": "N20 micro metal gearmotor 12 V with magnetic hall encoder",
+   "category": "electronics",
+   "spec": "12 V, ~300-400 rpm no-load (placeholder 100:1), 2-channel hall encoder 7 PPR (magnet disc on the rear shaft), 6-pin lead",
+   "qty": 2,
+   "key_dimensions": "gearbox 10 x 12 x 9, can 12 (flats 10) x 15, encoder board 17.3 x 10.5 ~5 mm behind the can; 3 mm D shaft 10 long into the 8.5 mm sprocket bore",
+   "link": "https://www.olimex.com/Products/Robot-CNC-Parts/GearMotors/MG-12V-1-100-DE/",
+   "price": "EUR 9.95",
+   "note": "CONFIRM on the real motor: gearbox 10 x 12 (CAD pocket 10.4 x 12.4), hole pitch 9 and direction, shaft length >= 10, total length <= 33 + encoder",
+   "store": "Olimex",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "Pololu",
+     "url": "https://www.pololu.com/product/5216",
+     "price": 32.45,
+     "currency": "USD",
+     "price_source": "page",
+     "notes": "Genuine, fully specified alternative: 100.37:1, 330 rpm, 0.08 A no-load, stall 1.3 kg·cm / 0.75 A (theoretical), 3 mm D shaft 9 mm long (1 mm short of the CAD >= 10 mm). Encoder is 12 CPR = 3 pulses/ch per motor rev, NOT 7 PPR. Cable sold separately; pinout differs from 6-pin M1/GND/C1/C2/VCC/M2. Side-connector version is #5217. About 3x the cost."
+    },
+    {
+     "store": "electrical center b2c",
+     "url": "https://www.electric-b2c.com/products/ga12-n20-e-encoder-dc-12v-motor",
+     "price": 20.5,
+     "currency": "USD",
+     "price_source": "page",
+     "notes": "Generic GA12-N20 with 12 V/300 rpm (or 600 rpm) options; ratio and stall torque not published. 7 PPR, pinout M1, GND, C1, C2, VCC, M2 (matches the CAD 6-pin assumption). Shaft 3 mm D x 10 mm. Price is high for a generic part; similar AliExpress listings (e.g. https://www.aliexpress.us/item/3256807284283899.html) could not be fetched, so no price."
+    }
+   ],
+   "sourcing_note": "Same part as ATMoBOT (Olimex MG-12V-1:100-DE): order 4 in one Olimex order (2 ATMoBOT + 2 tracked). 7 PPR x 100:1 -> 2800 counts per sprocket turn in 4x quadrature (firmware/tracked_bot/src/tracked_config.h TICKS_PER_REV).",
+   "sourcing_open": "Olimex shipping cost to LK. Encoder board 17.3 mm wide incl. connector vs the CAD 13 x 13 envelope: update the CAD clearance. Pin 2/5 VCC/GND order (table vs silkscreen). Rated torque value in the datasheet is unreliable. D-flat depth is not dimensioned explicitly."
+  },
+  {
+   "name": "TB6612FNG dual motor driver breakout",
+   "category": "electronics",
+   "spec": "VM up to 13.5 V, 1.2 A per channel (3.2 A peak); Pololu #713 or SparkFun-style clone",
+   "qty": 1,
+   "key_dimensions": "Pololu 15.2 x 20.3 mm (clones 20.3 x 20.3), foam-taped on the belly beside the battery",
+   "link": "https://www.pololu.com/product/713",
+   "price": "USD 4.95",
+   "store": "Pololu",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "Tronic.lk",
+     "url": "https://tronic.lk/product/tb6612fng-dual-dc-stepper-motor-driver-module",
+     "price": 480,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "OUT OF STOCK. SparkFun-style clone, 0.8 x 0.8 in (20.3 x 20.3 mm), VM <= 15 V, 1.2 A / 3.2 A peak. Header supply not stated."
+    },
+    {
+     "store": "Alphatronic",
+     "url": "https://alphatronic.lk/product/tb6612fng-dual-dc-stepper-motor-driver-module/",
+     "price": 490,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "OUT OF STOCK. 0.8 x 0.8 in, VM <= 15 V, VCC 2.7-5.5 V. Same SparkFun-style clone. Also out of stock: LK-Tronics Rs 480 (page) and Duino MOD3034 Rs 480 (snippet). Microchip.lk lists Rs 600 (snippet, stock unknown): https://microchip.lk/product/tb6612fng-dual-dc-stepper-motor-driver-module/"
+    }
+   ],
+   "sourcing_note": "Order Pololu #713 with the track set (or a local clone, Rs 480-600: the 20.3 x 20.3 footprint fits).",
+   "sourcing_open": "All four LK shops showed the board out of stock on 2026-12-04; check Microchip.lk stock. A 3S pack at 12.6 V is close to the Pololu 13.5 V recommended max; the N20 stall of 0.9 A is within 1 A cont."
+  },
+  {
+   "name": "MG90S metal-gear micro servo (shoulder)",
+   "category": "electronics",
+   "spec": "180 deg, 6 V; supplied horns + screws",
+   "qty": 1,
+   "key_dimensions": "case 22.8 x 12.2 x 22.7, flange 32.2 (holes 27.8 apart, M2), spline 4.8: outside the right wall",
+   "link": "https://www.duino.lk/product/mg90s-9g-180-metal-gear-servo-motor/",
+   "price": "Rs 590 *",
+   "note": "the single-arm horn is trimmed to its hub + an 8 mm arm stub and sits in the pinion pocket",
+   "store": "Duino.lk",
+   "price_source": "snippet",
+   "alternatives": [
+    {
+     "store": "Alphatronic",
+     "url": "https://alphatronic.lk/product/mg90s-tower-pro-micro-servo-metal/",
+     "price": 580,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "OUT OF STOCK. 180°, 1.8/2.2 kg·cm @4.8/6 V, 22.8 x 12.2 x 28.5 mm (matches CAD). Brand listed as Alphatronic (clone). Horns not mentioned."
+    },
+    {
+     "store": "Botland",
+     "url": "https://botland.store/micro-servos/24493-towerpro-mg90s-digital-servo-with-metal-gearbox-180-degrees-micro.html",
+     "price": 14.9,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Genuine TowerPro from an EU distributor. Price seen on the Botland TowerPro brand listing page, not the product page. Analogue version €15.90: https://botland.store/micro-servos/24408-towerpro-mg90s-micro-analogue-servo-with-metal-gear.html"
+    }
+   ],
+   "sourcing_note": "Duino MG90S 180° (Rs ~590) if in stock, otherwise Alphatronic when restocked. Use genuine TowerPro (Botland) only if the clone torque proves insufficient.",
+   "sourcing_open": "Confirm Duino stock and that horns + screws are included (standard for MG90S, not stated). Flange hole pitch 27.8 is typical but not listed."
+  },
+  {
+   "name": "SG90 micro servo (gripper)",
+   "category": "electronics",
+   "spec": "180 deg, 5 V, supplied single-arm horn + screws",
+   "qty": 1,
+   "key_dimensions": "same envelope as the MG90S (22.8 x 12.2 x 22.7, flange holes 27.8): in the gripper head; single-arm horn trimmed to r 6",
+   "link": "https://lk-tronics.com/product/servo-sg90-9g-180-degree/",
+   "price": "Rs 430",
+   "note": "the horn's pin hole must be at r 14 (+-0.5): the scotch-yoke stroke is 2 x 14 x sin45 = 19.8 mm",
+   "store": "LK-Tronics",
+   "price_source": "page",
+   "alternatives": [
+    {
+     "store": "Duino.lk",
+     "url": "https://www.duino.lk/product/servo-motor-sg90-9g/",
+     "price": 325,
+     "currency": "LKR",
+     "price_source": "snippet",
+     "notes": "Snippet price Rs 325-350; stock not confirmed. A 'TOWER PRO'-labelled SG90 is Rs 495 (snippet): https://www.duino.lk/product/servo-motor-sg90-9g-micro-servo-motor/ (genuineness not verifiable)."
+    },
+    {
+     "store": "Alphatronic",
+     "url": "https://alphatronic.lk/product/sg90-micro-servo-motor-9g/",
+     "price": 350,
+     "currency": "LKR",
+     "price_source": "page",
+     "notes": "OUT OF STOCK. Includes mounting horns + screws. 23 x 12.2 x 29 mm."
+    }
+   ],
+   "sourcing_note": "LK-Tronics SG90 180 deg (Rs 430, in stock). An MG90S drops in if the plastic gears strip.",
+   "sourcing_open": "Confirm that the single-arm horn is in the box and that its hole at r = 14 exists (standard SG90 single arm has holes up to ~r 14-16)."
+  },
+  {
+   "name": "M3 x 10 set screw (grub)",
+   "category": "fastener",
+   "spec": "",
+   "qty": 1,
+   "key_dimensions": "arm hard-stop pin: 5.5 mm in a heat-set insert in the hub disc, 4.5 mm in the left wall's arc slot",
+   "link": "https://www.aliexpress.com/item/4001081433504.html",
+   "price": "EUR 2.83 * per pack (shared purchase 'm3_grub_screw', see SOURCING.md)",
+   "store": "AliExpress (search-results page)",
+   "price_source": "snippet",
+   "alternatives": [
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005007168175945.html",
+     "price": 1.05,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified. 10 >= 8 needed, but no spare."
+    },
+    {
+     "store": "Desertcart.lk (import)",
+     "url": "https://www.desertcart.lk/products/19263872",
+     "price": 3762,
+     "currency": "LKR",
+     "price_source": "snippet",
+     "notes": "Per-size counts not visible; import."
+    }
+   ],
+   "sourcing_note": "Same AliExpress DIN 916 listing as the M3 x 6 (pick the 10 mm variant) or a local hardware shop.",
+   "sourcing_open": "No local LK listing found."
+  },
+  {
+   "name": "M3 threaded rod (stainless), cut to 84 mm + 2 M3 nyloc nuts",
+   "category": "fastener",
+   "spec": "arm axle through both walls and 2 x 623ZZ",
+   "qty": 1,
+   "key_dimensions": "84 mm (walls 76 mm apart outside + 2 nuts)",
+   "link": "TBD",
+   "price": "TBD",
+   "store": "local hardware shop",
+   "price_source": null,
+   "alternatives": [],
+   "sourcing_note": "Any hardware shop (M3 threaded rod 1 m) or substitute an M3 x 80 socket screw + 1 nyloc nut.",
+   "sourcing_open": "not searched (coordinator: add a link/price)"
+  },
+  {
+   "name": "M2 x 10 pan head screw",
+   "category": "fastener",
+   "spec": "A2 pan head (self-tapping into printed pilot holes where noted)",
+   "qty": 2,
+   "key_dimensions": "HC-SR04 to the sonar mast",
+   "link": "https://www.aliexpress.com/item/1005012824693936.html",
+   "price": "n/a per pack (shared purchase 'm2_screws_nuts', see SOURCING.md)",
+   "store": "AliExpress (search-results page)",
+   "price_source": "snippet",
+   "alternatives": [
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005006995078610.html",
+     "price": 5.95,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified. Lengths not stated; kits like this normally stop at 12-16 mm for M2 -> buy M2x20 separately."
+    },
+    {
+     "store": "eBay (web search snippet)",
+     "url": "https://www.ebay.com/itm/354589703168",
+     "price": null,
+     "currency": "USD",
+     "price_source": "snippet",
+     "notes": "Confirms M2x18 and M2x20 pan head exist as 50-packs; price not captured."
+    }
+   ],
+   "sourcing_note": "AliExpress: M2 pan-head A2 per-length packs (x8 x20, x16 x20, x20 x20) + 20 x M2 nuts; M2x18 -> use the M2x20 (feeder pin self-taps into the horn; shorten if it bottoms) and M2x4 comes with the SG90. Coverage: 20 >= 11 (x8), 20 >= 6 (x16 incl. the 2 socket-head), 20 >= 5 (x18/x20), nuts 20 >= 6.",
+   "sourcing_open": "No M2 screw listing found at Sri Lankan shops (tronic.lk shows only M2 heat inserts). M2x18 rare."
+  },
+  {
+   "name": "M2 x 8 pan head screw",
+   "category": "fastener",
+   "spec": "A2 pan head (self-tapping into printed pilot holes where noted)",
+   "qty": 8,
+   "key_dimensions": "MG90S flange (2), SG90 flange (2, supplied), head cover (2), rack pins (2)",
+   "link": "https://www.aliexpress.com/item/1005012824693936.html",
+   "price": "n/a per pack (shared purchase 'm2_screws_nuts', see SOURCING.md)",
+   "store": "AliExpress (search-results page)",
+   "price_source": "snippet",
+   "alternatives": [
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005006995078610.html",
+     "price": 5.95,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified. Lengths not stated; kits like this normally stop at 12-16 mm for M2 -> buy M2x20 separately."
+    },
+    {
+     "store": "eBay (web search snippet)",
+     "url": "https://www.ebay.com/itm/354589703168",
+     "price": null,
+     "currency": "USD",
+     "price_source": "snippet",
+     "notes": "Confirms M2x18 and M2x20 pan head exist as 50-packs; price not captured."
+    }
+   ],
+   "sourcing_note": "AliExpress: M2 pan-head A2 per-length packs (x8 x20, x16 x20, x20 x20) + 20 x M2 nuts; M2x18 -> use the M2x20 (feeder pin self-taps into the horn; shorten if it bottoms) and M2x4 comes with the SG90. Coverage: 20 >= 11 (x8), 20 >= 6 (x16 incl. the 2 socket-head), 20 >= 5 (x18/x20), nuts 20 >= 6.",
+   "sourcing_open": "No M2 screw listing found at Sri Lankan shops (tronic.lk shows only M2 heat inserts). M2x18 rare."
+  },
+  {
+   "name": "M2 x 4 pan head screw",
+   "category": "fastener",
+   "spec": "A2 pan head (self-tapping into printed pilot holes where noted)",
+   "qty": 2,
+   "key_dimensions": "servo horn screws (supplied with the servos)",
+   "link": "https://www.aliexpress.com/item/1005012824693936.html",
+   "price": "n/a per pack (shared purchase 'm2_screws_nuts', see SOURCING.md)",
+   "store": "AliExpress (search-results page)",
+   "price_source": "snippet",
+   "alternatives": [
+    {
+     "store": "AliExpress (search-results page)",
+     "url": "https://www.aliexpress.com/item/1005006995078610.html",
+     "price": 5.95,
+     "currency": "EUR",
+     "price_source": "snippet",
+     "notes": "Price as shown on the AliExpress search-results page (EUR, geo-set; ~1.05-1.10 USD/EUR); item pages render no content to the fetcher, so variant prices/kit contents not verified. Lengths not stated; kits like this normally stop at 12-16 mm for M2 -> buy M2x20 separately."
+    },
+    {
+     "store": "eBay (web search snippet)",
+     "url": "https://www.ebay.com/itm/354589703168",
+     "price": null,
+     "currency": "USD",
+     "price_source": "snippet",
+     "notes": "Confirms M2x18 and M2x20 pan head exist as 50-packs; price not captured."
+    }
+   ],
+   "sourcing_note": "AliExpress: M2 pan-head A2 per-length packs (x8 x20, x16 x20, x20 x20) + 20 x M2 nuts; M2x18 -> use the M2x20 (feeder pin self-taps into the horn; shorten if it bottoms) and M2x4 comes with the SG90. Coverage: 20 >= 11 (x8), 20 >= 6 (x16 incl. the 2 socket-head), 20 >= 5 (x18/x20), nuts 20 >= 6.",
+   "sourcing_open": "No M2 screw listing found at Sri Lankan shops (tronic.lk shows only M2 heat inserts). M2x18 rare."
+  }
+ ]
+}

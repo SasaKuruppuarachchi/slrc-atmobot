@@ -1,0 +1,100 @@
+{
+ "note": "SolidCraft inspect.interference on the assembled AUTO bot; 'intended' = threads, press fits and self-tapping screws in pilot holes; 'residual' = real overlaps (should be empty)",
+ "poses": {
+  "home": {
+   "bodies_checked": 250,
+   "pairs": 59,
+   "unchecked": 0,
+   "intended": 59,
+   "residual": [],
+   "intended_by_reason": {
+    "M1.6 screws thread into the N20 gearbox face": 4,
+    "M2 self-tapping rack pin into the carriage": 2,
+    "M2 self-tapping screws (QTR) into the bracket legs": 2,
+    "MG90S self-tapping screws into the gripper head": 2,
+    "dia 4 rods pressed into dia 3.9 holes (cheeks, end blocks)": 8,
+    "grub screw in its captive nut": 2,
+    "horn screw into the MG90S spline": 1,
+    "horn screw into the MG996R spline": 2,
+    "screw in its nut / washer / other fastener": 35,
+    "screw threads into a standoff / the printed stop sleeve": 1
+   }
+  },
+  "arm-15_gap104": {
+   "bodies_checked": 250,
+   "pairs": 59,
+   "unchecked": 0,
+   "intended": 59,
+   "residual": [],
+   "intended_by_reason": {
+    "M1.6 screws thread into the N20 gearbox face": 4,
+    "M2 self-tapping rack pin into the carriage": 2,
+    "M2 self-tapping screws (QTR) into the bracket legs": 2,
+    "MG90S self-tapping screws into the gripper head": 2,
+    "dia 4 rods pressed into dia 3.9 holes (cheeks, end blocks)": 8,
+    "grub screw in its captive nut": 2,
+    "horn screw into the MG90S spline": 1,
+    "horn screw into the MG996R spline": 2,
+    "screw in its nut / washer / other fastener": 35,
+    "screw threads into a standoff / the printed stop sleeve": 1
+   }
+  },
+  "arm-15_gap152": {
+   "bodies_checked": 250,
+   "pairs": 59,
+   "unchecked": 0,
+   "intended": 59,
+   "residual": [],
+   "intended_by_reason": {
+    "M1.6 screws thread into the N20 gearbox face": 4,
+    "M2 self-tapping rack pin into the carriage": 2,
+    "M2 self-tapping screws (QTR) into the bracket legs": 2,
+    "MG90S self-tapping screws into the gripper head": 2,
+    "dia 4 rods pressed into dia 3.9 holes (cheeks, end blocks)": 8,
+    "grub screw in its captive nut": 2,
+    "horn screw into the MG90S spline": 1,
+    "horn screw into the MG996R spline": 2,
+    "screw in its nut / washer / other fastener": 35,
+    "screw threads into a standoff / the printed stop sleeve": 1
+   }
+  },
+  "arm+98_gap104": {
+   "bodies_checked": 250,
+   "pairs": 59,
+   "unchecked": 0,
+   "intended": 59,
+   "residual": [],
+   "intended_by_reason": {
+    "M1.6 screws thread into the N20 gearbox face": 4,
+    "M2 self-tapping rack pin into the carriage": 2,
+    "M2 self-tapping screws (QTR) into the bracket legs": 2,
+    "MG90S self-tapping screws into the gripper head": 2,
+    "dia 4 rods pressed into dia 3.9 holes (cheeks, end blocks)": 8,
+    "grub screw in its captive nut": 2,
+    "horn screw into the MG90S spline": 1,
+    "horn screw into the MG996R spline": 2,
+    "screw in its nut / washer / other fastener": 35,
+    "screw threads into a standoff / the printed stop sleeve": 1
+   }
+  },
+  "arm+98_gap152": {
+   "bodies_checked": 250,
+   "pairs": 59,
+   "unchecked": 0,
+   "intended": 59,
+   "residual": [],
+   "intended_by_reason": {
+    "M1.6 screws thread into the N20 gearbox face": 4,
+    "M2 self-tapping rack pin into the carriage": 2,
+    "M2 self-tapping screws (QTR) into the bracket legs": 2,
+    "MG90S self-tapping screws into the gripper head": 2,
+    "dia 4 rods pressed into dia 3.9 holes (cheeks, end blocks)": 8,
+    "grub screw in its captive nut": 2,
+    "horn screw into the MG90S spline": 1,
+    "horn screw into the MG996R spline": 2,
+    "screw in its nut / washer / other fastener": 35,
+    "screw threads into a standoff / the printed stop sleeve": 1
+   }
+  }
+ }
+}

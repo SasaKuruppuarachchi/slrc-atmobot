@@ -3,7 +3,9 @@
 Built in **SolidCraft 0.44.1** (headless, through its MCP tools) from the numbers in
 [`docs/SPEC.md`](../docs/SPEC.md) §1–2 and [`sim/arena_spec.py`](../sim/arena_spec.py).
 Every SPEC dimension is reproduced exactly; `tools/verify_cad.py` re-checks the exported meshes
-against SPEC (all checks currently pass).
+against SPEC (all checks currently pass). **AUTO and MANUAL were rebuilt in 2026 as buildable designs** (4 mm clear
+perspex + PETG + purchased parts, with laser-cut DXFs, print-ready STLs and a fastener list):
+[`auto_bot/README.md`](auto_bot/README.md), [`manual_bot/README.md`](manual_bot/README.md).
 
 ![AUTO](../docs/img/cad_auto_bot_iso.png)
 ![MANUAL](../docs/img/cad_manual_bot_iso.png)
@@ -12,20 +14,27 @@ against SPEC (all checks currently pass).
 
 ```
 cad/
-  auto_bot/    auto_bot.sc          native SolidCraft design (all bodies, coloured)
+  auto_bot/    auto_bot.sc          native SolidCraft design (all bodies, coloured)   -> auto_bot/README.md
                auto_bot.glb         whole-robot preview with colours (glTF: metres, Y up)
+               fab/                 laser-cut DXFs + nested cut sheet, print-ready PETG STLs, print/cut/fastener lists
+               interference.json    SolidCraft interference check at home + arm / gripper extremes
                manifest.json        links, colours, joints, sensor positions
                stl/<link>.stl       one mesh per moving link
                stl/parts/<link>__<colour>.stl  the same links split by colour group (visual_parts)
                step/auto_bot.step   whole assembly;  step/<link>.step  per link
-  manual_bot/  (same structure, manual_bot.*)
+  manual_bot/  (same structure, manual_bot.*)                                       -> manual_bot/README.md
   arena/       arena_props.sc       props at their local origins (overlapping)
                arena_layout_world.sc props moved to their world positions (checking only)
                manifest.json        prop sizes, colours, world placement of each local origin
                stl/<prop>.stl, step/<prop>.step
-  tools/       build_auto_bot.py (generates the SolidCraft batches that build the AUTO bot),
-               decimate.py, process_stl.py, write_manifests.py, verify_cad.py   (pure python 3, no deps)
-docs/img/cad_*.png                   renders (iso + side of each robot, AUTO underside + shoulder gears, props layout, gate + pole + lane fence, target + clone B)
+  tools/       auto_geom.py (AUTO single source of truth), build_auto_bot.py (SolidCraft batches + DXFs + fastener
+               count), auto_postprocess.py, auto_fab.py, auto_interference.py, verify_auto.py;
+               manual_geom.py, build_manual_bot.py, manual_postprocess.py, manual_fab.py, manual_interference.py,
+               verify_manual.py (the same for MANUAL); fablib.py (2-D plates, DXF, cut sheet, gears, GLB: shared by
+               the AUTO, MANUAL and tracked bots), decimate.py, process_stl.py, write_manifests.py (arena manifest),
+               verify_cad.py   (pure python 3, no deps)
+  tracked_bot/ the 2016 rough-terrain mini tracked robot (own tools: tracked_*.py, build_tracked_bot.py): tracked_bot/README.md
+docs/img/cad_*.png                   renders (iso + side of each robot, AUTO underside + shoulder gears + gripper, MANUAL underside + claw + launcher, props layout, gate + pole + lane fence, target + clone B); docs/img/auto_cut_sheet.png, manual_cut_sheet.png
 ```
 
 ## Frames and conventions (read this, sim integrator)
@@ -43,29 +52,31 @@ docs/img/cad_*.png                   renders (iso + side of each robot, AUTO und
   `origin_in_parent_mm` = same point relative to the parent joint's frame.
   * Wheels: revolute (continuous), axis `[0,1,0]`; **+q rolls the robot forward** on both sides.
     AUTO wheel centres (0, ±75, 33); MANUAL (±80, ±100, 42.5).
-  * AUTO `shoulder`: origin (70, 0, 85), axis `[0,−1,0]` so **+q = φ (elevation)**; grip centre =
-    pivot + 180·(cos φ, 0, sin φ) = (250, 0, 85) at home.
+  * AUTO `shoulder`: origin (50, 0, 85), axis `[0,−1,0]` so **+q = φ (elevation)**; grip centre =
+    pivot + 180·(cos φ, 0, sin φ) = (230, 0, 85) at home.
   * MANUAL `claw_lift`: origin (130, 0, 100), axis `[0,−1,0]`, **+q = ψ**; grip centre (250, 0, 100) at home.
   * Fingers: prismatic along ±Y with the axis pointing **inward**, so **+q closes**:
-    `gap = home_gap − 2q` (AUTO: q = (140 − gap)/2, CLOSED 110 → q = 15 mm; MANUAL: q = (150 − gap)/2,
-    CLOSED 110 → q = 20 mm). `finger_r` carries a `mimic` of `finger_l`. Joint origin = grip centre.
-* **Colours**: `color` = one RGB (0–1) per link. AUTO (2016 build-photo revision): near-black carbon chassis,
-  arm and fingers, black wheels. For a faithful look, AUTO links also carry **`visual_parts`**: the link split
-  by colour group (`stl/parts/<link>__<group>.stl`: carbon, brass, blue brackets, blue PCBs, aluminium, red,
-  black, orange shield, white skid, clear acrylic with `opacity` 0.35, tyre). The parts together are exactly
-  the link's main STL (checked by `verify_cad.py`), so render **either** the main `stl` with `color` **or**
-  all `visual_parts`, never both. MANUAL is unchanged: olive plates, khaki claw, black wheels, and red hub
-  caps as **separate accent meshes** (`visual_accents`, a 2 mm cap outside the tyre, NOT in the main STL).
-* **Masses**: `mass_kg_estimate` per link sums to SPEC (AUTO 0.85 kg, MANUAL 1.9 kg); rough split only.
+    `gap = home_gap − 2q` (AUTO: q = (140 − gap)/2, CLOSED 117 → q = 11.5 mm, rack stops q −6…18 = gap 152…104;
+    MANUAL: q = (150 − gap)/2, CLOSED 116 → q = 17 mm, rack stops q −3.5…23.5 = gap 157…103). `finger_r` carries a `mimic` of `finger_l`. Joint origin = grip centre.
+* **Colours**: `color` = one RGB (0–1) per link. AUTO and MANUAL links also carry **`visual_parts`**: the link split by colour
+  group (`stl/parts/<link>__<group>.stl`: clear acrylic with `opacity` 0.35, PETG (orange), steel, metal, brass,
+  black, PCBs (blue / green / red / shield), white, nylon, battery, tyre O-rings). The parts together are exactly the
+  link's main STL (checked by `verify_cad.py`), so render **either** the main `stl` with `color` **or** all
+  `visual_parts`, never both. MANUAL adds the groups `tube` (clear barrel / hopper tubes, `opacity` 0.35) and `ball`
+  (the 3 ping-pong balls in the chamber and hopper); it no longer has `visual_accents` / `wheel_*_hub.stl`.
+* **Masses**: AUTO and MANUAL masses and `com_mm` are computed from the CAD (body volumes x densities + datasheet
+  masses + wiring allowance): AUTO 1.09 kg (COM (−12.6, −2.6, 69) with the arm stowed, on the casters; leans on the
+  skid with the arm out or a block held below φ ≈ 75: COM table in `auto_bot/README.md`), MANUAL 2.24 kg (SPEC ~1.9; COM (19, -2, 75) at home, >= 52 mm inside the wheel base in every
+  claw preset with or without the cube: `manual_bot/README.md`).
 * **Meshes** are closed shells, one per CAD body, concatenated per link (not boolean-merged): some bodies
-  inside a link touch/overlap (motor through its bracket, launcher posts 1–3 mm into the barrel, etc.).
+  inside a link touch/overlap (screws in nuts, rods pressed into their holes, self-tapping screws: see the robots' interference.json).
   Fine for rendering; for physics use convex decomposition or primitive colliders (cylinders for wheels,
-  two spheres R12.7 at (−65, ±45, 12.7) for the AUTO rear casters, sphere R10 at (70, 0, 13) — lowest
-  point z = 3 — for the AUTO front skid).
+  two spheres R12.7 at (−85, ±45, 12.7) for the AUTO rear casters, sphere R10 at (60, 0, 12.5) — lowest
+  point z = 2.5 — for the AUTO front skid; both robots' `sim_hints` list collider boxes).
 * **Tessellation**: SolidCraft's coarsest STL export still subdivides flat faces heavily (raw files were up to
   11 MB), so `tools/process_stl.py` decimates them (quadric edge collapse onto existing vertices: planar faces
-  and box corners stay exact, curved faces deviate < ~0.1 mm; volumes change < 0.15 %). Largest file:
-  MANUAL `chassis.stl` 1.09 MB. Because cylinders become polygons, wheel bottoms are at z = 0.001–0.006 mm
+  and box corners stay exact, curved faces deviate < ~0.1 mm; volumes change < 0.3 %). Largest file:
+  MANUAL `chassis.stl` 3.7 MB (decimated with err 0.4, ~0.5 mm, to stay under 5 MB; its colour parts use 0.02). Because cylinders become polygons, wheel bottoms are at z = 0.001–0.006 mm
   and the caster balls at z ≈ 0.01 mm instead of exactly 0.
 * **Arena props**: each in its own local frame — origin at the bottom-centre of its footprint, Z up, axes
   **parallel to the arena world frame** (no rotation needed when placing; `arena/manifest.json →
@@ -89,21 +100,21 @@ docs/img/cad_*.png                   renders (iso + side of each robot, AUTO und
 
 ## Part list
 
-### AUTO (`auto_bot/`, 133 bodies, matched to the 2016 build photos `docs/img/build_2016/`)
+### AUTO (`auto_bot/`, 250 bodies, 2026 buildable revision; details, datums and assembly: `auto_bot/README.md`)
 | Link | Contents |
 |---|---|
-| chassis | **decks**: black carbon-look 180×130×3 sheets (bottoms z 20 / 60, x −80…100). The lower deck is cut into a front and a rear plate by the motor slot (|x| ≤ 17) and is bridged underneath by the bracket feet; 4 brass standoffs Ø5.5×37 at (−76, ±61) and (92, ±55). **Drive**: 2 × GB37Y3530 (Ø37 gearbox y ±22…47.5 + Ø35 can, coaxial with the axle at z 33) held by blue bent-aluminium L-brackets (vertical plate at \|y\| 47.5…50, foot tabs under the lower deck). **Casters**: two 1″ ball casters at (−65, ±45): Ø25.4 balls touching z = 0, Ø34 housing rings under the deck, Ø27 deck holes, Ø30 caps on top. **Front PTFE skid**: Ø20 half-dome, lowest point z = 3 at (70, 0). **Sensors**: QTR-style array (red board at x 81.5…94.5, 8 sensors at 9.525 pitch, centres x = 85, face z = 5) at the front underside; HC-SR04 (blue board, face x = 105, centre z 40, transducers y ±13) on a carbon plate hanging from the top deck; **Sharp GP2Y0A41SK0F** (29.5×13×13.5 body, face x = 105, centre z 23.5) directly below it, in a notch of the lower deck edge, on aluminium brackets. **Lower deck**: 3S 2200 mAh LiPo 105×34×24 (red) across the rear (x −61…−27, z 27…51) on a foam pad clearing the caster caps; two blue LM2596 buck modules 43×21 and a rocker switch at the front. **Top deck**: Arduino Mega (x −72…29.6, y −58…−4.7) under the orange **HyperMECH [Auto]** shield with buzzer; L298N (red PCB on brass spacers, finned heatsink, blue terminals); MG996R shoulder servo with its shaft at **(40, 85)** carrying a Ø24 (pitch) aluminium spur gear |
-| wheel_l / wheel_r | black tyre ring Ø66/Ø52 × 26 (y 62…88), aluminium hub disc + boss, aluminium 6-hole flange coupling (Ø32 flange + Ø16 hub, y 50.5…62) |
-| arm | **gear sector** (pitch R18, teeth from straight up round to 15° below horizontal at the back; meshes the servo gear, ratio 1.5 servo:arm) + idler pin on the pivot axis; carbon U-bracket side plates (\|y\| 24…27), clear-acrylic outer plates (\|y\| 27…30), cross plate, 20×10 beam, gripper palm 8×176×40 at x 200…208, MG90S gripper servo |
-| finger_l / finger_r | carbon pad 80×4×40 (x 210…290, z 65…105, inner faces at y ±70) + 4×18 slider tab |
+| chassis | **4 mm clear acrylic**: lower + upper deck (180×130, x −100…80, bottoms z 20 / 60), front sensor plate (x 62.5…66.5) and 2 side walls (x 38…62.5, tab-and-slot + M3 T-slots), left/right shoulder plates on the top deck; 2 printed rear columns. **Drive**: 2 × N20 12 V 1:100 encoder gearmotors (Olimex MG-12V-1:100-DE) coaxial on the axle (x 0, gearbox face \|y\| 68) in printed mounts that nest inside the wheels. **Casters**: 2 × Pololu #2692 (1″ ball) in printed cups at (−85, ±45). **Front**: printed bracket with the QTR-8RC (faces z 5, x 85) on 2 legs, the Ø20 skid dome (lowest (60, 0, 2.5)) and a bumper (face x 91, z 7…20); HC-SR04 (face x 85, z 40, y ±13) and Sharp GP2Y0A41SK0F (face x 85, z 23, y −27.5) on 5 mm spacers in front of the front plate. **Electronics**: Mega 2560 + shield and TB6612FNG on the top deck, rocker switch in the top deck, 2 × LM2596 behind the axle on the lower deck, 3S 2200 LiPo across the rear on the caster cups. **Shoulder**: MG996R (shaft (20, 0, 85)) through the right shoulder plate, PETG 24 T gear on an aluminium disc horn (Ø20…25, 4 × M3 PCD 14), stationary M5 axle + 2 sleeves; fasteners |
+| wheel_l / wheel_r | printed PETG cup wheel (rim 26 wide, y 62…88), 4 × O-ring 57 × 3.5 tyres (Ø66), 3 mm D shaft, M3 grub + captive nut |
+| arm | printed hub with the 36 T sector (r 18) and 2 × 625ZZ on the pivot (50, 0, 85); 2 acrylic side plates; drive bolts + printed stop sleeve (hard stops −15 / +98 in the left shoulder plate's arc slot); printed gripper head with the MG90S, 16 T pinion (r 8), 4 × Ø4 steel guide rods + 2 printed rod end blocks |
+| finger_l / finger_r | printed carriage + pad (pad 80×40×4, x 190…270, z 65…105, inner faces y ±70 at home) running on the rods + printed rack (pitch line z 93 / 77) pinned into the carriage |
 
-### MANUAL (`manual_bot/`, 68 bodies)
+### MANUAL (`manual_bot/`, 351 bodies, 2026 buildable revision; details, datums and assembly: `manual_bot/README.md`)
 | Link | Contents |
 |---|---|
-| chassis | lower + upper decks 260×170×3 (bottoms z 40 / 95), 6 standoffs Ø6×52, 4 × 25GA-370 (Ø25 gearbox + Ø24 can, coaxial with the axles) with strap clamps, 3S LiPo 105×34×25, 2 × L298N, 5 V buck, Arduino Mega + HC-05 on the upper deck, MG996R lift servo (shaft at (130, 100)) on a shelf/hanger under the deck front, **launcher**: Ø50/Ø46 barrel 150 long pitched 12° with muzzle centre at (60, 0, 180), breech block, ball hopper, two flywheel pods (for 50 mm wheels) with 130-size motors on a top plate, SG90 feeder servo, two posts to the upper deck |
-| wheel_fl/fr/rl/rr | tyre Ø85×35 (+ Ø12 coupler); red hub cap Ø40×2 as accent mesh |
-| claw_arm | horn + idler pin on the pivot, U side plates, cross plate, beam, palm 8×190×50 at x 203…211, MG996R claw servo block |
-| claw_finger_l/r | pad 70×4×50 (x 215…285, z 75…125, inner faces y ±75) + slider tab |
+| chassis | **4 mm clear acrylic**: lower + upper deck (260×170, bottoms z 40 / 95; lower deck cut to \|y\| 81.5 beside the wheels with open motor slots, upper deck notched at the front x 112…130), 2 claw cheeks and 2 side walls (tab-and-slot + M3 T-slots), 2 launcher plates; 2 printed rear columns. **Drive**: 4 × 25GA-370 coaxial with the axles in printed split clamps (cap + cradle through the deck, 2 × M3 into each gearbox face). **Electronics**: 3S LiPo along x on the lower deck (strap), 2 × L298N, fuse; Mega + HC-05, D4184 MOSFET module + SR560 flyback diode, XL4015, rocker switch on the upper deck. **Claw lift**: MG996R (shaft on the pivot (130, 0, 100)) through the right cheek, stationary M5 pivot bolt + sleeve in the left cheek. **Launcher** (pitched 12°, muzzle (60, 0, 180)): printed breech (chamber, Ø44 bore, flywheel slots, two 130-motor pods, SG90 bracket, hopper + barrel sockets), clear 50 × 46 (or uPVC 50) barrel (86 long) and hopper (80) tubes, 2 × 50 mm flywheels with O-ring tyres, SG90 scotch-yoke feeder slider (pusher + hopper gate), 3 ping-pong balls; fasteners |
+| wheel_fl/fr/rl/rr | printed PETG cup wheel (rim 35 wide, y ±82.5…117.5), 5 × 76 × 3.5 O-ring tyres (Ø85), 4 mm D shaft, M3 grub + captive nut |
+| claw_arm | aluminium disc horn of the lift servo, 2 acrylic arm plates (\|y\| 17…21), printed left hub with a 625ZZ, stop pin (hard stops −33 / +38 in the left cheek's arc slot), printed spacer; printed claw head with the claw MG996R, aluminium horn + 20 T pinion (r 10), 4 × Ø4 steel guide rods + 2 rod end blocks |
+| claw_finger_l / claw_finger_r | printed carriage + pad (pad 70×50×4, x 215…285, z 75…125, inner faces y ±75 at home) running on the rods + printed rack (pitch line z 110 / 90) pinned into the carriage; rack stops at gap 103 / 157 |
 
 ### Arena (`arena/`)
 | Prop (stl) | Size (mm) | World origin (mm) |
@@ -122,47 +133,47 @@ docs/img/cad_*.png                   renders (iso + side of each robot, AUTO und
 ## Choices not fixed by SPEC (and small deviations)
 
 * **Wheel clearance notches.** SPEC decks overlap the wheels (AUTO deck half-width 65 > tyre inner face 62;
-  MANUAL 85 > 82.5), so: AUTO decks have 74×6 mm notches at x −37…37, |y| 59…65 (both decks);
-  MANUAL lower deck is cut away at x ±(33…130), |y| ≥ 79 and has 27×60 slots (x ±80 ± 13.5, |y| 19…79)
-  because the axle height (42.5) lies inside the lower deck (z 40…43) — the motors pass through the deck.
-* **AUTO vs the 2016 build photos** (all SPEC interfaces kept; these are the places where SPEC and the photos
-  cannot both hold):
-  * **Motors shortened.** Two ~67 mm GB37Y3530s cannot both be coaxial at x = 0 with track 150 (only ~95 mm
-    between the brackets). The 2016 robot staggered them side by side (dsc_5551), which would put the wheels
-    ~±20 mm off x = 0. SPEC fixes both axles at x = 0, so the CAD keeps them coaxial and models each motor
-    46 mm long (25.5 mm gearbox + 20.5 mm can). Its looks and collisions are close; its length is not.
-  * **Casters**: two **1″ (Ø25.4)** balls at (−65, ±45) as the sim requires. The photos show smaller metal
-    ball casters. Their tops (z 25.4) rise above the lower deck, hence the deck holes and caps.
-  * **Lower deck split** into front and rear plates: the Ø37 motors (z 14.5…51.5) and couplings pass through
-    the lower deck (z 20…23), because SPEC puts the axle at z 33.
-  * **Sharp** sits in a notch of the lower deck front edge (body z 17…30). There are only 9 mm between the
-    deck top and the HC-SR04 transducers (z 32).
-  * **Shoulder**: the arm geometry and the pivot (70, 85) are unchanged. The MG996R moved back so that its
-    shaft (40, 85) drives the arm sector through a 12/18 pitch-radius gear pair.
-  * The QTR board (13 deep) sits at x 81.5…94.5 (sensors still at x = 85) to clear the Ø20 skid dome at x = 70.
-  * Battery at the rear (centre x −44), as SPEC §1 asks. Mass/CoM estimates are not computed from the CAD.
-* **MANUAL upper deck** has a 14×58 notch at the front (x 116…130, |y| < 29) for the lift servo and the
-  claw arm's side plates (clear through ψ = −25…+30).
-* **MANUAL launcher hopper** top overhangs the rear deck edge by ~9 mm (chassis x-min −138.9).
-* Robot envelopes at home pose: AUTO x −82…290 (the Ø34 caster housing rings overhang the rear deck edge by 2 mm), y ±89, z 0…112.7; MANUAL x −138.9…285, y ±119.5, z 0…225.6.
+  MANUAL 85 > 82.5), so: AUTO lower deck notched at |x| ≤ 34, |y| ≥ 60.5, upper deck at |x| ≤ 22, |y| ≥ 60.5;
+  MANUAL lower deck is cut to |y| ≤ 81.5 for |x| ≥ 35.5 and has open 26-wide motor slots (x ±80 ± 13, |y| 44.5…81.5)
+  because the axle height (42.5) lies inside the lower deck (z 40…44) — the motors pass through the deck in
+  split clamps.
+* **AUTO deviations from the 2016 robot** (SPEC §1 updated to match): drive axle 20 mm further forward under the
+  chassis (chassis / arm x numbers 20 smaller, QTR kept at x 85 behind a PETG bumper at x 91), so the COM is behind
+  the axle with the arm stowed (−12.6 mm); decks 4 mm instead of 3 mm (36 mm between them); N20 motors and TB6612FNG
+  instead of GB37Y3530 + L298N; the lower deck's rear corners are cut away round the caster bases (Ø34 base, 29 mm
+  tall: it passes through the deck and overhangs the rear edge by 2 mm); the Sharp sits at y −27 / z 23 because the
+  HC-SR04 header pins point down at y 0; the battery lies across the rear on the caster cups; computed mass 1.09 kg
+  (2016: 0.85). COM per pose: `auto_bot/README.md`.
+* **MANUAL deviations from SPEC / the 2016 robot** (all sim interfaces kept): decks 4 mm (51 mm between them);
+  upper deck notched at the front (x 112…130, y −67…48) for the claw arm, the cheeks, the lift servo and the pivot
+  nut (clear through ψ −33…+38); printed O-ring wheels instead of purchased 85 mm wheels on 6 mm couplers; the barrel
+  is a printed Ø44 breech bore + a Ø46 tube (ball Ø40); the hopper is perpendicular to the barrel (12° from
+  vertical); computed mass 2.24 kg (SPEC ≈ 1.9).
+* Robot envelopes at home pose: AUTO x −102…270 (chassis −102…91 incl. the bumper; the Ø34 caster bases overhang the rear deck edge by 2 mm), y ±88, z 0…109.3; MANUAL x −130…285, y ±117.5, z 0…260.5 (hopper top).
 * Component sizes not in SPEC (batteries, boards, servos, brackets, standoff positions, arm bracket shape,
   palm width, finger slider tabs, hopper, flywheel pods) were chosen from typical part datasheets; all are
   listed with exact coordinates in the native designs (feature names) and in the tables above.
-* Servos are blocks. AUTO has the shoulder gear pair; there are no gripper linkages or racks.
+* Servos are blocks with their flanges, bosses and splines. AUTO and MANUAL have the real mechanisms (AUTO 24/36 T
+  shoulder gears + 16 T pinion and 2 racks; MANUAL direct-drive lift + 625ZZ, 20 T pinion and 2 racks, scotch-yoke
+  feeder; all gears involute module 1 with 0.12 backlash).
 
 ## Open / regenerate
 
 * Open `*.sc` in SolidCraft ≥ 0.44 (File → Open). Bodies are named `<link>_<part>`
-  (e.g. `chassis_deck_lower`, `wheel_fl_tire`, `claw_arm_palm`); a link's bodies are the ones with its prefix
-  (MANUAL `wheel_*_hub` bodies are the accent caps).
-* AUTO from scratch: `python3 cad/tools/build_auto_bot.py OUT` writes `auto_build_1..6.json` (run each with
-  the SolidCraft MCP `batch {path}` in an empty design, in order), `auto_export.json` (save + every link,
-  colour-part and STEP export into `OUT/auto_bot/`) and `auto_bodies.json` (body → link, colour group).
+  (e.g. `chassis_lower_deck`, `wheel_fl_wheel`, `claw_arm_head`); a link's bodies are the ones with its prefix.
+* AUTO from scratch: see `auto_bot/README.md` → Regenerate (`build_auto_bot.py OUT` writes `auto_build_1..11.json`,
+  `auto_export.json`, `auto_pose_*.json`, `auto_bodies.json`; then `process_stl.py`, `auto_postprocess.py`,
+  `auto_fab.py`, `auto_interference.py`, `verify_cad.py`, `verify_auto.py`). `write_manifests.py` no longer writes the
+  AUTO manifest (`auto_postprocess.py` does).
+* MANUAL from scratch: see `manual_bot/README.md` → Regenerate (`build_manual_bot.py OUT`, one batch
+  `manual_build_all.json`, `manual_export.json`, `manual_pose_*.json`; then `process_stl.py`, `manual_postprocess.py`,
+  `manual_fab.py`, `manual_interference.py`, `verify_cad.py`, `verify_manual.py`). `write_manifests.py` now writes
+  only the arena manifest.
 * Re-export (SolidCraft MCP/CLI `export {path, bodies:[...]}`) each link's bodies to STL in a raw folder, then
   ```
   python3 cad/tools/process_stl.py RAW_DIR cad/auto_bot/stl            # decimate (default err 0.02)
   python3 cad/tools/process_stl.py RAW_DIR/parts cad/auto_bot/stl/parts
-  python3 cad/tools/write_manifests.py                                 # manifests from SPEC numbers
+  python3 cad/tools/write_manifests.py                                 # arena manifest
   python3 cad/tools/verify_cad.py                                      # checks STLs vs SPEC
   ```
   For the arena use `process_stl.py RAW_DIR cad/arena/stl 0.02 "mm prop-local Z-up"`.

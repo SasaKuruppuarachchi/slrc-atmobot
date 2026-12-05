@@ -3,8 +3,9 @@
 
   python3 sim/sil2d/run_sil.py                 # dry run + main run for all 12 box positions
   python3 sim/sil2d/run_sil.py --box 2,6       # one main run (uses the dry-run map)
-  python3 sim/sil2d/run_sil.py --variants      # + robustness variants (encoders, wheel mismatch, noise,
-                                               #   motor dead band, fused HC-SR04 + Sharp range sensor)
+  python3 sim/sil2d/run_sil.py --variants      # + robustness variants (no encoders = feed-forward only,
+                                               #   wheel/motor mismatch, dragging wheel, mass, noise, motor dead
+                                               #   band, fused HC-SR04 + Sharp range sensor)
 
 (a) dry run with the pit covered and the judges' marks on the floor (clone stickers for clone A and
     clone B, Jedi patch; no blocks yet): the exported map must equal the arena's real segments reachable
@@ -31,6 +32,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..")))
 import arena_spec as A  # noqa: E402
 import fwcores as cores  # noqa: E402
 import svgplot  # noqa: E402
+import world as W  # noqa: E402
 from world import World, rects_overlap  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
@@ -40,7 +42,7 @@ FIRE_CORRIDOR = (A.hole_center()[0] - 0.10, A.GRID_BOARD[1], A.hole_center()[0] 
 JEDI_TOL = 0.030
 
 
-def run_auto(lib, world, mode, map_bytes=None, t_max=900.0, button_at=0.3, us_period=0.03):
+def run_auto(lib, world, mode, map_bytes=None, t_max=900.0, button_at=0.3, us_period=0.03, trace=None):
     lib.auto_init()
     if map_bytes is not None:
         cores.set_map(lib, map_bytes)
@@ -73,6 +75,9 @@ def run_auto(lib, world, mode, map_bytes=None, t_max=900.0, button_at=0.3, us_pe
             t_end = world.t
             break
         world.robot_state = name
+        if trace is not None:
+            lib.auto_get_debug(dbg)
+            trace(world, out, dbg, name)
         world.step(out.pwm_l, out.pwm_r, out.arm_deg, out.grip_mm)
         if k % 5 == 0:
             samples.append((world.x, world.y, name))
@@ -263,15 +268,25 @@ def main():
                 A.CLONE_B = saved
 
     if a.variants:
+        DRAG = round(W.F_STALL / 12.0, 2)                   # 8 % of the stall force (1 N on the old 12 N drive)
+        HEAVY = round(1.4 * W.M_ROBOT, 2)                   # +40 % mass
+        DB_HI = int(round(1.5 * W.PWM_DEADBAND))            # model dead band 50 % too low
+        DB_FF = W.PWM_DEADBAND + 2                          # +2 counts, open loop
         variants = [
-            ("enc", dict(encoders=True), dict(encoders=True)),
+            # nominal = the 2016 bot: hall encoders -> per-wheel speed PI + encoder odometry. Without encoders
+            # (HAL ENC_TICKS_PER_WHEEL_REV = 0) the core runs the feed-forward alone and dead-reckons on its model.
+            ("ff_only", dict(encoders=False), dict(encoders=False)),
             ("mismatch", dict(wheel_scale=(0.96, 1.03)), dict(wheel_scale=(0.96, 1.03))),
-            ("mismatch_enc", dict(wheel_scale=(0.96, 1.03), encoders=True), dict(wheel_scale=(0.96, 1.03), encoders=True)),
+            # motor-to-motor spread / a tired motor and a rubbing wheel: open loop these fail on the start stub
+            ("weak_motor", dict(wheel_scale=(1.0, 0.85)), dict(wheel_scale=(1.0, 0.85))),
+            # disturbances scale with the motor model (were tuned on the 12 N GB37 drive: 1 N rub, 1.4 kg on 1.0 kg)
+            ("drag", dict(wheel_drag=(DRAG, 0.0)), dict(wheel_drag=(DRAG, 0.0))),
+            ("heavy", dict(mass=HEAVY), dict(mass=HEAVY)),
             ("noise", dict(noise=1.0, wheel_scale=(0.97, 1.02)), dict(noise=1.0, wheel_scale=(0.97, 1.02))),
-            # real motors stall higher than the core's PWM_MIN (12) compensation assumes: with the hall encoders
-            # (the 2016 bot has them) a 50 % error is harmless; on the PWM model alone +-2 counts is the limit
-            ("deadband_enc", dict(deadband=18, encoders=True), dict(deadband=18, encoders=True)),
-            ("deadband", dict(deadband=14), dict(deadband=14)),
+            # real motors stall higher than the core's PWM_MIN compensation assumes: closed loop a 50 %
+            # error is harmless; on the feed-forward alone +2 counts is the limit
+            ("deadband", dict(deadband=DB_HI), dict(deadband=DB_HI)),
+            ("deadband_ff", dict(deadband=DB_FF, encoders=False), dict(deadband=DB_FF, encoders=False)),
             # HAL range fusion: Sharp GP2Y0A41SK0F below 250 mm (never < 40 mm), HC-SR04 beyond
             ("sharp", dict(range_sensor="fused", noise=1.0), dict(range_sensor="fused", noise=1.0)),
         ]

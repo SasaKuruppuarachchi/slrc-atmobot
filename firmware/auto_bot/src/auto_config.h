@@ -17,8 +17,9 @@ static const float STUB_LEN = 350.0f;   // axle travel start square -> (6,9)
 static const int   PIT_I = 0, PIT_J = 3;     // pit junction; probed from (0,4)
 
 // ---- robot geometry ----------------------------------------------------------------------------
-static const float SENSOR_X = 85.0f;    // QTR sensor line ahead of the axle
-static const float US_X = 105.0f;       // HC-SR04 front face ahead of the axle
+static const float SENSOR_X = 85.0f;    // QTR sensor line ahead of the axle (kept at 85 when the axle moved 20 mm forward:
+                                        // closer than ~80 the array sits inside a 150 mm clone sticker while turning on it)
+static const float US_X = 85.0f;        // HC-SR04 front face ahead of the axle
 static const float TRACK = 150.0f;      // wheel centre-centre
 static const float WHEEL_D = 66.0f;
 static const float TICKS_PER_REV = 360.0f;
@@ -26,14 +27,30 @@ static const float MM_PER_TICK = 3.14159265f * WHEEL_D / TICKS_PER_REV;   // 0.5
 static const float QTR_PITCH = 9.525f;  // sensor pitch along Y
 
 // ---- drive model (mm/s <-> PWM, and dead reckoning when no encoders are connected) --------------
-// 2016 build photos: GB37Y3530 37 mm DC12V 366 rpm gearmotors, 66 mm wheels, L298N, 3S LiPo (11.1 V):
-// 366 rpm * pi * 66 mm / 60 = 1265 mm/s at 12 V -> ~1150 mm/s at 11.1 V minus the L298N drop (measure!).
+// Buildable rebuild: 2 x N20 12 V 1:100 with 7 PPR hall encoders (Olimex MG-12V-1:100-DE datasheet: 330 rpm no-load
+// and 0.17 N m / 0.9 A stall at 12 V), 66 mm wheels, TB6612FNG, 3S LiPo: ~10.9 V at the motor -> ~300 rpm no-load
+// = 1.04 m/s; VMAX 1000 allows for the load (measure!). (2016: GB37Y3530 366 rpm + L298N -> 1150.)
 // Motor model (also the SIL plant): |PWM| <= PWM_MIN -> wheel stalled, above it linear up to VMAX at 255:
 //   v = sign(PWM) * (|PWM| - PWM_MIN) / (255 - PWM_MIN) * VMAX
 // to_pwm() applies the exact inverse, so every speed > 0 maps to a PWM that actually moves the wheel.
-static const float VMAX = 1150.0f;      // wheel speed at PWM 255
-static const float PWM_MIN = 12.0f;     // motor dead band / minimum-PWM compensation offset (measure: highest PWM that does not move the robot)
-static const float LAG_MS = 30.0f;      // first-order motor lag
+static const float VMAX = 1000.0f;      // wheel speed at PWM 255
+static const float PWM_MIN = 20.0f;     // motor dead band / minimum-PWM compensation offset; N20 estimate from no-load / stall
+                                        // current 0.075 / 0.9 A = 8 % of 255 (measure: highest PWM that does not move the robot)
+static const float LAG_MS = 125.0f;     // first-order wheel speed lag of the loaded drive: robot mass / (2 * back-EMF
+                                        // damping) ~ 1.09 kg / (2 * 4.3 N s/m) (measure: PWM step, log the encoders)
+
+// ---- per-wheel speed loop (needs the hall encoders; without ticks the output is the feed-forward alone) --------
+// PWM = to_pwm(cmd)  [feed-forward, inverse motor model]
+//     + SPD_KP * (v_ref - v_enc)            [v over the last SPD_WIN steps]
+//     + SPD_KI * integral(v_ref - v_enc) dt  [= travel error in mm: exact, no differentiation of coarse ticks]
+// v_ref is the first-order (LAG_MS) response of the commanded speed, i.e. what the feed-forward alone should
+// give. The loop therefore only corrects model error (load, slope, a weaker motor, dead band, battery voltage)
+// and stays quiet during the normal acceleration transient. Design: plant ~4.3 (mm/s)/PWM, tau 125 ms, ~35 ms
+// measurement delay -> crossover ~10 rad/s (KP = 10 * tau / 4.3), integral time = tau (KI = KP / tau).
+static const float SPD_KP = 0.29f;      // PWM per mm/s
+static const float SPD_KI = 2.3f;       // PWM per mm of travel error
+static const float SPD_I_MAX = 90.0f;   // PWM, anti-windup clamp of the integral term
+static const int   SPD_WIN = 5;         // speed window (steps of 10 ms)
 
 // ---- speeds ------------------------------------------------------------------------------------
 static const float V_CRUISE = 200.0f;   // line following
@@ -77,7 +94,7 @@ static const float TURN_GIVEUP = 60.0f; // stop at target+60 deg even without a 
 static const float TURN_POS_LEAD = 4.0f;// stop when the line position is within 4 mm of centre
 
 // ---- arm / gripper presets (SPEC section 1) ------------------------------------------------------
-static const int16_t ARM_GRIP = -8, ARM_CARRY = 60, ARM_STOW = 90;
+static const int16_t ARM_GRIP = -8, ARM_CARRY = 85, ARM_STOW = 90;   // CARRY 85: with a block the CoM stays behind the axle (CAD: 60 deg puts it on the front skid)
 static const int16_t GRIP_OPEN = 140, GRIP_CLOSED = 117;  // 3 mm past contact on the 120 mm box: grips without stalling the MG90S
 static const float   ARM_RATE = 150.0f;     // deg/s commanded slew (gentle with the payload)
 static const uint32_t GRIP_WAIT_MS = 350;   // gripper travel time
@@ -112,7 +129,7 @@ static const float ALIGN_K = 3.0f;             // (mm/s wheel speed) per mm of l
 static const float V_ALIGN_MAX = 40.0f, V_ALIGN_MIN = 12.0f;   // mm/s; MIN keeps the PWM above the dead band
 static const uint32_t ALIGN_MS = 1500;
 // Handover beside the grid (2016): AUTO stands on a junction of the grid's west edge facing W and sets clone A
-// down 248 mm ahead of the axle = 98 mm outside the board, in front of the manual bot waiting in its lane.
+// down 228 mm ahead of the axle = 78 mm outside the board, in front of the manual bot waiting in its lane.
 static const int   HANDOVER_I = 0;
 static const int   N_HANDOVER_ROWS = 3;
 static const int   HANDOVER_ROWS[N_HANDOVER_ROWS] = {7, 6, 8};  // first one whose east neighbour is free
@@ -120,10 +137,10 @@ static const float DROP_CLEAR_MM = 230.0f;     // drop spot clear: no echo close
 static const float PICKUP_GONE_MM = 150.0f;    // after the drop the sonar sees the block at ~83 mm ...
 static const uint32_t PICKUP_CONFIRM_MS = 600; // ... gone (no echo < 150 mm) for this long = collected
 static const uint32_t PICKUP_TIMEOUT_MS = 30000;
-// Gate check from (0,4) facing N: the closed panel is ~89 mm ahead of the sonar face
+// Gate check from (0,4) facing N: the closed panel is ~109 mm ahead of the sonar face
 static const float GATE_SEEN_MM = 200.0f;
 static const int   GATE_TRIES = 3;
-static const float PIT_PROBE_LEN = 280.0f;  // max creep: an open pit stops it at ~150 mm (line lost), the box-top cross ends at ~230 mm; caster reaches the pit at 300
+static const float PIT_PROBE_LEN = 280.0f;  // max creep: an open pit stops it at ~150 mm (line lost), the box-top cross ends at ~230 mm; caster reaches the pit at 320
 static const uint32_t PIT_RETRY_MS = 2000;  // wait before probing again
 static const float PIT_BAND_MIN = 150.0f;   // ignore wide bands closer than this (junction (0,4) itself)
 static const float PIT_CLEAR_MM = 300.0f;   // sonar echo closer than this at (0,4): manual bot busy at the pit
@@ -135,7 +152,7 @@ static const uint32_t PIT_BUSY_MS = 500;    // re-check interval while the pit a
 // The judges' marks are on the floor during the dry run: the DFS records clone stickers and the Jedi patch
 // in the map (bits 5/6). The sticker north of the pit is clone A, the one south of it clone B. Each clone is
 // approached from the neighbour with the shortest path, facing the sticker; the Jedi junction likewise, but
-// never from the line-of-fire row (the block is lowered 248 mm ahead of the axle = on the junction).
+// never from the line-of-fire row (the block is lowered 228 mm ahead of the axle = on the junction).
 // Fallbacks, used only when the dry run did not see a mark: clone A -> row sweep, clone B/Jedi -> below.
 static const int   CLONE_B_I = 7, CLONE_B_J = 3;   // sticker junction in front of the target hole (2016 video)
 static const int   JEDI_I = 5, JEDI_J = 3;         // Jedi zone (white 90 mm square on a junction)
@@ -146,8 +163,8 @@ static const int   FIRE_I = 7, FIRE_J_MAX = 3;
 // north with its nose; past 10 deg the latch releases and the panel swings to +90 (along the grid edge).
 static const int   GATE_I = 0, GATE_S_J = 4, GATE_N_J = 5;  // blocked segment while the gate is closed
 static const float GATE_PUSH_V = 100.0f;    // speed cap while the nose pushes the panel
-static const float GRIP_REACH = 248.0f;     // grip centre ahead of the axle at ARM_GRIP
-static const float JEDI_CREEP = PITCH - GRIP_REACH;  // 52 mm: block centre over the Jedi junction
+static const float GRIP_REACH = 228.0f;     // grip centre ahead of the axle at ARM_GRIP (pivot x 50 + 180 cos 8 deg)
+static const float JEDI_CREEP = PITCH - GRIP_REACH;  // 72 mm: block centre over the Jedi junction
 
 // ---- path planner costs (turn-aware BFS / Dijkstra on (node, heading)) -------------------------------
 static const uint8_t COST_EDGE = 4, COST_TURN90 = 2, COST_TURN180 = 3;

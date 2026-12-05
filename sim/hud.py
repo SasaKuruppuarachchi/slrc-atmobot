@@ -155,21 +155,28 @@ class Recorder:
         y += 52
         _txt(img, f"{us:5.0f} mm" if us > 0 else " no echo", (X, y), 0.62, AUTO_C, 2)
 
-        # ---- wheels
+        # ---- wheels: per-wheel speed PI (feed-forward + PI on the encoder speed)
         y += 28
-        _txt(img, "wheels: PWM  /  encoder ticks", (X, y), 0.42, DIM)
-        for k, (nm, pwm, enc) in enumerate((("L", s.get("pwm_l", 0), s.get("enc_l", 0)),
-                                            ("R", s.get("pwm_r", 0), s.get("enc_r", 0)))):
-            yy = y + 20 + k * 22
-            _txt(img, nm, (X, yy + 4), 0.45)
+        loop = s.get("spd_loop", 0)
+        _txt(img, "wheel speed PI, mm/s (bar: encoder, |: ref)" if loop else "wheels: feed-forward only (no encoders)",
+             (X, y), 0.42, DIM)
+        VS = 400.0   # mm/s full scale
+        for k, nm in enumerate(("l", "r")):
+            pwm, enc = s.get("pwm_" + nm, 0), s.get("enc_" + nm, 0)
+            vr, ve, pi = s.get("v_ref_" + nm, 0.0), s.get("v_enc_" + nm, 0.0), s.get("pi_" + nm, 0)
+            yy = y + 20 + k * 38
+            _txt(img, nm.upper(), (X, yy + 4), 0.45)
             c0, c1 = X + 18, X + 158
             cm = (c0 + c1) // 2
             cv2.rectangle(img, (c0, yy - 7), (c1, yy + 5), (60, 60, 60), -1)
-            px = cm + int((c1 - cm) * max(-255, min(255, pwm)) / 255)
+            px = cm + int((c1 - cm) * max(-VS, min(VS, ve)) / VS)
             cv2.rectangle(img, (min(cm, px), yy - 7), (max(cm, px), yy + 5), (80, 200, 255), -1)
-            cv2.line(img, (cm, yy - 9), (cm, yy + 7), (200, 200, 200), 1)
-            _txt(img, f"{pwm:+4d}  {int(enc):7d}", (c1 + 8, yy + 4), 0.42)
-        y += 64
+            rx = cm + int((c1 - cm) * max(-VS, min(VS, vr)) / VS)
+            cv2.line(img, (rx, yy - 10), (rx, yy + 8), (255, 255, 255), 2)
+            cv2.line(img, (cm, yy - 9), (cm, yy + 7), (120, 120, 120), 1)
+            _txt(img, f"ref {vr:+4.0f} enc {ve:+4.0f}", (c1 + 8, yy + 4), 0.38)
+            _txt(img, f"PWM {pwm:+4d} = FF {pwm - pi:+4d} + PI {pi:+3d}    ticks {int(enc):7d}", (c0, yy + 20), 0.34, DIM)
+        y += 102
         _txt(img, f"odometry {s.get('odo', 0) / 1000:7.2f} m   yaw {s.get('yaw', 0):7.1f} deg", (X, y), 0.42)
 
         # ---- arm + gripper

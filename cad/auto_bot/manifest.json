@@ -1,217 +1,349 @@
 {
-  "robot": "AUTO (SLRC 2016 Avengers, 2WD grid follower)",
+  "robot": "AUTO / ATMoBOT (SLRC 2016 Avengers, 2WD grid follower), 2026 buildable revision: 4 mm perspex + PETG",
   "units": "mm",
   "frame": "robot frame per docs/SPEC.md s.1: origin on the ground midway between the drive-wheel contact points, +X forward, +Y left, +Z up",
   "home_pose": {
     "shoulder_phi_deg": 0.0,
     "gripper_gap_mm": 140.0
   },
-  "mesh_convention": "every STL is in the robot frame at the home pose (no per-link offset); in a URDF set each child link's visual/collision origin to -(joint origin_mm)",
+  "mesh_convention": "every STL is in the robot frame at the home pose (no per-link offset); in a URDF set each child link's visual/collision origin to -(joint origin_mm). Render EITHER the link stl OR all of its visual_parts (they sum to the link stl)",
   "links": {
     "chassis": {
       "stl": "stl/chassis.stl",
-      "color": [
-        0.09,
-        0.09,
-        0.1
-      ],
-      "mass_kg_estimate": 0.655,
       "step": "step/chassis.step",
+      "color": [
+        0.784,
+        0.871,
+        0.91
+      ],
       "visual_parts": {
-        "alu": {
-          "stl": "stl/parts/chassis__alu.stl",
+        "acrylic": {
+          "stl": "stl/parts/chassis__acrylic.stl",
           "color": [
-            0.75,
-            0.76,
-            0.78
+            0.784,
+            0.871,
+            0.91
+          ],
+          "opacity": 0.35
+        },
+        "metal": {
+          "stl": "stl/parts/chassis__metal.stl",
+          "color": [
+            0.753,
+            0.761,
+            0.776
           ]
         },
         "black": {
           "stl": "stl/parts/chassis__black.stl",
           "color": [
-            0.06,
-            0.06,
-            0.06
+            0.094,
+            0.094,
+            0.102
           ]
         },
-        "blue": {
-          "stl": "stl/parts/chassis__blue.stl",
+        "pcb_green": {
+          "stl": "stl/parts/chassis__pcb_green.stl",
           "color": [
-            0.12,
-            0.43,
-            0.78
+            0.078,
+            0.431,
+            0.235
+          ]
+        },
+        "white": {
+          "stl": "stl/parts/chassis__white.stl",
+          "color": [
+            0.941,
+            0.941,
+            0.925
+          ]
+        },
+        "petg": {
+          "stl": "stl/parts/chassis__petg.stl",
+          "color": [
+            0.922,
+            0.431,
+            0.137
+          ]
+        },
+        "steel": {
+          "stl": "stl/parts/chassis__steel.stl",
+          "color": [
+            0.588,
+            0.596,
+            0.62
+          ]
+        },
+        "battery": {
+          "stl": "stl/parts/chassis__battery.stl",
+          "color": [
+            0.157,
+            0.235,
+            0.471
+          ]
+        },
+        "red": {
+          "stl": "stl/parts/chassis__red.stl",
+          "color": [
+            0.745,
+            0.11,
+            0.118
+          ]
+        },
+        "pcb_blue": {
+          "stl": "stl/parts/chassis__pcb_blue.stl",
+          "color": [
+            0.098,
+            0.294,
+            0.706
+          ]
+        },
+        "nylon": {
+          "stl": "stl/parts/chassis__nylon.stl",
+          "color": [
+            0.882,
+            0.871,
+            0.804
+          ]
+        },
+        "shield": {
+          "stl": "stl/parts/chassis__shield.stl",
+          "color": [
+            0.118,
+            0.471,
+            0.294
           ]
         },
         "brass": {
           "stl": "stl/parts/chassis__brass.stl",
           "color": [
             0.71,
-            0.57,
-            0.26
-          ]
-        },
-        "carbon": {
-          "stl": "stl/parts/chassis__carbon.stl",
-          "color": [
-            0.09,
-            0.09,
-            0.1
-          ]
-        },
-        "orange": {
-          "stl": "stl/parts/chassis__orange.stl",
-          "color": [
-            0.8,
-            0.47,
-            0.16
-          ]
-        },
-        "pcb_blue": {
-          "stl": "stl/parts/chassis__pcb_blue.stl",
-          "color": [
-            0.1,
-            0.29,
-            0.71
-          ]
-        },
-        "red": {
-          "stl": "stl/parts/chassis__red.stl",
-          "color": [
-            0.75,
-            0.11,
-            0.12
-          ]
-        },
-        "white": {
-          "stl": "stl/parts/chassis__white.stl",
-          "color": [
-            0.92,
-            0.92,
-            0.92
+            0.569,
+            0.259
           ]
         }
-      }
-    },
-    "wheel_l": {
-      "stl": "stl/wheel_l.stl",
-      "color": [
-        0.08,
-        0.08,
-        0.08
+      },
+      "mass_kg_estimate": 0.8427,
+      "com_mm": [
+        -26.5,
+        -3.3,
+        48.8
       ],
-      "mass_kg_estimate": 0.03,
-      "step": "step/wheel_l.step",
-      "visual_parts": {
-        "alu": {
-          "stl": "stl/parts/wheel_l__alu.stl",
-          "color": [
-            0.75,
-            0.76,
-            0.78
-          ]
-        },
-        "tyre": {
-          "stl": "stl/parts/wheel_l__tyre.stl",
-          "color": [
-            0.05,
-            0.05,
-            0.05
-          ]
-        }
-      }
-    },
-    "wheel_r": {
-      "stl": "stl/wheel_r.stl",
-      "color": [
-        0.08,
-        0.08,
-        0.08
-      ],
-      "mass_kg_estimate": 0.03,
-      "step": "step/wheel_r.step",
-      "visual_parts": {
-        "alu": {
-          "stl": "stl/parts/wheel_r__alu.stl",
-          "color": [
-            0.75,
-            0.76,
-            0.78
-          ]
-        },
-        "tyre": {
-          "stl": "stl/parts/wheel_r__tyre.stl",
-          "color": [
-            0.05,
-            0.05,
-            0.05
-          ]
-        }
-      }
+      "note": "includes a 35 g wiring allowance at (-10, 0, 45); acrylic is clear perspex (render the visual_parts, opacity 0.35)"
     },
     "arm": {
       "stl": "stl/arm.stl",
-      "color": [
-        0.09,
-        0.09,
-        0.1
-      ],
-      "mass_kg_estimate": 0.105,
       "step": "step/arm.step",
+      "color": [
+        0.922,
+        0.431,
+        0.137
+      ],
       "visual_parts": {
         "acrylic": {
           "stl": "stl/parts/arm__acrylic.stl",
           "color": [
-            0.8,
-            0.88,
-            0.92
+            0.784,
+            0.871,
+            0.91
           ],
           "opacity": 0.35
         },
-        "alu": {
-          "stl": "stl/parts/arm__alu.stl",
+        "petg": {
+          "stl": "stl/parts/arm__petg.stl",
           "color": [
-            0.75,
-            0.76,
-            0.78
+            0.922,
+            0.431,
+            0.137
+          ]
+        },
+        "steel": {
+          "stl": "stl/parts/arm__steel.stl",
+          "color": [
+            0.588,
+            0.596,
+            0.62
           ]
         },
         "black": {
           "stl": "stl/parts/arm__black.stl",
           "color": [
-            0.06,
-            0.06,
-            0.06
+            0.094,
+            0.094,
+            0.102
           ]
         },
-        "carbon": {
-          "stl": "stl/parts/arm__carbon.stl",
+        "metal": {
+          "stl": "stl/parts/arm__metal.stl",
           "color": [
-            0.09,
-            0.09,
-            0.1
+            0.753,
+            0.761,
+            0.776
+          ]
+        },
+        "white": {
+          "stl": "stl/parts/arm__white.stl",
+          "color": [
+            0.941,
+            0.941,
+            0.925
           ]
         }
-      }
+      },
+      "mass_kg_estimate": 0.134,
+      "com_mm": [
+        130.7,
+        0.0,
+        85.3
+      ]
+    },
+    "wheel_l": {
+      "stl": "stl/wheel_l.stl",
+      "step": "step/wheel_l.step",
+      "color": [
+        0.078,
+        0.078,
+        0.078
+      ],
+      "visual_parts": {
+        "petg": {
+          "stl": "stl/parts/wheel_l__petg.stl",
+          "color": [
+            0.922,
+            0.431,
+            0.137
+          ]
+        },
+        "tyre": {
+          "stl": "stl/parts/wheel_l__tyre.stl",
+          "color": [
+            0.078,
+            0.078,
+            0.078
+          ]
+        },
+        "steel": {
+          "stl": "stl/parts/wheel_l__steel.stl",
+          "color": [
+            0.588,
+            0.596,
+            0.62
+          ]
+        }
+      },
+      "mass_kg_estimate": 0.0371,
+      "com_mm": [
+        0.0,
+        77.4,
+        33.0
+      ]
+    },
+    "wheel_r": {
+      "stl": "stl/wheel_r.stl",
+      "step": "step/wheel_r.step",
+      "color": [
+        0.078,
+        0.078,
+        0.078
+      ],
+      "visual_parts": {
+        "petg": {
+          "stl": "stl/parts/wheel_r__petg.stl",
+          "color": [
+            0.922,
+            0.431,
+            0.137
+          ]
+        },
+        "steel": {
+          "stl": "stl/parts/wheel_r__steel.stl",
+          "color": [
+            0.588,
+            0.596,
+            0.62
+          ]
+        },
+        "tyre": {
+          "stl": "stl/parts/wheel_r__tyre.stl",
+          "color": [
+            0.078,
+            0.078,
+            0.078
+          ]
+        }
+      },
+      "mass_kg_estimate": 0.0371,
+      "com_mm": [
+        -0.0,
+        -77.4,
+        33.0
+      ]
     },
     "finger_l": {
       "stl": "stl/finger_l.stl",
+      "step": "step/finger_l.step",
       "color": [
-        0.09,
-        0.09,
-        0.1
+        0.922,
+        0.431,
+        0.137
       ],
-      "mass_kg_estimate": 0.015,
-      "step": "step/finger_l.step"
+      "visual_parts": {
+        "petg": {
+          "stl": "stl/parts/finger_l__petg.stl",
+          "color": [
+            0.922,
+            0.431,
+            0.137
+          ]
+        },
+        "steel": {
+          "stl": "stl/parts/finger_l__steel.stl",
+          "color": [
+            0.588,
+            0.596,
+            0.62
+          ]
+        }
+      },
+      "mass_kg_estimate": 0.0194,
+      "com_mm": [
+        207.2,
+        65.1,
+        86.3
+      ]
     },
     "finger_r": {
       "stl": "stl/finger_r.stl",
+      "step": "step/finger_r.step",
       "color": [
-        0.09,
-        0.09,
-        0.1
+        0.922,
+        0.431,
+        0.137
       ],
-      "mass_kg_estimate": 0.015,
-      "step": "step/finger_r.step"
+      "visual_parts": {
+        "petg": {
+          "stl": "stl/parts/finger_r__petg.stl",
+          "color": [
+            0.922,
+            0.431,
+            0.137
+          ]
+        },
+        "steel": {
+          "stl": "stl/parts/finger_r__steel.stl",
+          "color": [
+            0.588,
+            0.596,
+            0.62
+          ]
+        }
+      },
+      "mass_kg_estimate": 0.0194,
+      "com_mm": [
+        207.2,
+        -65.1,
+        83.7
+      ]
     }
   },
   "joints": {
@@ -264,7 +396,7 @@
       "child": "arm",
       "type": "revolute",
       "origin_mm": [
-        70.0,
+        50.0,
         0.0,
         85.0
       ],
@@ -274,23 +406,27 @@
         0
       ],
       "origin_in_parent_mm": [
-        70.0,
+        50.0,
         0.0,
         85.0
       ],
       "home_deg": 0.0,
       "limit_deg": [
-        -10.0,
+        -15.0,
+        98.0
+      ],
+      "soft_limit_deg": [
+        -12.0,
         95.0
       ],
-      "note": "q = phi (elevation from +X). Presets GRIP=-8, CARRY=60, DROP=40, STOW=90 deg; grip centre = pivot + 180*(cos phi, 0, sin phi)"
+      "note": "q = phi (elevation from +X). Hard stops (slot in the left shoulder plate) -15 / +98, firmware soft range -12..95 (joints_auto.h). Presets GRIP=-8, CARRY=60, DROP=40, STOW=90; grip centre = pivot + 180*(cos phi, 0, sin phi)"
     },
     "finger_l_joint": {
       "parent": "arm",
       "child": "finger_l",
       "type": "prismatic",
       "origin_mm": [
-        250.0,
+        230.0,
         0.0,
         85.0
       ],
@@ -306,17 +442,21 @@
       ],
       "home_gap_mm": 140.0,
       "limit_mm": [
-        0.0,
-        70.0
+        -6.0,
+        18.0
       ],
-      "note": "q = (140 - gap)/2 mm; OPEN gap 140 -> q=0, CLOSED gap 110 -> q=15"
+      "soft_limit_mm": [
+        -5.0,
+        17.5
+      ],
+      "note": "q = (140 - gap)/2 mm; rack end stops at gap 152 (q=-6) and 104 (q=18), firmware gap 105..150; OPEN 140 -> q=0, CLOSED 117 -> q=11.5"
     },
     "finger_r_joint": {
       "parent": "arm",
       "child": "finger_r",
       "type": "prismatic",
       "origin_mm": [
-        250.0,
+        230.0,
         0.0,
         85.0
       ],
@@ -332,8 +472,12 @@
       ],
       "home_gap_mm": 140.0,
       "limit_mm": [
-        0.0,
-        70.0
+        -6.0,
+        18.0
+      ],
+      "soft_limit_mm": [
+        -5.0,
+        17.5
       ],
       "mimic": {
         "joint": "finger_l_joint",
@@ -343,16 +487,83 @@
       "note": "q = (140 - gap)/2 mm"
     }
   },
+  "mass_kg_total_estimate": 1.09,
+  "com_mm_estimate": {
+    "home": [
+      2.9,
+      -2.6,
+      53.5
+    ],
+    "stow_phi90": [
+      -12.6,
+      -2.6,
+      69.0
+    ],
+    "carry_phi60": [
+      -4.9,
+      -2.6,
+      66.9
+    ],
+    "grip_phi-8": [
+      2.8,
+      -2.6,
+      51.4
+    ],
+    "carry_phi60_with_block": [
+      5.0,
+      -2.4,
+      78.8
+    ],
+    "drop_phi40_with_block": [
+      12.2,
+      -2.4,
+      72.9
+    ],
+    "home_with_block": [
+      18.4,
+      -2.4,
+      55.7
+    ],
+    "phi75_with_block": [
+      -1.4,
+      -2.4,
+      81.5
+    ],
+    "stow_phi90_with_block": [
+      -8.3,
+      -2.4,
+      82.4
+    ],
+    "carry_phi85": [
+      -11.3,
+      -2.6,
+      68.9
+    ],
+    "carry_phi85_with_block": [
+      -6.0,
+      -2.4,
+      82.3
+    ],
+    "note": "block = 80 g clone block (sim/arena_spec.py BOX_MASS) at the grip centre; the robot rests on the casters while COM x < 0 (axle at x 0), on the front skid if x > 0"
+  },
   "sensors_mm": {
     "qtr8rc": {
       "sensor_face_z": 5.0,
       "x": 85.0,
       "pitch_y": 9.525,
       "y_index0_rightmost": -33.3375,
-      "y_index7_leftmost": 33.3375
+      "y_index7_leftmost": 33.3375,
+      "board_x": [
+        75.1,
+        87.8
+      ],
+      "board_z": [
+        6.7,
+        8.27
+      ]
     },
     "hc_sr04": {
-      "front_face_x": 105.0,
+      "front_face_x": 85.0,
       "z": 40.0,
       "y_transducers": [
         13.0,
@@ -364,41 +575,17 @@
         0
       ]
     },
-    "caster_balls": [
-      {
-        "center": [
-          -65.0,
-          45.0,
-          12.7
-        ],
-        "radius": 12.7
-      },
-      {
-        "center": [
-          -65.0,
-          -45.0,
-          12.7
-        ],
-        "radius": 12.7
-      }
-    ],
-    "caster_note": "two 1 inch (\u00d825.4) ball casters at the rear corners, balls touch z=0 (the 2016 robot used smaller metal casters; the sim needs 1 inch)",
     "sharp_gp2y0a41": {
-      "front_face_x": 105.0,
-      "body_center": [
-        98.25,
-        0.0,
-        23.5
+      "front_face_x": 85.0,
+      "beam_origin": [
+        85.0,
+        -27.5,
+        23.0
       ],
       "body_size": [
         13.5,
         29.5,
         13.0
-      ],
-      "beam_origin": [
-        105.0,
-        0.0,
-        23.5
       ],
       "facing": [
         1,
@@ -409,37 +596,219 @@
         40,
         300
       ],
-      "note": "mounted directly below the HC-SR04, in a notch of the lower deck front edge"
+      "note": "under the right HC-SR04 transducer (y -27.5) so the HC-SR04 header pins and plug clear it"
     },
+    "caster_balls": [
+      {
+        "center": [
+          -85.0,
+          45.0,
+          12.7
+        ],
+        "radius": 12.7
+      },
+      {
+        "center": [
+          -85.0,
+          -45.0,
+          12.7
+        ],
+        "radius": 12.7
+      }
+    ],
+    "caster_note": "Pololu #2692 ball casters (1 inch POM ball, 29 mm tall) in printed cups at the rear corners",
     "front_skid": {
       "center": [
-        70.0,
+        60.0,
         0.0,
-        13.0
+        12.5
       ],
       "radius": 10.0,
       "lowest_point": [
-        70.0,
+        60.0,
         0.0,
-        3.0
+        2.5
       ],
-      "shape": "hemisphere, flat face up at z=13",
-      "material": "PTFE",
-      "note": "3 mm above the floor; only touches when the robot pitches forward"
+      "tipped_clearance_mm": {
+        "qtr_faces": 1.38,
+        "bumper": 3.21
+      },
+      "shape": "sphere r 10 centred z 12.5, trimmed flat at z 13 (bracket underside)",
+      "material": "PETG (POM/PTFE optional)"
     }
   },
-  "shoulder_drive": {
-    "servo_shaft_mm": [
-      40.0,
-      0.0,
-      85.0
-    ],
-    "servo_gear_pitch_radius": 12.0,
-    "arm_sector_pitch_radius": 18.0,
-    "ratio_servo_per_arm": 1.5,
-    "note": "MG996R drives a spur gear meshing a sector on the arm; the shoulder joint (q = phi) is unchanged"
+  "mechanisms": {
+    "shoulder": {
+      "servo": "MG996R",
+      "servo_shaft_mm": [
+        20.0,
+        0.0,
+        85.0
+      ],
+      "servo_gear": "PETG, module 1, 24 T, pitch radius 12",
+      "arm_sector": "PETG, 36 T equivalent, pitch radius 18",
+      "ratio_servo_deg_per_arm_deg": -1.5,
+      "bearings": "2 x 625ZZ in the arm hub on a stationary M5 x 75 axle (DIN 931, plain shank)"
+    },
+    "gripper": {
+      "servo": "MG90S",
+      "pinion": "PETG, module 1, 16 T, pitch radius 8",
+      "racks": "2 x PETG racks on the finger carriages, guided by 4 x dia 4 steel rods",
+      "servo_deg_per_gap_mm": -3.581
+    },
+    "firmware": "firmware/auto_bot/src/joints_auto.h (SHOULDER_R_SERVO 12, SHOULDER_R_ARM 18, GRIP_R_PINION 8)"
   },
-  "glb_preview": "auto_bot.glb (whole assembly, per-body colours; glTF convention: metres, Y up)",
+  "drive": {
+    "motor": "2 x N20 12 V micro metal gearmotor with magnetic hall encoder (placeholder 100:1, 7 PPR)",
+    "gearbox_face_y_mm": 68.0,
+    "motor_body_y_mm": [
+      35.0,
+      68.0
+    ],
+    "wheel": "printed PETG cup wheel, 4 x O-rings 57 x 3.5 (tread y 63.5..86.5), rim 26 wide"
+  },
+  "sim_hints": {
+    "wheels": "cylinders r 33 x 26 at (0, +-75, 33) (the O-ring tread is 23 wide)",
+    "casters": "two spheres r 12.7 at (-85, +-45, 12.7), frictionless",
+    "front_skid": "sphere r 10 at (60, 0, 12.5), lowest point z 2.5",
+    "chassis_collider_boxes_mm": [
+      {
+        "center": [
+          -10.0,
+          0.0,
+          42.0
+        ],
+        "size": [
+          180.0,
+          130.0,
+          44.0
+        ],
+        "note": "both decks and everything between"
+      },
+      {
+        "center": [
+          23.0,
+          -17.7,
+          85.0
+        ],
+        "size": [
+          98.0,
+          93.4,
+          42.0
+        ],
+        "note": "shoulder plates + MG996R on the top deck"
+      },
+      {
+        "center": [
+          -71.3,
+          -3.2,
+          78.8
+        ],
+        "size": [
+          53.3,
+          108.0,
+          29.7
+        ],
+        "note": "Arduino Mega + shield (+ buzzer)"
+      },
+      {
+        "center": [
+          75.8,
+          -9.9,
+          33.2
+        ],
+        "size": [
+          18.5,
+          64.8,
+          33.5
+        ],
+        "note": "HC-SR04 + Sharp ahead of the front plate"
+      },
+      {
+        "center": [
+          80.8,
+          0.0,
+          12.5
+        ],
+        "size": [
+          20.5,
+          80.0,
+          15.0
+        ],
+        "note": "front bracket + QTR-8RC + bumper: bumper face x 91, z 7..20 (7..16 at y -48.5..-5.5), QTR sensor faces z 5 at x 83..87"
+      }
+    ],
+    "envelope_mm_home": {
+      "x": [
+        -102.0,
+        270.0
+      ],
+      "chassis_x": [
+        -102.0,
+        91.0
+      ],
+      "y": [
+        -88.0,
+        88.0
+      ],
+      "z": [
+        0.0,
+        109.3
+      ]
+    },
+    "arm_collider_boxes_mm_home": [
+      {
+        "center": [
+          102.8,
+          0.0,
+          85.0
+        ],
+        "size": [
+          137.6,
+          42.0,
+          38.0
+        ],
+        "note": "arm plates + hub/sector"
+      },
+      {
+        "center": [
+          182.3,
+          0.0,
+          85.0
+        ],
+        "size": [
+          21.4,
+          172.0,
+          46.0
+        ],
+        "note": "gripper head + rod end blocks"
+      }
+    ],
+    "finger_collider_boxes_mm_home": [
+      {
+        "center": [
+          230.0,
+          72.0,
+          85.0
+        ],
+        "size": [
+          80.0,
+          4.0,
+          40.0
+        ],
+        "note": "finger_l pad (finger_r mirrored in y)"
+      }
+    ]
+  },
+  "fab": {
+    "dxf": "fab/dxf/*.dxf (4 mm clear cast acrylic)",
+    "cut_sheet": "fab/dxf/auto_bot_cut_sheet.dxf",
+    "print": "fab/print/*.stl (PETG)",
+    "print_list": "fab/print_list.json",
+    "fasteners": "fab/fasteners.json (counted from the CAD)",
+    "interference": "interference.json"
+  },
   "native": "auto_bot.sc (SolidCraft 0.44.1)",
-  "step_assembly": "step/auto_bot.step"
+  "step_assembly": "step/auto_bot.step",
+  "glb_preview": "auto_bot.glb (decimated, metres, Y up, acrylic see-through)"
 }

@@ -10,13 +10,19 @@ Contracts: [`docs/SPEC.md`](../docs/SPEC.md) (robots, task sequence §3, API §4
 firmware/
   Makefile, CMakeLists.txt          host build -> build/libauto_core.so, build/libmanual_core.so
   auto_bot/auto_bot.ino             HAL: QTR-8RC (RC timing on PORTK), HC-SR04 (interrupt) fused with a
-                                    Sharp GP2Y0A41SK0F (A1), L298N, hall encoders, servos, button/switch/
-                                    LED/buzzer, HC-05 log on Serial3, EEPROM map + QTR calibration
+                                    Sharp GP2Y0A41SK0F (A1), TB6612FNG (or L298N), N20 hall encoders,
+                                    joint servos, button/switch/LED/buzzer, HC-05 log on Serial3,
+                                    EEPROM map + QTR calibration + joint trims, bench commands
+  auto_bot/src/servo_joint.h        joint-space servo control through a mechanism (shared, see §6.1)
+  auto_bot/src/joints_auto.h        ATMoBOT mechanisms: shoulder gear pair 12/18, gripper rack & pinion R8
   auto_bot/src/auto_core.h/.cpp     AUTO core: sensing, motion primitives, navigation, mission
   auto_bot/src/grid_map.h/.cpp      junction map (edge bitmask) + turn-aware shortest-path planner
   auto_bot/src/auto_config.h        every tuning constant
-  manual_bot/manual_bot.ino         HAL: HC-05 on Serial1 @ 9600, 2x L298N, flywheel MOSFET, 3 servos
+  manual_bot/manual_bot.ino         HAL: HC-05 on Serial1 @ 9600, 2x L298N, flywheel MOSFET, 3 joint servos
+  manual_bot/src/joints_manual.h    MANUAL mechanisms: direct lift horn, claw rack & pinion R10, feeder
   manual_bot/src/manual_core.h/.cpp MANUAL core: ASCII protocol, skid-steer mixing, slew, watchdog, feeder
+  tests/test_servo_joint.cpp        host unit test of the joint layer and every preset vs the joint ranges
+  tracked_bot/                      the 2016 rough-terrain tracked robot (own core, Makefile, README)
 sim/sil2d/                          2-D SIL harness + unit tests (pure Python, no numpy)
 ```
 
@@ -44,7 +50,8 @@ therefore exactly what runs on the robot.
 
 | Layer | What it does |
 |---|---|
-| sensing | line analysis (white count, "wide" crossing = 4 contiguous white sensors incl. a centre one, weighted line position), odometry from encoders **if they tick**, otherwise from the PWM->speed model (dead band up to PWM 12, then linear to 1150 mm/s at 255; 30 ms first-order lag, integrated exactly) |
+| sensing | line analysis (white count, "wide" crossing = 4 contiguous white sensors incl. a centre one, weighted line position), odometry from encoders **if they tick**, otherwise from the PWM->speed model (dead band up to PWM 20, then linear to 1000 mm/s at 255; 125 ms first-order lag, integrated exactly) |
+| speed loop | per wheel: PWM = feed-forward `to_pwm(cmd)` (inverse motor model) + PI on the encoder speed error against the model reference (the 125 ms first-order response of the command). The I term is the accumulated travel error (exact, one tick resolution), so the loop only removes model error (load, a weaker motor, a dragging wheel, dead band, battery sag) and stays quiet in normal acceleration. Anti-windup clamp 90 PWM, back-calculation at +-255, never reverses a wheel against its command, cleared on stop (PWM 0 = brake) and on a direction change. Without encoder ticks: feed-forward only |
 | primitives | `SEG` line-follow to the next junction and stop/pass with the **axle** on it, `TURN` in-place 90/180 deg, `DRIVE` straight or line-following by a distance (pit probe, back-offs), `WAIT`, `SERVO` |
 | navigation | turn-aware shortest path (Dijkstra on (junction, heading), edge cost 4, 90 deg 2, 180 deg 3 - a weighted BFS) on the stored map; drives straight through junctions without stopping |
 | mission | dry-run DFS mapping, main-run sequence of SPEC §3 |
@@ -242,7 +249,8 @@ Clarifications / deliberate choices vs. the task text:
 | `TH_WHITE`, `BG_LEVEL` | 500, 700 | white threshold; whiteness = max(0, 700 - v) (ignores blue 847 / red 706) |
 | `KP`, `KD`, `U_MAX` | 3.57 (mm/s)/mm, 0.137, 123.5 mm/s | line PD on the differential wheel speed (mm/s, independent of VMAX; = the old 2.6 PWM/mm at 350 mm/s), scaled by speed |
 | `SENSOR_X`, `US_X`, `TRACK` | 85, 105, 150 mm | geometry (SPEC §1) |
-| `LAG_MS`, `VMAX`, `PWM_MIN` | 30 ms, 1150 mm/s, 12 | motor model: PWM <= 12 stalls, then linear to VMAX at 255 (366 rpm GB37Y3530, 66 mm wheel, 11.1 V). `to_pwm()` adds the 12-count offset (minimum-PWM compensation) so 70 mm/s is PWM 27, not 16. Dead reckoning and stop compensation use the same model |
+| `SPD_KP`, `SPD_KI`, `SPD_I_MAX`, `SPD_WIN` | 0.29 PWM/(mm/s), 2.3 PWM/mm, 90 PWM, 5 steps | per-wheel speed PI (see the speed loop layer). Plant ~4.3 (mm/s)/PWM, tau 125 ms, ~35 ms measurement delay: crossover ~10 rad/s, integral time = tau |
+| `LAG_MS`, `VMAX`, `PWM_MIN` | 125 ms, 1000 mm/s, 20 | motor model: PWM <= 20 stalls, then linear to VMAX at 255 (N20 1:100, 330 rpm at 12 V -> ~300 rpm at ~10.9 V, 66 mm wheel; dead band from no-load / stall current 0.075 / 0.9 A). `to_pwm()` adds the 20-count offset (minimum-PWM compensation) so 70 mm/s is PWM 36, not 16. Dead reckoning and stop compensation use the same model (2016 GB37Y3530 build: 50 ms, 1150 mm/s, 12) |
 | `JUNC_ACCEPT_*`, `SILENT_MARGIN`, `LINE_END_WINDOW`, `GAP_FAIL` | 100/120, 50, 45, 70 mm | junction acceptance window, silent junction, dead end (a sticker's line gap at expected-75 is not one), lost-line error |
 | `STICKER_WIN`, `SPLIT_MIN/MAX`, `JEDI_BAND_MIN` | 60, 6/50, 60 mm | sticker signature window and length; crossing band longer than 60 mm = Jedi patch |
 | `TURN_GATE`, `TURN_POS_LEAD`, `TURN_GIVEUP` | 45 deg, 4 mm, +60 deg | turn acceptance |
@@ -298,12 +306,18 @@ folds back) and dropped beyond 300 mm. **Fusion** (`rangeFused()` -> `in.us_mm`)
 below 250 mm wins (precise at the 83 mm grab stop and for the 150/300 mm pit handshake, no HC-SR04 misses
 off the slanted gate panel); otherwise the HC-SR04. The Sharp cannot see below 40 mm, so the handover creep
 (stop at a 25 mm reading) ends on its odometry limit `min(us - 25, 90)`, which the SIL `sharp` variant
-covers. L298N: EN = PWM on D9/D10 (Timer2; the Servo library owns Timer5), zero command = brake (INx = INy,
-EN high). Encoders: rising edges of channel A, rescaled from `ENC_TICKS_PER_WHEEL_REV` (placeholder 330)
-to the core's 360/rev. EEPROM: `"SLRC"`, version, NX, NY, 80-byte map, checksum at 0..87 (saved
+covers. Motor driver: **TB6612FNG** (`DRIVER_TB6612 = true`): PWMA/PWMB on D9/D10 (Timer2; the Servo library
+owns Timer5), AIN1/AIN2 D30/D31, BIN1/BIN2 D32/D33, STBY D34 (HIGH at boot); zero command = brake
+(IN1 = IN2 = HIGH). With `DRIVER_TB6612 = false` the same pins drive an L298N (brake = IN1 = IN2 = LOW,
+EN 255). Encoders (N20 magnetic, 2 channels): **both edges of channel A** are counted in a CHANGE interrupt
+that reads both channels straight from the port registers (a few µs, fine at the N20's ~5 kHz edge rate at
+top speed); after an A edge the wheel moved forward when A != B, times `ENC_L_SIGN` / `ENC_R_SIGN`.
+`ENC_TICKS_PER_WHEEL_REV = 2 · ENC_PPR · GEAR_RATIO` (placeholders 7 PPR, 100:1 = 1400 until the motor is
+bought; check by pushing the robot 10 wheel turns and reading `r`), rescaled to the core's 360/rev. EEPROM: `"SLRC"`, version, NX, NY, 80-byte map, checksum at 0..87 (saved
 automatically on `DRY_DONE`, loaded at boot); QTR calibration at 128.. USB serial 115200 (mirrored to the
 HC-05 on Serial3 at 9600): state changes with junction, heading and battery voltage; `m` prints the map,
-`e` erases it, `r` prints sonar / Sharp / fused range, raw encoder counts and VBAT (calibration). LED
+`e` erases it, `r` prints sonar / Sharp / fused range, raw encoder counts and VBAT (calibration); the
+bench commands of §6.2 drive the joints and check the encoders. LED
 patterns: idle heartbeat, 2.5 Hz dry run, solid main run, 5 Hz waiting at the pit, long-on done, 10 Hz
 error. Buzzer (active, on/off - `tone()` would take Timer2): chirp on every state change, 2 beeps done /
 calibrated, 3 long beeps error/abort, a long double beep at boot without a stored map, 3 short beeps every
@@ -311,7 +325,55 @@ calibrated, 3 long beeps error/abort, a long double beep at boot without a store
 
 **MANUAL** (`manual_bot.ino`): bytes from Serial1 (HC-05) and USB go to `manual_rx_byte`; 100 Hz
 `manual_step`; both motors of a side get the same PWM (right side inverted in the HAL); coast on 0;
-flywheel `analogWrite` on D8; feeder servo 20 deg rest / 110 deg push.
+flywheel `analogWrite` on D8; all three servos go through the joint layer (§6.1): lift ψ from
+`out.lift_deg` (direct horn, slew 90 °/s so the pilot's lift steps stay smooth), claw gap from `out.claw_mm`
+(rack & pinion R10, 150 mm/s), feeder 20° rest / 110° push. Trims in EEPROM (magic `0x10 0x1B` at 0).
+
+### 6.1 Joint layer (`servo_joint.h`, `joints_auto.h`, `joints_manual.h`)
+
+The cores command **joint values** (arm elevation φ in degrees, gripper/claw gap in mm, lift ψ in degrees);
+between joint and servo there is a mechanism from the CAD, so the HAL computes
+
+```
+us = 1500 + trim + (q - q_at_center) · servo_deg_per_q · us_per_servo_deg      clamped to 500..2500 µs
+```
+
+| Joint | Mechanism (CAD) | servo deg per unit | Soft range | CAD hard stops | Slew |
+|---|---|---|---|---|---|
+| AUTO arm φ | MG996R, PETG gear 24 T m1 (R12) → arm sector R18 | `gear_gain(12,18)` = −1.5 (mesh reverses) | −12 … 95° (centre 41.5) | −15 / 98° | core (`ARM_RATE`) |
+| AUTO gripper gap | MG90S, pinion 16 T m1 (R8) between two racks | `rack_gain(8)` = −90/(π·8) = −3.58 °/mm | 105 … 150 mm | 104 / 152 | 120 mm/s |
+| MANUAL lift ψ | MG996R horn bolted to the claw arm (direct) | 1 | −30 … 35° | −33 / 38° | 90 °/s |
+| MANUAL claw gap | MG996R, pinion 20 T m1 (R10) between two racks | `rack_gain(10)` = −2.86 °/mm | 105 … 155 mm | 103 / 157 | 150 mm/s |
+| MANUAL feeder | SG90 on the pusher (joint = servo deg) | 1 | 10 … 120° | - | - |
+
+The old HAL mapped φ to the servo 1:1 and ignored the 12/18 gear pair: φ = 60° would have turned the arm
+only 40°. `make -C firmware test_joints` checks the maths, that every preset the cores and the pilot use is
+inside its joint range, and that every range leaves ±100 µs of trim room inside 500..2500 µs and uses at most
+170° of servo travel. `servo_joint.h` is copied into both sketch folders (Arduino compiles only files inside
+the sketch); the test fails if the copies differ.
+
+### 6.2 Bench commands and calibration
+
+**AUTO** (USB 115200 or the HC-05; single letters act at once, the others end with Enter; joint and
+encoder commands only in IDLE):
+
+| Command | Does |
+|---|---|
+| `j` | joint table: command, pulse, trim |
+| `a <deg>` / `g <mm>` | bench mode: hold the arm at φ / the gripper at a gap (slew-limited) |
+| `t a <us>` / `t g <us>` | set the arm / gripper trim (−300 … 300 µs) |
+| `w` | save the trims to EEPROM (magic `0x10 0x1A` at 200) |
+| `x` | leave bench mode (the core drives the joints again; any state change also leaves it) |
+| `k` | encoder check: each wheel forward at PWM 90 for 0.4 s → `OK`, `WRONG SIGN: flip ENC_x_SIGN` or `NO COUNTS` |
+| `v` | toggle a 10 Hz stream of encoder counts and wheel speeds (mm/s) |
+| `r`, `m`, `e` | raw ranges + counts + VBAT, print map, erase map |
+
+Trim procedure: `a 0` and adjust `t a …` until the arm is level; `g 120` and adjust `t g …` until a clone block
+slides in without play; `w`. Encoder bring-up: first flip `MOTOR_x_INVERT` until both wheels roll forward on
+`k`, then flip `ENC_x_SIGN` until `k` says OK, then calibrate `ENC_TICKS_PER_WHEEL_REV` with `r`.
+
+**MANUAL** (USB only, lines starting with `!`; everything else still goes to the pilot protocol, so a
+Bluetooth pilot cannot trigger them): `!j` joint table, `!t l|c|f <us>` lift / claw / feeder trim, `!w` save.
 
 Pins and wiring: [`hardware/PINOUT.md`](../hardware/PINOUT.md) (generated, cross-checked against the
 `PIN_*` constants of both sketches by `hardware/gen_wiring.py`).
@@ -335,8 +397,9 @@ Compile sizes (arduino:avr:mega, avr-gcc 7.3, arduino:avr 1.8.8):
 
 | Sketch | Flash | RAM (globals) |
 |---|---|---|
-| `auto_bot` | 27 190 B (10 %) | 3 783 B (46 %; 1.9 KB is the planner's static work arrays) |
-| `manual_bot` | 10 844 B (4 %) | 659 B (8 %) |
+| `auto_bot` | 40 990 B (16 %) | 4 353 B (53 %; 1.9 KB is the planner's static work arrays) |
+| `manual_bot` | 13 026 B (5 %) | 860 B (10 %) |
+| `tracked_bot` | 25.8 KB | 1.8 KB (see `tracked_bot/README.md`) |
 
 No warnings from the project sources with `--warnings all`.
 
@@ -344,61 +407,66 @@ No warnings from the project sources with `--warnings all`.
 
 ```bash
 python3 sim/sil2d/test_manual_core.py     # 15 unit tests: parsing, clamping, mixing, slew, watchdog, feeder
-python3 sim/sil2d/test_auto_core.py       # 8 API tests: struct ABI, map I/O, idle/abort, state names, debug
-python3 sim/sil2d/run_sil.py              # dry run + main run for all 9 clone-A positions (~15 s)
-python3 sim/sil2d/run_sil.py --variants   # + encoders, wheel mismatch (-4 %/+3 %), sensor noise, motor dead
-                                          #   band 18 (encoders) / 14 (PWM model), fused HC-SR04 + Sharp
+python3 sim/sil2d/test_auto_core.py       # API tests: struct ABI, map I/O and marks, idle/abort, state names, debug
+python3 sim/sil2d/run_sil.py              # grid search + main run for all 12 clone A and 4 clone B positions
+python3 sim/sil2d/run_sil.py --variants   # + no encoders (feed-forward only), wheel mismatch (-4 %/+3 %), right
+                                          #   motor 15 % weaker, 1 N dragging wheel, 40 % heavier, sensor noise,
+                                          #   motor dead band 18 / 14 without encoders, fused HC-SR04 + Sharp
+python3 sim/sil2d/speed_loop.py           # speed PI vs feed-forward alone -> out/speed_loop.svg / .json
 python3 sim/sil2d/run_sil.py --box 2,6 -v # one main run with the state trace
 make -C firmware test                     # build + unit tests + run_sil
 ```
 
-The harness (`world.py`) simulates a unicycle with the SPEC geometry and the 2016 motor model (|PWM| <= 12
--> 0, else (|PWM| - 12) / 243 x 1.15 m/s, 30 ms lag, optional per-wheel scale error and dead-band
-mismatch), samples the 8 QTR sensors with
-`arena_spec.qtr_reading` at their true positions (judges' marks via `arena_spec.set_marks([clone A,
-CLONE_B], JEDI)` for the main runs only), raycasts the HC-SR04 (3 rays +-7.5 deg, 30 ms update; `range_sensor="fused"` emulates the HAL's Sharp
-fusion: < 250 mm reported by the Sharp, never below 40 mm) against
-the lane fence, target, gate panel (zero-thickness segment at y = 1.40) and both clone blocks, and attaches
-a block when the gripper closes with its centre within +-25 mm of the grip centre. Clone A released over
-the closed gate (bottom above `GATE_H`, footprint north of the panel) is "handed over"; overlapping the
-panel is a failure. The gate is a segment pivoting about its centre `GATE_HINGE` (closed in the main run,
-absent/open in the dry run); the robot footprint (deck, wheel band, sonar nose) pushing it rotates it, past
-10 deg it snaps to +90. Manual-bot stand-in: collects clone A 4 s after the handover, fills the pit
-(`pit_state = 'filled'`) 20 s after both the pickup and the gate opening. Collisions: separating-axis test
-of the footprint against lane fence/target/blocks; gate contacts are only allowed in `PUSH_GATE`.
-Pass criteria per main run: `DONE` within 300 s, clone A handed over north of the gate (lands at
-y > 1.41 m), collected, then in the pit; gate opened by AUTO after the pickup (final +90 deg, contacts
-only in `PUSH_GATE`); clone B on the floor within 30 mm of the Jedi junction; robot clear of
-y = 0.60 +- 0.10 m; the core's recorded clone-A junction correct; no collisions; no wheel over the open
-pit. Plots: `sim/sil2d/out/*.svg`, summary `sim/sil2d/out/results.json`, map `out/dry_run_map.bin`.
+The harness (`world.py`) simulates the AUTO bot as a differential-drive rigid body (1.0 kg, yaw inertia
+0.0085 kg m^2, no wheel slip) driven by two DC gearmotor models. Per wheel, at the tyre:
 
-### Results (nominal model, no encoders; 2016 motor model, 2026-12)
+    F = s * F_stall * PWM/255 - b * v - F_c * sgn(v)        F_stall = 12 N, F_c = 12/255 F_stall, b = 9.9 N s/m
 
-Dry run (gate open, pit covered, no marks): `DRY_DONE` after 205 s, exported map = the arena's 131
-reachable segments (0 missing, 0 extra), back on the red square within 1.3 mm, no collisions.
+F_c (gearbox and rolling friction) produces the 12-count dead band and b (back-EMF) the 1.15 m/s top speed,
+so unloaded the steady speed is exactly the firmware's open-loop model; the time constant is M / 2b ~ 125 ms (N20 drive; 50 ms with the 2016 GB37 motors).
+PWM 0 is the L298N fast brake (back-EMF only). Loads change the speed as on the robot: the latched gate
+(3 N while it is shoved), the carried block, a weaker motor (`wheel_scale`), a dragging wheel (`wheel_drag`),
+mass, more friction (`deadband`). Integrated implicitly (Coulomb friction as velocity-dependent damping).
+Encoders tick at 360 per wheel turn (on by default, as on the 2016 bot). The harness samples the 8 QTR
+sensors with `arena_spec.qtr_reading` at their true positions (judges' marks on the floor for the dry and
+main runs), raycasts the HC-SR04 (3 rays +-7.5 deg, 30 ms update; `range_sensor="fused"` emulates the
+HAL's Sharp fusion: < 250 mm reported by the Sharp, never below 40 mm) against the lane fence, target, gate
+panel and both clone blocks, and attaches a block when the gripper closes with its centre within +-25 mm of
+the grip centre. Clone A set down beyond the grid's west edge is the handover; the manual-bot stand-in
+collects it 4 s later and fills the pit 20 s after both the pickup and the gate opening. The gate is a
+segment pivoting about its centre `GATE_HINGE` (open in the dry run, closed in the main run); the robot
+footprint pushing it rotates it, past 10 deg it snaps open. Collisions: separating-axis test of the footprint
+against lane fence/target/blocks; gate contacts are only allowed in `PUSH_GATE`. Pass criteria per main run:
+`DONE` within 300 s, clone A handed over beside the grid, collected, then in the pit; gate opened by AUTO
+after the pickup; clone B within 30 mm of the Jedi junction; robot clear of the line of fire; no collisions;
+no wheel over the open pit. Plots: `sim/sil2d/out/*.svg`, summary `sim/sil2d/out/results.json`.
 
-| Clone A | Result | Mission | Handover (lands at) | Gate first touch / open | Pit filled | Probes | Clone B on Jedi |
-|---|---|---|---|---|---|---|---|
-| (1,8) | PASS | 94.2 s | 34.7 s (0.006, 1.478) | 45.6 / 45.8 s | 65.8 s | 3 | 2.7 mm |
-| (2,8) | PASS | 88.1 s | 28.8 s (0.008, 1.478) | 39.7 / 39.9 s | 59.9 s | 3 | 2.7 mm |
-| (3,8) | PASS | 87.8 s | 28.5 s (0.008, 1.478) | 39.4 / 39.6 s | 59.6 s | 3 | 2.7 mm |
-| (1,7) | PASS | 110.6 s | 51.2 s (0.007, 1.479) | 62.1 / 62.3 s | 82.3 s | 3 | 2.7 mm |
-| (2,7) | PASS | 104.6 s | 45.3 s (0.008, 1.478) | 56.2 / 56.4 s | 76.4 s | 3 | 2.3 mm |
-| (3,7) | PASS | 104.3 s | 45.0 s (0.008, 1.478) | 55.9 / 56.0 s | 76.1 s | 3 | 2.5 mm |
-| (1,6) | PASS | 133.2 s | 73.8 s (0.005, 1.478) | 84.6 / 84.8 s | 104.8 s | 3 | 2.1 mm |
-| (2,6) | PASS | 121.1 s | 61.8 s (0.008, 1.478) | 72.7 / 72.9 s | 92.9 s | 3 | 2.4 mm |
-| (3,6) | PASS | 120.8 s | 61.5 s (0.008, 1.478) | 72.3 / 72.6 s | 92.6 s | 3 | 2.6 mm |
+### Results (closed-loop speed control, DC-motor plant, 2026-12)
 
-Every run: clone A dropped over the closed gate lands at y = 1.478 m; manual pickup 4 s later; gate open
-(+90 deg) 0.2 s after the first touch, only in `PUSH_GATE`; robot parked at (1.50, 0.30) m facing W; no
-collisions; no wheel over the open pit. Mission time includes the 8 s `WAIT_PICKUP` and ~13 s waiting at
-the pit for the scripted manual bot. (1,6) is slower: clone A's sticker in column 1 forces the handover
-approach down column 2. Robustness variants (clone A at (1,6), (2,7), (3,8), (1,8)): encoders, wheel
-mismatch with/without encoders, QTR/US noise, motor dead band 18 with encoders (core compensates 12; runs
-~20 % slower), dead band 14 on the PWM model alone, fused HC-SR04 + Sharp with noise: 7/7 dry runs exact,
-28/28 main runs pass (45/45 in total with the nominal runs). Without encoders the dead band must be
-calibrated to within about +-2 PWM counts (a real dead band of 15 already fails: the shortened handover creep
-does not drop clone A clear of the gate panel). The hall encoders make this irrelevant - keep them connected.
+`run_sil.py --variants`: **76/76**. Grid search on the plain grid and with the marks for every clone
+position: 127/127 segments, exactly the two stickers and the Jedi patch, home within 2.3 mm. Main runs for
+all 12 clone A positions and all 4 clone B positions: `DONE` in 90.9-103.1 s, clone B on the Jedi junction
+within 5.7 mm, no collisions. Nine variants x (4 grid searches + 4 main runs) all pass; worst grab error
+4.1 mm closed loop, 6.8 mm with the feed-forward alone and a wrong dead band (`deadband_ff`).
+
+Speed loop (`speed_loop.py`, clone A on (2,6)):
+
+| Plant | Loop | Mission | Speed error vs reference (median / p95) | Shoving the gate |
+|---|---|---|---|---|
+| nominal | PI + feed-forward | DONE 90.9 s | 0.6 % / 4.5 % | 0.35 s at 63 mm/s |
+| nominal | feed-forward only | DONE 90.9 s | 0.0 % / 3.6 % | 0.88 s at 19 mm/s |
+| right motor 15 % weaker | PI + feed-forward | DONE 91.6 s | 0.5 % / 3.9 % | 0.34 s at 59 mm/s |
+| right motor 15 % weaker | feed-forward only | **ERROR** at 2.4 s (loses the start stub) | 3.4 % / 19.4 % | - |
+| left wheel drags (1 N) | PI + feed-forward | DONE 92.2 s | 0.6 % / 5.1 % | 0.34 s at 62 mm/s |
+| left wheel drags (1 N) | feed-forward only | **ERROR** at 2.2 s | 1.4 % / 40.1 % | - |
+| 40 % heavier | PI + feed-forward | DONE 91.0 s | 0.5 % / 6.8 % | 0.34 s at 61 mm/s |
+| 40 % heavier | feed-forward only | DONE 91.6 s | 0.0 % / 4.3 % | 0.90 s at 18 mm/s |
+
+With a perfect motor model the feed-forward alone tracks exactly (the PI's 0.6 % is encoder quantisation);
+the loop earns its place on the real robot, where the two motors, the bearings and the battery voltage never
+match the model. The PI spike when the gate latch releases is the integral unwinding (~15 mm of extra travel).
+
+![speed loop](../sim/sil2d/out/speed_loop.svg)
 
 ## Changes after Isaac Sim software-in-the-loop (2026-12)
 
@@ -453,3 +521,10 @@ dead band). The L298N drops ~2 V, so the real top speed may be nearer 0.95-1.0 m
 PWM 255 and the highest non-moving PWM on the robot and update `VMAX` / `PWM_MIN` (and the SIL plant
 `world.VMAX` / `world.PWM_DEADBAND`) together.
 
+**Buildable rebuild (2026-12).** The CAD now targets parts you can buy today (see `cad/auto_bot/README.md` and
+`hardware/BOM.md`): the GB37Y3530 motors could not sit coaxially at the 150 mm track, so ATMoBOT moves to two N20
+12 V encoder gearmotors and a TB6612FNG. The sketch defaults to that build (`DRIVER_TB6612`, `ENC_PPR`,
+`GEAR_RATIO`). Chosen motor (hardware/SOURCING.md): Olimex MG-12V-1:100-DE, 330 rpm, 7 PPR, stall 0.17 N m / 0.9 A
+at 12 V -> `cfg::VMAX` 1000, `PWM_MIN` 20, `LAG_MS` 125, speed PI 0.29 / 2.3, SIL plant `F_STALL` 4.7 N, `M_ROBOT`
+1.09 kg. The SIL variants (drag, heavy, dead band) are now scaled from the motor model; with the old fixed 1 N
+rub on one wheel (21 % of the N20's stall force) the Jedi placement drifts to ~42 mm and one run errors.

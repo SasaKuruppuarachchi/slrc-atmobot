@@ -4,7 +4,7 @@
    "name": "dry_run_plain",
    "ok": true,
    "state": "DRY_DONE",
-   "t": 201.98999999996127,
+   "t": 200.43999999996268,
    "segments": 127,
    "expected": 127,
    "stickers": [],
@@ -13,15 +13,15 @@
    "missing": [],
    "extra": [],
    "collisions": [],
-   "home_err_mm": 1.4,
-   "wall_s": 1.6,
-   "enc_used": 0
+   "home_err_mm": 7.2,
+   "wall_s": 1.4,
+   "enc_used": 1
   },
   {
    "name": "dry_run_box_1_5",
    "ok": true,
    "state": "DRY_DONE",
-   "t": 225.02999999994032,
+   "t": 234.4899999999317,
    "segments": 127,
    "expected": 127,
    "stickers": [
@@ -44,15 +44,15 @@
    "missing": [],
    "extra": [],
    "collisions": [],
-   "home_err_mm": 1.7,
-   "wall_s": 2.5,
-   "enc_used": 0
+   "home_err_mm": 8.3,
+   "wall_s": 2.3,
+   "enc_used": 1
   },
   {
    "name": "dry_run_box_1_6",
    "ok": true,
    "state": "DRY_DONE",
-   "t": 236.72999999992967,
+   "t": 234.96999999993128,
    "segments": 127,
    "expected": 127,
    "stickers": [
@@ -75,15 +75,15 @@
    "missing": [],
    "extra": [],
    "collisions": [],
-   "home_err_mm": 1.6,
-   "wall_s": 2.6,
-   "enc_used": 0
+   "home_err_mm": 8.1,
+   "wall_s": 2.3,
+   "enc_used": 1
   },
   {
    "name": "dry_run_box_1_7",
    "ok": true,
    "state": "DRY_DONE",
-   "t": 225.40999999993997,
+   "t": 234.73999999993148,
    "segments": 127,
    "expected": 127,
    "stickers": [
@@ -106,15 +106,15 @@
    "missing": [],
    "extra": [],
    "collisions": [],
-   "home_err_mm": 1.5,
-   "wall_s": 2.4,
-   "enc_used": 0
+   "home_err_mm": 7.8,
+   "wall_s": 2.3,
+   "enc_used": 1
   },
   {
    "name": "dry_run_box_1_8",
    "ok": true,
    "state": "DRY_DONE",
-   "t": 227.53999999993803,
+   "t": 225.94999999993948,
    "segments": 127,
    "expected": 127,
    "stickers": [
@@ -137,15 +137,15 @@
    "missing": [],
    "extra": [],
    "collisions": [],
-   "home_err_mm": 1.9,
-   "wall_s": 2.4,
-   "enc_used": 0
+   "home_err_mm": 9.8,
+   "wall_s": 2.1,
+   "enc_used": 1
   },
   {
    "name": "dry_run_box_2_5",
    "ok": true,
    "state": "DRY_DONE",
-   "t": 225.02999999994032,
+   "t": 228.73999999993694,
    "segments": 127,
    "expected": 127,
    "stickers": [
@@ -168,15 +168,15 @@
    "missing": [],
    "extra": [],
    "collisions": [],
-   "home_err_mm": 1.7,
-   "wall_s": 2.3,
-   "enc_used": 0
+   "home_err_mm": 10.1,
+   "wall_s": 2.2,
+   "enc_used": 1
   },
   {
    "name": "dry_run_box_2_6",
    "ok": true,
    "state": "DRY_DONE",
-   "t": 225.40999999993997,
+   "t": 237.19999999992925,
    "segments": 127,
    "expected": 127,
    "stickers": [
@@ -199,15 +199,15 @@
    "missing": [],
    "extra": [],
    "collisions": [],
-   "home_err_mm": 1.7,
-   "wall_s": 2.5,
-   "enc_used": 0
+   "home_err_mm": 8.2,
+   "wall_s": 2.3,
+   "enc_used": 1
   },
   {
    "name": "dry_run_box_2_7",
    "ok": true,
    "state": "DRY_DONE",
-   "t": 225.40999999993997,
+   "t": 223.69999999994153,
    "segments": 127,
    "expected": 127,
    "stickers": [
@@ -230,15 +230,15 @@
    "missing": [],
    "extra": [],
    "collisions": [],
-   "home_err_mm": 1.7,
-   "wall_s": 2.4,
-   "enc_used": 0
+   "home_err_mm": 7.6,
+   "wall_s": 2.2,
+   "enc_used": 1
   },
   {
    "name": "dry_run_box_2_8",
    "ok": true,
    "state": "DRY_DONE",
-   "t": 225.39999999993998,
+   "t": 228.7999999999369,
    "segments": 127,
    "expected": 127,
    "stickers": [
@@ -261,15 +261,15 @@
    "missing": [],
    "extra": [],
    "collisions": [],
-   "home_err_mm": 1.7,
-   "wall_s": 2.4,
-   "enc_used": 0
+   "home_err_mm": 11.3,
+   "wall_s": 2.2,
+   "enc_used": 1
   },
   {
    "name": "dry_run_box_3_5",
    "ok": true,
    "state": "DRY_DONE",
-   "t": 225.1699999999402,
+   "t": 237.6799999999288,
    "segments": 127,
    "expected": 127,
    "stickers": [
@@ -292,15 +292,15 @@
    "missing": [],
    "extra": [],
    "collisions": [],
-   "home_err_mm": 1.8,
-   "wall_s": 2.5,
-   "enc_used": 0
+   "home_err_mm": 11.4,
+   "wall_s": 2.3,
+   "enc_used": 1
   },
   {
    "name": "dry_run_box_3_6",
    "ok": true,
    "state": "DRY_DONE",
-   "t": 225.40999999993997,
+   "t": 229.28999999993644,
    "segments": 127,
    "expected": 127,
    "stickers": [
@@ -323,15 +323,15 @@
    "missing": [],
    "extra": [],
    "collisions": [],
-   "home_err_mm": 1.7,
-   "wall_s": 2.6,
-   "enc_used": 0
+   "home_err_mm": 10.1,
+   "wall_s": 2.2,
+   "enc_used": 1
   },
   {
    "name": "dry_run_box_3_7",
    "ok": true,
    "state": "DRY_DONE",
-   "t": 225.40999999993997,
+   "t": 232.0799999999339,
    "segments": 127,
    "expected": 127,
    "stickers": [
@@ -354,15 +354,15 @@
    "missing": [],
    "extra": [],
    "collisions": [],
-   "home_err_mm": 1.3,
-   "wall_s": 2.6,
-   "enc_used": 0
+   "home_err_mm": 7.5,
+   "wall_s": 2.2,
+   "enc_used": 1
   },
   {
    "name": "dry_run_box_3_8",
    "ok": true,
    "state": "DRY_DONE",
-   "t": 225.40999999993997,
+   "t": 223.35999999994183,
    "segments": 127,
    "expected": 127,
    "stickers": [
@@ -385,15 +385,15 @@
    "missing": [],
    "extra": [],
    "collisions": [],
-   "home_err_mm": 1.4,
-   "wall_s": 2.7,
-   "enc_used": 0
+   "home_err_mm": 8.3,
+   "wall_s": 2.1,
+   "enc_used": 1
   },
   {
    "name": "dry_run_cloneB_7_0",
    "ok": true,
    "state": "DRY_DONE",
-   "t": 225.00999999994033,
+   "t": 236.98999999992944,
    "segments": 127,
    "expected": 127,
    "stickers": [
@@ -416,15 +416,15 @@
    "missing": [],
    "extra": [],
    "collisions": [],
-   "home_err_mm": 1.5,
-   "wall_s": 2.6,
-   "enc_used": 0
+   "home_err_mm": 8.1,
+   "wall_s": 2.3,
+   "enc_used": 1
   },
   {
    "name": "dry_run_cloneB_7_1",
    "ok": true,
    "state": "DRY_DONE",
-   "t": 202.02999999996123,
+   "t": 237.40999999992906,
    "segments": 127,
    "expected": 127,
    "stickers": [
@@ -447,15 +447,15 @@
    "missing": [],
    "extra": [],
    "collisions": [],
-   "home_err_mm": 1.6,
+   "home_err_mm": 8.4,
    "wall_s": 2.3,
-   "enc_used": 0
+   "enc_used": 1
   },
   {
    "name": "dry_run_cloneB_7_2",
    "ok": true,
    "state": "DRY_DONE",
-   "t": 202.00999999996125,
+   "t": 225.2799999999401,
    "segments": 127,
    "expected": 127,
    "stickers": [
@@ -478,9 +478,9 @@
    "missing": [],
    "extra": [],
    "collisions": [],
-   "home_err_mm": 1.4,
-   "wall_s": 2.4,
-   "enc_used": 0
+   "home_err_mm": 8.4,
+   "wall_s": 2.2,
+   "enc_used": 1
   }
  ],
  "main": [
@@ -492,32 +492,32 @@
    ],
    "ok": true,
    "state": "DONE",
-   "t": 99.3,
-   "t_handover": 28.9,
+   "t": 103.1,
+   "t_handover": 30.5,
    "handover_xy": [
-    -0.251,
-    2.099
+    -0.218,
+    2.101
    ],
    "handover_ok": true,
-   "t_pickup": 32.9,
+   "t_pickup": 34.5,
    "gate_after_pickup": true,
-   "t_gate_open": 52.3,
-   "t_pit_filled": 72.3,
+   "t_gate_open": 54.3,
+   "t_pit_filled": 74.3,
    "pit_tries": 3,
    "gate_ok": true,
    "gate_angle": 90.0,
    "gate_contact_states": [
     "PUSH_GATE"
    ],
-   "gate_first_contact": 52.06,
+   "gate_first_contact": 53.75,
    "clone_a_state": "pit",
    "clone_a_node_reported": 41,
    "clone_b_xy": [
-    1.5,
-    0.901
+    1.511,
+    0.899
    ],
    "clone_b_state": "floor",
-   "jedi_err_mm": 1.2,
+   "jedi_err_mm": 10.6,
    "jedi_ok": true,
    "robot_clear": true,
    "collisions": [],
@@ -525,24 +525,24 @@
    "err": 0,
    "grabs": [
     {
-     "t": 19.34,
+     "t": 20.53,
      "what": "grab",
      "obj": "cloneA",
-     "err_mm": 3.7
+     "err_mm": 3.1
     },
     {
-     "t": 91.7,
+     "t": 94.43,
      "what": "grab",
      "obj": "cloneB",
-     "err_mm": 0.9
+     "err_mm": 2.0
     }
    ],
    "final_pose": [
-    1.8,
-    0.9
+    1.805,
+    0.903
    ],
-   "wall_s": 1.2,
-   "enc_used": 0
+   "wall_s": 1.1,
+   "enc_used": 1
   },
   {
    "name": "main_box_1_6",
@@ -552,32 +552,32 @@
    ],
    "ok": true,
    "state": "DONE",
-   "t": 94.0,
-   "t_handover": 23.4,
+   "t": 97.6,
+   "t_handover": 25.9,
    "handover_xy": [
-    -0.25,
+    -0.219,
     2.101
    ],
    "handover_ok": true,
-   "t_pickup": 27.4,
+   "t_pickup": 29.9,
    "gate_after_pickup": true,
-   "t_gate_open": 46.9,
-   "t_pit_filled": 66.9,
+   "t_gate_open": 49.7,
+   "t_pit_filled": 69.7,
    "pit_tries": 3,
    "gate_ok": true,
    "gate_angle": 90.0,
    "gate_contact_states": [
     "PUSH_GATE"
    ],
-   "gate_first_contact": 46.69,
+   "gate_first_contact": 49.17,
    "clone_a_state": "pit",
    "clone_a_node_reported": 49,
    "clone_b_xy": [
-    1.501,
-    0.902
+    1.508,
+    0.9
    ],
    "clone_b_state": "floor",
-   "jedi_err_mm": 2.0,
+   "jedi_err_mm": 7.8,
    "jedi_ok": true,
    "robot_clear": true,
    "collisions": [],
@@ -585,24 +585,24 @@
    "err": 0,
    "grabs": [
     {
-     "t": 17.93,
+     "t": 19.8,
      "what": "grab",
      "obj": "cloneA",
-     "err_mm": 2.3
+     "err_mm": 1.8
     },
     {
-     "t": 86.33,
+     "t": 88.85,
      "what": "grab",
      "obj": "cloneB",
-     "err_mm": 0.9
+     "err_mm": 2.1
     }
    ],
    "final_pose": [
-    1.801,
-    0.899
+    1.802,
+    0.903
    ],
-   "wall_s": 1.2,
-   "enc_used": 0
+   "wall_s": 1.1,
+   "enc_used": 1
   },
   {
    "name": "main_box_1_7",
@@ -612,32 +612,32 @@
    ],
    "ok": true,
    "state": "DONE",
-   "t": 97.3,
-   "t_handover": 30.8,
+   "t": 100.2,
+   "t_handover": 31.5,
    "handover_xy": [
-    -0.251,
-    1.801
+    -0.219,
+    1.8
    ],
    "handover_ok": true,
-   "t_pickup": 34.8,
+   "t_pickup": 35.5,
    "gate_after_pickup": true,
-   "t_gate_open": 49.6,
-   "t_pit_filled": 69.6,
+   "t_gate_open": 50.8,
+   "t_pit_filled": 70.8,
    "pit_tries": 3,
    "gate_ok": true,
    "gate_angle": 90.0,
    "gate_contact_states": [
     "PUSH_GATE"
    ],
-   "gate_first_contact": 49.46,
+   "gate_first_contact": 50.3,
    "clone_a_state": "pit",
    "clone_a_node_reported": 57,
    "clone_b_xy": [
-    1.499,
-    0.902
+    1.509,
+    0.899
    ],
    "clone_b_state": "floor",
-   "jedi_err_mm": 1.6,
+   "jedi_err_mm": 9.5,
    "jedi_ok": true,
    "robot_clear": true,
    "collisions": [],
@@ -645,24 +645,24 @@
    "err": 0,
    "grabs": [
     {
-     "t": 16.32,
+     "t": 16.49,
      "what": "grab",
      "obj": "cloneA",
-     "err_mm": 3.3
+     "err_mm": 3.7
     },
     {
-     "t": 89.61,
+     "t": 91.47,
      "what": "grab",
      "obj": "cloneB",
-     "err_mm": 0.3
+     "err_mm": 2.4
     }
    ],
    "final_pose": [
-    1.8,
-    0.9
+    1.803,
+    0.902
    ],
-   "wall_s": 1.2,
-   "enc_used": 0
+   "wall_s": 1.1,
+   "enc_used": 1
   },
   {
    "name": "main_box_1_8",
@@ -672,32 +672,32 @@
    ],
    "ok": true,
    "state": "DONE",
-   "t": 96.7,
-   "t_handover": 29.1,
+   "t": 101.7,
+   "t_handover": 31.5,
    "handover_xy": [
-    -0.25,
-    2.101
+    -0.22,
+    2.1
    ],
    "handover_ok": true,
-   "t_pickup": 33.1,
+   "t_pickup": 35.5,
    "gate_after_pickup": true,
-   "t_gate_open": 49.5,
-   "t_pit_filled": 69.5,
+   "t_gate_open": 52.3,
+   "t_pit_filled": 72.3,
    "pit_tries": 3,
    "gate_ok": true,
    "gate_angle": 90.0,
    "gate_contact_states": [
     "PUSH_GATE"
    ],
-   "gate_first_contact": 49.3,
+   "gate_first_contact": 51.75,
    "clone_a_state": "pit",
    "clone_a_node_reported": 65,
    "clone_b_xy": [
-    1.5,
-    0.901
+    1.51,
+    0.9
    ],
    "clone_b_state": "floor",
-   "jedi_err_mm": 1.4,
+   "jedi_err_mm": 10.3,
    "jedi_ok": true,
    "robot_clear": true,
    "collisions": [],
@@ -705,24 +705,24 @@
    "err": 0,
    "grabs": [
     {
-     "t": 14.66,
+     "t": 16.46,
      "what": "grab",
      "obj": "cloneA",
-     "err_mm": 3.6
+     "err_mm": 3.3
     },
     {
-     "t": 89.03,
+     "t": 92.99,
      "what": "grab",
      "obj": "cloneB",
-     "err_mm": 0.4
+     "err_mm": 2.0
     }
    ],
    "final_pose": [
-    1.8,
-    0.9
+    1.804,
+    0.902
    ],
    "wall_s": 1.1,
-   "enc_used": 0
+   "enc_used": 1
   },
   {
    "name": "main_box_2_5",
@@ -732,32 +732,32 @@
    ],
    "ok": true,
    "state": "DONE",
-   "t": 96.9,
-   "t_handover": 28.9,
+   "t": 99.7,
+   "t_handover": 29.4,
    "handover_xy": [
-    -0.251,
+    -0.218,
     2.1
    ],
    "handover_ok": true,
-   "t_pickup": 32.9,
+   "t_pickup": 33.4,
    "gate_after_pickup": true,
-   "t_gate_open": 49.3,
-   "t_pit_filled": 69.3,
+   "t_gate_open": 50.2,
+   "t_pit_filled": 70.2,
    "pit_tries": 3,
    "gate_ok": true,
    "gate_angle": 90.0,
    "gate_contact_states": [
     "PUSH_GATE"
    ],
-   "gate_first_contact": 49.1,
+   "gate_first_contact": 49.72,
    "clone_a_state": "pit",
    "clone_a_node_reported": 42,
    "clone_b_xy": [
-    1.499,
-    0.902
+    1.509,
+    0.899
    ],
    "clone_b_state": "floor",
-   "jedi_err_mm": 1.6,
+   "jedi_err_mm": 9.5,
    "jedi_ok": true,
    "robot_clear": true,
    "collisions": [],
@@ -765,24 +765,24 @@
    "err": 0,
    "grabs": [
     {
-     "t": 17.86,
+     "t": 18.02,
      "what": "grab",
      "obj": "cloneA",
-     "err_mm": 3.8
+     "err_mm": 2.7
     },
     {
-     "t": 89.25,
+     "t": 91.02,
      "what": "grab",
      "obj": "cloneB",
-     "err_mm": 0.3
+     "err_mm": 2.1
     }
    ],
    "final_pose": [
-    1.8,
-    0.9
+    1.804,
+    0.902
    ],
    "wall_s": 1.1,
-   "enc_used": 0
+   "enc_used": 1
   },
   {
    "name": "main_box_2_6",
@@ -792,32 +792,32 @@
    ],
    "ok": true,
    "state": "DONE",
-   "t": 90.9,
-   "t_handover": 23.4,
+   "t": 93.5,
+   "t_handover": 24.8,
    "handover_xy": [
-    -0.25,
-    2.1
+    -0.219,
+    2.101
    ],
    "handover_ok": true,
-   "t_pickup": 27.4,
+   "t_pickup": 28.8,
    "gate_after_pickup": true,
-   "t_gate_open": 43.8,
-   "t_pit_filled": 63.8,
+   "t_gate_open": 45.6,
+   "t_pit_filled": 65.7,
    "pit_tries": 3,
    "gate_ok": true,
    "gate_angle": 90.0,
    "gate_contact_states": [
     "PUSH_GATE"
    ],
-   "gate_first_contact": 43.58,
+   "gate_first_contact": 45.12,
    "clone_a_state": "pit",
    "clone_a_node_reported": 50,
    "clone_b_xy": [
-    1.5,
-    0.9
+    1.511,
+    0.899
    ],
    "clone_b_state": "floor",
-   "jedi_err_mm": 0.5,
+   "jedi_err_mm": 10.6,
    "jedi_ok": true,
    "robot_clear": true,
    "collisions": [],
@@ -825,24 +825,24 @@
    "err": 0,
    "grabs": [
     {
-     "t": 16.4,
+     "t": 17.25,
      "what": "grab",
      "obj": "cloneA",
-     "err_mm": 0.7
+     "err_mm": 2.1
     },
     {
-     "t": 83.27,
+     "t": 84.83,
      "what": "grab",
      "obj": "cloneB",
-     "err_mm": 2.5
+     "err_mm": 1.9
     }
    ],
    "final_pose": [
-    1.801,
-    0.901
+    1.805,
+    0.903
    ],
-   "wall_s": 1.1,
-   "enc_used": 0
+   "wall_s": 1.0,
+   "enc_used": 1
   },
   {
    "name": "main_box_2_7",
@@ -852,32 +852,32 @@
    ],
    "ok": true,
    "state": "DONE",
-   "t": 94.2,
-   "t_handover": 26.7,
+   "t": 98.3,
+   "t_handover": 28.6,
    "handover_xy": [
-    -0.251,
-    2.101
+    -0.218,
+    2.1
    ],
    "handover_ok": true,
-   "t_pickup": 30.7,
+   "t_pickup": 32.6,
    "gate_after_pickup": true,
-   "t_gate_open": 47.1,
-   "t_pit_filled": 67.1,
+   "t_gate_open": 49.4,
+   "t_pit_filled": 69.4,
    "pit_tries": 3,
    "gate_ok": true,
    "gate_angle": 90.0,
    "gate_contact_states": [
     "PUSH_GATE"
    ],
-   "gate_first_contact": 46.93,
+   "gate_first_contact": 48.84,
    "clone_a_state": "pit",
    "clone_a_node_reported": 58,
    "clone_b_xy": [
-    1.501,
-    0.902
+    1.51,
+    0.898
    ],
    "clone_b_state": "floor",
-   "jedi_err_mm": 2.0,
+   "jedi_err_mm": 10.1,
    "jedi_ok": true,
    "robot_clear": true,
    "collisions": [],
@@ -885,24 +885,24 @@
    "err": 0,
    "grabs": [
     {
-     "t": 15.3,
+     "t": 16.59,
      "what": "grab",
      "obj": "cloneA",
-     "err_mm": 2.7
+     "err_mm": 3.4
     },
     {
-     "t": 86.57,
+     "t": 89.66,
      "what": "grab",
      "obj": "cloneB",
-     "err_mm": 0.7
+     "err_mm": 2.2
     }
    ],
    "final_pose": [
-    1.801,
-    0.9
+    1.804,
+    0.903
    ],
    "wall_s": 1.1,
-   "enc_used": 0
+   "enc_used": 1
   },
   {
    "name": "main_box_2_8",
@@ -912,32 +912,32 @@
    ],
    "ok": true,
    "state": "DONE",
-   "t": 93.6,
-   "t_handover": 26.1,
+   "t": 98.2,
+   "t_handover": 28.0,
    "handover_xy": [
-    -0.251,
-    2.101
+    -0.218,
+    2.1
    ],
    "handover_ok": true,
-   "t_pickup": 30.1,
+   "t_pickup": 32.0,
    "gate_after_pickup": true,
-   "t_gate_open": 46.5,
-   "t_pit_filled": 66.5,
+   "t_gate_open": 48.7,
+   "t_pit_filled": 68.8,
    "pit_tries": 3,
    "gate_ok": true,
    "gate_angle": 90.0,
    "gate_contact_states": [
     "PUSH_GATE"
    ],
-   "gate_first_contact": 46.31,
+   "gate_first_contact": 48.22,
    "clone_a_state": "pit",
    "clone_a_node_reported": 66,
    "clone_b_xy": [
-    1.5,
+    1.511,
     0.9
    ],
    "clone_b_state": "floor",
-   "jedi_err_mm": 0.6,
+   "jedi_err_mm": 10.7,
    "jedi_ok": true,
    "robot_clear": true,
    "collisions": [],
@@ -945,24 +945,24 @@
    "err": 0,
    "grabs": [
     {
-     "t": 13.16,
+     "t": 14.44,
      "what": "grab",
      "obj": "cloneA",
-     "err_mm": 3.5
+     "err_mm": 3.3
     },
     {
-     "t": 85.97,
+     "t": 89.52,
      "what": "grab",
      "obj": "cloneB",
-     "err_mm": 0.8
+     "err_mm": 2.1
     }
    ],
    "final_pose": [
-    1.8,
-    0.901
+    1.805,
+    0.902
    ],
    "wall_s": 1.1,
-   "enc_used": 0
+   "enc_used": 1
   },
   {
    "name": "main_box_3_5",
@@ -972,32 +972,32 @@
    ],
    "ok": true,
    "state": "DONE",
-   "t": 96.9,
-   "t_handover": 29.4,
+   "t": 100.2,
+   "t_handover": 30.5,
    "handover_xy": [
-    -0.251,
-    2.101
+    -0.218,
+    2.099
    ],
    "handover_ok": true,
-   "t_pickup": 33.4,
+   "t_pickup": 34.5,
    "gate_after_pickup": true,
-   "t_gate_open": 49.8,
-   "t_pit_filled": 69.8,
+   "t_gate_open": 51.3,
+   "t_pit_filled": 71.3,
    "pit_tries": 3,
    "gate_ok": true,
    "gate_angle": 90.0,
    "gate_contact_states": [
     "PUSH_GATE"
    ],
-   "gate_first_contact": 49.56,
+   "gate_first_contact": 50.75,
    "clone_a_state": "pit",
    "clone_a_node_reported": 43,
    "clone_b_xy": [
-    1.5,
-    0.901
+    1.511,
+    0.899
    ],
    "clone_b_state": "floor",
-   "jedi_err_mm": 1.4,
+   "jedi_err_mm": 10.9,
    "jedi_ok": true,
    "robot_clear": true,
    "collisions": [],
@@ -1005,24 +1005,24 @@
    "err": 0,
    "grabs": [
     {
-     "t": 16.87,
+     "t": 17.54,
      "what": "grab",
      "obj": "cloneA",
-     "err_mm": 2.9
+     "err_mm": 2.5
     },
     {
-     "t": 89.27,
+     "t": 91.53,
      "what": "grab",
      "obj": "cloneB",
-     "err_mm": 1.2
+     "err_mm": 2.2
     }
    ],
    "final_pose": [
-    1.801,
-    0.9
+    1.805,
+    0.903
    ],
-   "wall_s": 1.2,
-   "enc_used": 0
+   "wall_s": 1.1,
+   "enc_used": 1
   },
   {
    "name": "main_box_3_6",
@@ -1032,32 +1032,32 @@
    ],
    "ok": true,
    "state": "DONE",
-   "t": 91.0,
-   "t_handover": 23.4,
+   "t": 93.0,
+   "t_handover": 24.3,
    "handover_xy": [
-    -0.25,
-    2.101
+    -0.219,
+    2.1
    ],
    "handover_ok": true,
-   "t_pickup": 27.4,
+   "t_pickup": 28.3,
    "gate_after_pickup": true,
-   "t_gate_open": 43.8,
-   "t_pit_filled": 63.8,
+   "t_gate_open": 45.2,
+   "t_pit_filled": 65.2,
    "pit_tries": 3,
    "gate_ok": true,
    "gate_angle": 90.0,
    "gate_contact_states": [
     "PUSH_GATE"
    ],
-   "gate_first_contact": 43.64,
+   "gate_first_contact": 44.65,
    "clone_a_state": "pit",
    "clone_a_node_reported": 51,
    "clone_b_xy": [
-    1.5,
-    0.902
+    1.509,
+    0.899
    ],
    "clone_b_state": "floor",
-   "jedi_err_mm": 1.9,
+   "jedi_err_mm": 9.2,
    "jedi_ok": true,
    "robot_clear": true,
    "collisions": [],
@@ -1065,24 +1065,24 @@
    "err": 0,
    "grabs": [
     {
-     "t": 14.9,
+     "t": 15.23,
      "what": "grab",
      "obj": "cloneA",
-     "err_mm": 1.5
+     "err_mm": 2.2
     },
     {
-     "t": 83.3,
+     "t": 84.32,
      "what": "grab",
      "obj": "cloneB",
-     "err_mm": 1.0
+     "err_mm": 2.3
     }
    ],
    "final_pose": [
-    1.801,
-    0.9
+    1.803,
+    0.903
    ],
-   "wall_s": 1.1,
-   "enc_used": 0
+   "wall_s": 1.0,
+   "enc_used": 1
   },
   {
    "name": "main_box_3_7",
@@ -1092,32 +1092,32 @@
    ],
    "ok": true,
    "state": "DONE",
-   "t": 93.8,
-   "t_handover": 26.2,
+   "t": 98.3,
+   "t_handover": 28.1,
    "handover_xy": [
-    -0.251,
-    2.101
+    -0.218,
+    2.1
    ],
    "handover_ok": true,
-   "t_pickup": 30.2,
+   "t_pickup": 32.1,
    "gate_after_pickup": true,
-   "t_gate_open": 46.6,
-   "t_pit_filled": 66.6,
+   "t_gate_open": 48.9,
+   "t_pit_filled": 68.9,
    "pit_tries": 3,
    "gate_ok": true,
    "gate_angle": 90.0,
    "gate_contact_states": [
     "PUSH_GATE"
    ],
-   "gate_first_contact": 46.41,
+   "gate_first_contact": 48.4,
    "clone_a_state": "pit",
    "clone_a_node_reported": 59,
    "clone_b_xy": [
-    1.5,
-    0.9
+    1.511,
+    0.899
    ],
    "clone_b_state": "floor",
-   "jedi_err_mm": 0.3,
+   "jedi_err_mm": 10.7,
    "jedi_ok": true,
    "robot_clear": true,
    "collisions": [],
@@ -1125,24 +1125,24 @@
    "err": 0,
    "grabs": [
     {
-     "t": 13.28,
+     "t": 14.58,
      "what": "grab",
      "obj": "cloneA",
-     "err_mm": 2.7
+     "err_mm": 3.4
     },
     {
-     "t": 86.15,
+     "t": 89.67,
      "what": "grab",
      "obj": "cloneB",
-     "err_mm": 2.3
+     "err_mm": 2.1
     }
    ],
    "final_pose": [
-    1.801,
-    0.9
+    1.805,
+    0.903
    ],
-   "wall_s": 1.2,
-   "enc_used": 0
+   "wall_s": 1.1,
+   "enc_used": 1
   },
   {
    "name": "main_box_3_8",
@@ -1152,32 +1152,32 @@
    ],
    "ok": true,
    "state": "DONE",
-   "t": 93.6,
-   "t_handover": 26.1,
+   "t": 97.1,
+   "t_handover": 28.5,
    "handover_xy": [
-    -0.251,
-    2.101
+    -0.218,
+    2.1
    ],
    "handover_ok": true,
-   "t_pickup": 30.1,
+   "t_pickup": 32.5,
    "gate_after_pickup": true,
-   "t_gate_open": 46.5,
-   "t_pit_filled": 66.5,
+   "t_gate_open": 49.3,
+   "t_pit_filled": 69.3,
    "pit_tries": 3,
    "gate_ok": true,
    "gate_angle": 90.0,
    "gate_contact_states": [
     "PUSH_GATE"
    ],
-   "gate_first_contact": 46.34,
+   "gate_first_contact": 48.75,
    "clone_a_state": "pit",
    "clone_a_node_reported": 67,
    "clone_b_xy": [
-    1.5,
-    0.902
+    1.508,
+    0.9
    ],
    "clone_b_state": "floor",
-   "jedi_err_mm": 1.9,
+   "jedi_err_mm": 8.0,
    "jedi_ok": true,
    "robot_clear": true,
    "collisions": [],
@@ -1185,24 +1185,24 @@
    "err": 0,
    "grabs": [
     {
-     "t": 11.68,
+     "t": 13.44,
      "what": "grab",
      "obj": "cloneA",
-     "err_mm": 3.0
+     "err_mm": 3.4
     },
     {
-     "t": 86.0,
+     "t": 88.4,
      "what": "grab",
      "obj": "cloneB",
-     "err_mm": 1.5
+     "err_mm": 2.1
     }
    ],
    "final_pose": [
-    1.801,
-    0.9
+    1.802,
+    0.903
    ],
-   "wall_s": 1.2,
-   "enc_used": 0
+   "wall_s": 1.1,
+   "enc_used": 1
   },
   {
    "name": "main_cloneB_7_0",
@@ -1212,32 +1212,32 @@
    ],
    "ok": true,
    "state": "DONE",
-   "t": 103.2,
-   "t_handover": 23.4,
+   "t": 107.1,
+   "t_handover": 24.8,
    "handover_xy": [
-    -0.25,
-    2.1
+    -0.219,
+    2.101
    ],
    "handover_ok": true,
-   "t_pickup": 27.4,
+   "t_pickup": 28.8,
    "gate_after_pickup": true,
-   "t_gate_open": 43.8,
-   "t_pit_filled": 63.8,
+   "t_gate_open": 45.6,
+   "t_pit_filled": 65.7,
    "pit_tries": 3,
    "gate_ok": true,
    "gate_angle": 90.0,
    "gate_contact_states": [
     "PUSH_GATE"
    ],
-   "gate_first_contact": 43.58,
+   "gate_first_contact": 45.12,
    "clone_a_state": "pit",
    "clone_a_node_reported": 50,
    "clone_b_xy": [
-    1.496,
-    0.899
+    1.516,
+    0.9
    ],
    "clone_b_state": "floor",
-   "jedi_err_mm": 4.0,
+   "jedi_err_mm": 16.5,
    "jedi_ok": true,
    "robot_clear": true,
    "collisions": [],
@@ -1245,24 +1245,24 @@
    "err": 0,
    "grabs": [
     {
-     "t": 16.4,
+     "t": 17.25,
      "what": "grab",
      "obj": "cloneA",
-     "err_mm": 0.7
+     "err_mm": 2.1
     },
     {
-     "t": 89.42,
+     "t": 92.46,
      "what": "grab",
      "obj": "cloneB",
-     "err_mm": 1.8
+     "err_mm": 2.4
     }
    ],
    "final_pose": [
-    1.797,
-    0.899
+    1.811,
+    0.9
    ],
-   "wall_s": 1.3,
-   "enc_used": 0
+   "wall_s": 1.2,
+   "enc_used": 1
   },
   {
    "name": "main_cloneB_7_1",
@@ -1272,32 +1272,32 @@
    ],
    "ok": true,
    "state": "DONE",
-   "t": 100.0,
-   "t_handover": 23.4,
+   "t": 102.4,
+   "t_handover": 24.8,
    "handover_xy": [
-    -0.25,
-    2.1
+    -0.219,
+    2.101
    ],
    "handover_ok": true,
-   "t_pickup": 27.4,
+   "t_pickup": 28.8,
    "gate_after_pickup": true,
-   "t_gate_open": 43.8,
-   "t_pit_filled": 63.8,
+   "t_gate_open": 45.6,
+   "t_pit_filled": 65.7,
    "pit_tries": 3,
    "gate_ok": true,
    "gate_angle": 90.0,
    "gate_contact_states": [
     "PUSH_GATE"
    ],
-   "gate_first_contact": 43.58,
+   "gate_first_contact": 45.12,
    "clone_a_state": "pit",
    "clone_a_node_reported": 50,
    "clone_b_xy": [
-    1.497,
+    1.517,
     0.9
    ],
    "clone_b_state": "floor",
-   "jedi_err_mm": 2.9,
+   "jedi_err_mm": 17.0,
    "jedi_ok": true,
    "robot_clear": true,
    "collisions": [],
@@ -1305,24 +1305,24 @@
    "err": 0,
    "grabs": [
     {
-     "t": 16.4,
+     "t": 17.25,
      "what": "grab",
      "obj": "cloneA",
-     "err_mm": 0.7
+     "err_mm": 2.1
     },
     {
-     "t": 87.8,
+     "t": 89.18,
      "what": "grab",
      "obj": "cloneB",
-     "err_mm": 4.1
+     "err_mm": 4.3
     }
    ],
    "final_pose": [
-    1.798,
-    0.899
+    1.811,
+    0.9
    ],
-   "wall_s": 1.3,
-   "enc_used": 0
+   "wall_s": 1.1,
+   "enc_used": 1
   },
   {
    "name": "main_cloneB_7_2",
@@ -1332,32 +1332,32 @@
    ],
    "ok": true,
    "state": "DONE",
-   "t": 94.4,
-   "t_handover": 23.4,
+   "t": 97.8,
+   "t_handover": 24.8,
    "handover_xy": [
-    -0.25,
-    2.1
+    -0.219,
+    2.101
    ],
    "handover_ok": true,
-   "t_pickup": 27.4,
+   "t_pickup": 28.8,
    "gate_after_pickup": true,
-   "t_gate_open": 43.8,
-   "t_pit_filled": 63.8,
+   "t_gate_open": 45.6,
+   "t_pit_filled": 65.7,
    "pit_tries": 3,
    "gate_ok": true,
    "gate_angle": 90.0,
    "gate_contact_states": [
     "PUSH_GATE"
    ],
-   "gate_first_contact": 43.58,
+   "gate_first_contact": 45.12,
    "clone_a_state": "pit",
    "clone_a_node_reported": 50,
    "clone_b_xy": [
-    1.496,
-    0.9
+    1.516,
+    0.902
    ],
    "clone_b_state": "floor",
-   "jedi_err_mm": 4.2,
+   "jedi_err_mm": 16.5,
    "jedi_ok": true,
    "robot_clear": true,
    "collisions": [],
@@ -1365,348 +1365,24 @@
    "err": 0,
    "grabs": [
     {
-     "t": 16.4,
+     "t": 17.25,
      "what": "grab",
      "obj": "cloneA",
-     "err_mm": 0.7
+     "err_mm": 2.1
     },
     {
-     "t": 86.09,
+     "t": 88.57,
      "what": "grab",
      "obj": "cloneB",
-     "err_mm": 3.0
+     "err_mm": 2.5
     }
    ],
    "final_pose": [
-    1.796,
-    0.899
+    1.81,
+    0.9
    ],
-   "wall_s": 1.2,
-   "enc_used": 0
-  }
- ],
- "variants": [
-  {
-   "tag": "enc",
-   "dry_ok": true,
-   "main": [
-    {
-     "box": [
-      1,
-      6
-     ],
-     "ok": true,
-     "t": 94.0,
-     "collisions": [],
-     "err": 0
-    },
-    {
-     "box": [
-      2,
-      7
-     ],
-     "ok": true,
-     "t": 94.2,
-     "collisions": [],
-     "err": 0
-    },
-    {
-     "box": [
-      3,
-      8
-     ],
-     "ok": true,
-     "t": 93.6,
-     "collisions": [],
-     "err": 0
-    },
-    {
-     "box": [
-      1,
-      8
-     ],
-     "ok": true,
-     "t": 97.1,
-     "collisions": [],
-     "err": 0
-    }
-   ]
-  },
-  {
-   "tag": "mismatch",
-   "dry_ok": true,
-   "main": [
-    {
-     "box": [
-      1,
-      6
-     ],
-     "ok": true,
-     "t": 94.5,
-     "collisions": [],
-     "err": 0
-    },
-    {
-     "box": [
-      2,
-      7
-     ],
-     "ok": true,
-     "t": 94.9,
-     "collisions": [],
-     "err": 0
-    },
-    {
-     "box": [
-      3,
-      8
-     ],
-     "ok": true,
-     "t": 94.8,
-     "collisions": [],
-     "err": 0
-    },
-    {
-     "box": [
-      1,
-      8
-     ],
-     "ok": true,
-     "t": 97.4,
-     "collisions": [],
-     "err": 0
-    }
-   ]
-  },
-  {
-   "tag": "mismatch_enc",
-   "dry_ok": true,
-   "main": [
-    {
-     "box": [
-      1,
-      6
-     ],
-     "ok": true,
-     "t": 94.6,
-     "collisions": [],
-     "err": 0
-    },
-    {
-     "box": [
-      2,
-      7
-     ],
-     "ok": true,
-     "t": 95.2,
-     "collisions": [],
-     "err": 0
-    },
-    {
-     "box": [
-      3,
-      8
-     ],
-     "ok": true,
-     "t": 94.5,
-     "collisions": [],
-     "err": 0
-    },
-    {
-     "box": [
-      1,
-      8
-     ],
-     "ok": true,
-     "t": 97.1,
-     "collisions": [],
-     "err": 0
-    }
-   ]
-  },
-  {
-   "tag": "noise",
-   "dry_ok": true,
-   "main": [
-    {
-     "box": [
-      1,
-      6
-     ],
-     "ok": true,
-     "t": 94.5,
-     "collisions": [],
-     "err": 0
-    },
-    {
-     "box": [
-      2,
-      7
-     ],
-     "ok": true,
-     "t": 94.8,
-     "collisions": [],
-     "err": 0
-    },
-    {
-     "box": [
-      3,
-      8
-     ],
-     "ok": true,
-     "t": 93.9,
-     "collisions": [],
-     "err": 0
-    },
-    {
-     "box": [
-      1,
-      8
-     ],
-     "ok": true,
-     "t": 97.4,
-     "collisions": [],
-     "err": 0
-    }
-   ]
-  },
-  {
-   "tag": "deadband_enc",
-   "dry_ok": true,
-   "main": [
-    {
-     "box": [
-      1,
-      6
-     ],
-     "ok": true,
-     "t": 105.7,
-     "collisions": [],
-     "err": 0
-    },
-    {
-     "box": [
-      2,
-      7
-     ],
-     "ok": true,
-     "t": 106.1,
-     "collisions": [],
-     "err": 0
-    },
-    {
-     "box": [
-      3,
-      8
-     ],
-     "ok": true,
-     "t": 106.0,
-     "collisions": [],
-     "err": 0
-    },
-    {
-     "box": [
-      1,
-      8
-     ],
-     "ok": true,
-     "t": 109.4,
-     "collisions": [],
-     "err": 0
-    }
-   ]
-  },
-  {
-   "tag": "deadband",
-   "dry_ok": true,
-   "main": [
-    {
-     "box": [
-      1,
-      6
-     ],
-     "ok": true,
-     "t": 98.1,
-     "collisions": [],
-     "err": 0
-    },
-    {
-     "box": [
-      2,
-      7
-     ],
-     "ok": true,
-     "t": 97.9,
-     "collisions": [],
-     "err": 0
-    },
-    {
-     "box": [
-      3,
-      8
-     ],
-     "ok": true,
-     "t": 98.2,
-     "collisions": [],
-     "err": 0
-    },
-    {
-     "box": [
-      1,
-      8
-     ],
-     "ok": true,
-     "t": 101.0,
-     "collisions": [],
-     "err": 0
-    }
-   ]
-  },
-  {
-   "tag": "sharp",
-   "dry_ok": true,
-   "main": [
-    {
-     "box": [
-      1,
-      6
-     ],
-     "ok": true,
-     "t": 94.8,
-     "collisions": [],
-     "err": 0
-    },
-    {
-     "box": [
-      2,
-      7
-     ],
-     "ok": true,
-     "t": 95.4,
-     "collisions": [],
-     "err": 0
-    },
-    {
-     "box": [
-      3,
-      8
-     ],
-     "ok": true,
-     "t": 94.0,
-     "collisions": [],
-     "err": 0
-    },
-    {
-     "box": [
-      1,
-      8
-     ],
-     "ok": true,
-     "t": 97.0,
-     "collisions": [],
-     "err": 0
-    }
-   ]
+   "wall_s": 1.1,
+   "enc_used": 1
   }
  ]
 }

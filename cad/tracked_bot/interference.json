@@ -1,0 +1,95 @@
+{
+ "note": "SolidCraft inspect.interference on the assembled TRACKED bot: 'home' = all bodies at the build pose (arm level, gap 58); the arm/gap poses = arm and fingers at their hard stops, moving bodies against every chassis body; usb_access = plug-sized probes (USB-B 18 x 16, barrel 12 x 12) from the Mega's jacks out behind the robot against every body; 'intended' = threads and self-tapping screws in pilot holes; 'residual' = real overlaps (must be empty)",
+ "poses": {
+  "home": {
+   "bodies_checked": 189,
+   "pairs": 52,
+   "unchecked": 0,
+   "intended": 52,
+   "residual": [],
+   "intended_by_reason": {
+    "M2 self-tapping rack pin into the rack's pilot hole": 2,
+    "M2 self-tapping screws (SG90 flange, head cover) into their pilot holes": 4,
+    "horn screw into the servo spline": 2,
+    "screw in its nut / washer / other fastener": 30,
+    "screw threads into the Mega standoff": 8,
+    "screw through a PCB mounting hole (holes not modelled)": 6
+   }
+  },
+  "arm-12_gap41": {
+   "bodies_checked": 112,
+   "pairs": 7,
+   "unchecked": 0,
+   "intended": 7,
+   "residual": [],
+   "intended_by_reason": {
+    "M2 self-tapping rack pin into the rack's pilot hole": 2,
+    "M2 self-tapping screws (SG90 flange, head cover) into their pilot holes": 4,
+    "horn screw into the servo spline": 1
+   }
+  },
+  "arm-12_gap74": {
+   "bodies_checked": 112,
+   "pairs": 7,
+   "unchecked": 0,
+   "intended": 7,
+   "residual": [],
+   "intended_by_reason": {
+    "M2 self-tapping rack pin into the rack's pilot hole": 2,
+    "M2 self-tapping screws (SG90 flange, head cover) into their pilot holes": 4,
+    "horn screw into the servo spline": 1
+   }
+  },
+  "arm+44_gap41": {
+   "bodies_checked": 112,
+   "pairs": 7,
+   "unchecked": 0,
+   "intended": 7,
+   "residual": [],
+   "intended_by_reason": {
+    "M2 self-tapping rack pin into the rack's pilot hole": 2,
+    "M2 self-tapping screws (SG90 flange, head cover) into their pilot holes": 4,
+    "horn screw into the servo spline": 1
+   }
+  },
+  "arm+44_gap74": {
+   "bodies_checked": 112,
+   "pairs": 7,
+   "unchecked": 0,
+   "intended": 7,
+   "residual": [],
+   "intended_by_reason": {
+    "M2 self-tapping rack pin into the rack's pilot hole": 2,
+    "M2 self-tapping screws (SG90 flange, head cover) into their pilot holes": 4,
+    "horn screw into the servo spline": 1
+   }
+  },
+  "grip_gap74": {
+   "bodies_checked": 112,
+   "pairs": 7,
+   "unchecked": 0,
+   "intended": 7,
+   "residual": [],
+   "intended_by_reason": {
+    "M2 self-tapping rack pin into the rack's pilot hole": 2,
+    "M2 self-tapping screws (SG90 flange, head cover) into their pilot holes": 4,
+    "horn screw into the servo spline": 1
+   }
+  },
+  "usb_access": {
+   "bodies_checked": 191,
+   "pairs": 52,
+   "unchecked": 0,
+   "intended": 52,
+   "residual": [],
+   "intended_by_reason": {
+    "M2 self-tapping rack pin into the rack's pilot hole": 2,
+    "M2 self-tapping screws (SG90 flange, head cover) into their pilot holes": 4,
+    "horn screw into the servo spline": 2,
+    "screw in its nut / washer / other fastener": 30,
+    "screw threads into the Mega standoff": 8,
+    "screw through a PCB mounting hole (holes not modelled)": 6
+   }
+  }
+ }
+}

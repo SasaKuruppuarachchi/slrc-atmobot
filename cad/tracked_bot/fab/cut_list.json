@@ -1,0 +1,115 @@
+{
+ "material": "4 mm clear cast acrylic (PMMA)",
+ "sheet_mm": [
+  400.0,
+  232.0
+ ],
+ "total_cut_mm": 5245,
+ "total_area_cm2": 444.5,
+ "plates": [
+  {
+   "part": "side_panel",
+   "qty": 2,
+   "size_mm": [
+    116.0,
+    36.0
+   ],
+   "area_cm2": 31.9,
+   "cut_length_mm": 480,
+   "holes": 3,
+   "note": "track frame: motor window + clamp (rear), idler shoulder bolt (front)",
+   "dxf": "fab/dxf/side_panel.dxf"
+  },
+  {
+   "part": "belly_plate",
+   "qty": 1,
+   "size_mm": [
+    60.0,
+    97.0
+   ],
+   "area_cm2": 55.2,
+   "cut_length_mm": 488,
+   "holes": 2,
+   "note": "battery floor + TB6612; hangs on the side panels (4 screws), drops out for the battery",
+   "dxf": "fab/dxf/belly_plate.dxf"
+  },
+  {
+   "part": "deck",
+   "qty": 1,
+   "size_mm": [
+    120.0,
+    128.0
+   ],
+   "area_cm2": 142.5,
+   "cut_length_mm": 1151,
+   "holes": 18,
+   "note": "covers both tracks; walls, Arduino Mega (between the walls); 2 x LM2596, MPU-6050, HC-05 on the wings",
+   "dxf": "fab/dxf/deck.dxf"
+  },
+  {
+   "part": "wall_l",
+   "qty": 1,
+   "size_mm": [
+    120.0,
+    83.1
+   ],
+   "area_cm2": 61.7,
+   "cut_length_mm": 656,
+   "holes": 4,
+   "note": "tall side panel: mast bridge, roof bridge, gripper pivot + arm hard-stop slot",
+   "dxf": "fab/dxf/wall_l.dxf"
+  },
+  {
+   "part": "wall_r",
+   "qty": 1,
+   "size_mm": [
+    120.0,
+    83.1
+   ],
+   "area_cm2": 59.1,
+   "cut_length_mm": 713,
+   "holes": 6,
+   "note": "tall side panel: mast bridge, roof bridge, gripper pivot + MG90S shoulder servo",
+   "dxf": "fab/dxf/wall_r.dxf"
+  },
+  {
+   "part": "mast_bridge",
+   "qty": 1,
+   "size_mm": [
+    38.0,
+    76.0
+   ],
+   "area_cm2": 24.4,
+   "cut_length_mm": 379,
+   "holes": 2,
+   "note": "front bridge between the wall tops: sonar mast, sonar cable slot",
+   "dxf": "fab/dxf/mast_bridge.dxf"
+  },
+  {
+   "part": "roof_bridge",
+   "qty": 1,
+   "size_mm": [
+    80.0,
+    36.0
+   ],
+   "area_cm2": 22.4,
+   "cut_length_mm": 478,
+   "holes": 6,
+   "note": "roll bar over the Mega USB: power switch, start button, LED, buzzer",
+   "dxf": "fab/dxf/roof_bridge.dxf"
+  },
+  {
+   "part": "sonar_mast",
+   "qty": 1,
+   "size_mm": [
+    52.0,
+    45.0
+   ],
+   "area_cm2": 15.4,
+   "cut_length_mm": 420,
+   "holes": 6,
+   "note": "HC-SR04 mast on the mast bridge, above the gripper's stow sweep",
+   "dxf": "fab/dxf/sonar_mast.dxf"
+  }
+ ]
+}

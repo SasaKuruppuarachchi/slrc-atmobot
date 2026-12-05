@@ -1,0 +1,277 @@
+{
+ "note": "counted by cad/tools/build_auto_bot.py from the CAD fasteners (buy ~20 % spare M3 screws/nuts)",
+ "items": [
+  {
+   "kind": "insert",
+   "size": "M3x4 heat-set (OD 4.2)",
+   "head": "",
+   "qty": 22,
+   "where": [
+    "caster cups (2 ears + 3 caster screws each)",
+    "front bracket",
+    "gripper head lugs",
+    "motor mounts",
+    "skid dome"
+   ]
+  },
+  {
+   "kind": "nut",
+   "size": "M2",
+   "head": "",
+   "qty": 4,
+   "where": [
+    "HC-SR04 to front plate"
+   ]
+  },
+  {
+   "kind": "nut",
+   "size": "M3",
+   "head": "",
+   "qty": 28,
+   "where": [
+    "LM2596 module",
+    "MG996R flange to right shoulder plate",
+    "Sharp to front plate",
+    "arm drive bolt",
+    "front plate to lower deck (T-slot)",
+    "front plate to upper deck (T-slot)",
+    "rear column through-bolt",
+    "shoulder plate to upper deck (T-slot)",
+    "side wall to lower deck (T-slot)",
+    "side wall to upper deck (T-slot)",
+    "wheel grub screw captive nut"
+   ]
+  },
+  {
+   "kind": "nut",
+   "size": "M5 nyloc",
+   "head": "",
+   "qty": 1,
+   "where": [
+    "M5 axle"
+   ]
+  },
+  {
+   "kind": "o_ring",
+   "size": "O-ring 57 x 3.5 NBR70 (AS568-229 equivalent)",
+   "head": "",
+   "qty": 8,
+   "where": [
+    "wheel tyres (4 per wheel)"
+   ]
+  },
+  {
+   "kind": "rod",
+   "size": "dia 4 x 58 mm steel rod (h6 linear shaft or silver steel)",
+   "head": "",
+   "qty": 4,
+   "where": [
+    "gripper guides"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M1.6x4",
+   "head": "pan",
+   "qty": 4,
+   "where": [
+    "N20 gearbox face to motor mount"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M2x16",
+   "head": "pan",
+   "qty": 4,
+   "where": [
+    "HC-SR04 to front plate (5 mm spacer)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M2x20",
+   "head": "pan",
+   "qty": 2,
+   "where": [
+    "rack pin through carriage (self-tap)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M2x8",
+   "head": "pan",
+   "qty": 5,
+   "where": [
+    "MG90S horn screw through the pinion (supplied)",
+    "MG90S to gripper head (self-tap, supplied)",
+    "QTR-8RC to bracket legs (self-tap)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x10",
+   "head": "button",
+   "qty": 5,
+   "where": [
+    "LM2596 module (3 mm spacer, from below)",
+    "skid dome through the bracket (heat-set insert)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x12",
+   "head": "button",
+   "qty": 20,
+   "where": [
+    "MG996R flange to right shoulder plate",
+    "front plate to lower deck (T-slot, from below)",
+    "front plate to upper deck (T-slot)",
+    "servo gear to MG996R metal disc horn (tapped M3)",
+    "shoulder plate to upper deck (T-slot, from below)",
+    "side wall to lower deck (T-slot, from below)",
+    "side wall to upper deck (T-slot)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x16",
+   "head": "button",
+   "qty": 2,
+   "where": [
+    "Sharp to front plate (5 mm spacer)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x45",
+   "head": "socket",
+   "qty": 1,
+   "where": [
+    "arm drive bolt"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x50",
+   "head": "socket",
+   "qty": 3,
+   "where": [
+    "arm drive bolt + hard-stop pin",
+    "rear column through-bolt"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x6",
+   "head": "button",
+   "qty": 14,
+   "where": [
+    "Mega standoff (below the top deck)",
+    "Mega to standoff",
+    "caster to caster cup (from inside the caster base into heat-set inserts)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x6",
+   "head": "set",
+   "qty": 2,
+   "where": [
+    "wheel grub screw on the D flat"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x8",
+   "head": "button",
+   "qty": 15,
+   "where": [
+    "arm plate to gripper head (insert)",
+    "caster cup to lower deck (heat-set insert)",
+    "front bracket to lower deck (heat-set insert)",
+    "motor mount to lower deck (heat-set insert)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M3x8",
+   "head": "pan",
+   "qty": 1,
+   "where": [
+    "MG996R horn screw (supplied)"
+   ]
+  },
+  {
+   "kind": "screw",
+   "size": "M5x75",
+   "head": "hex",
+   "qty": 1,
+   "where": [
+    "shoulder axle M5 x 75 DIN 931 (bearings on the plain shank)"
+   ]
+  },
+  {
+   "kind": "spacer",
+   "size": "M2 nylon spacer 5 mm (OD 4)",
+   "head": "",
+   "qty": 4,
+   "where": [
+    "HC-SR04"
+   ]
+  },
+  {
+   "kind": "spacer",
+   "size": "M3 nylon spacer 3 mm (OD 7)",
+   "head": "",
+   "qty": 4,
+   "where": [
+    "LM2596 modules"
+   ]
+  },
+  {
+   "kind": "spacer",
+   "size": "M3 nylon spacer 5 mm (OD 7)",
+   "head": "",
+   "qty": 2,
+   "where": [
+    "Sharp GP2Y0A41SK0F"
+   ]
+  },
+  {
+   "kind": "standoff",
+   "size": "M3 x 6 mm F-F brass hex standoff",
+   "head": "",
+   "qty": 4,
+   "where": [
+    "Arduino Mega"
+   ]
+  },
+  {
+   "kind": "strap",
+   "size": "hook-and-loop strap 20 mm x 300 mm",
+   "head": "",
+   "qty": 1,
+   "where": [
+    "battery"
+   ]
+  },
+  {
+   "kind": "tape",
+   "size": "double-sided foam tape 20 x 20 mm",
+   "head": "",
+   "qty": 1,
+   "where": [
+    "TB6612FNG breakout"
+   ]
+  },
+  {
+   "kind": "washer",
+   "size": "M5",
+   "head": "",
+   "qty": 2,
+   "where": [
+    "M5 axle"
+   ]
+  }
+ ]
+}

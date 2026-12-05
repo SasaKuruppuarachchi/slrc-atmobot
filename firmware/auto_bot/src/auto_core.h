@@ -102,6 +102,10 @@ typedef struct {
   uint8_t clone_a_sticker;// clone A sticker junction from the dry-run map (j*8+i), 255 = none mapped
   uint8_t clone_b_sticker;// clone B sticker junction (mapped, else the configured fallback)
   uint8_t jedi_node;      // Jedi junction (mapped, else the configured fallback)
+  float v_ref_l, v_ref_r; // wheel speed loop: reference (first-order response of the command), mm/s
+  float v_enc_l, v_enc_r; // wheel speed from the encoders over the loop window, mm/s
+  int16_t pi_l, pi_r;     // PI correction added to the feed-forward PWM
+  uint8_t spd_loop;       // 1 = closed loop (encoders), 0 = feed-forward only
 } AutoDebug;
 void auto_get_debug(AutoDebug *dbg);
 const char *auto_prim_name(uint8_t prim);

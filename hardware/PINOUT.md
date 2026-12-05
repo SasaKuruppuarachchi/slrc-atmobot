@@ -7,26 +7,27 @@ fails if a `PIN_*` constant in `firmware/*/*.ino` disagrees. Re-run it after cha
 
 | Mega pin | Sketch constant | Connected to | Wire colour | Function |
 |---|---|---|---|---|
-| D2 | `PIN_ENC_LA` | Left motor + encoder: A | yellow | enc L A (INT) |
-| D3 | `PIN_ENC_RA` | Right motor + encoder: A | yellow | enc R A (INT) |
-| D9 | `PIN_ENA` | L298N module: ENA | yellow | PWM left (Timer2) |
-| D10 | `PIN_ENB` | L298N module: ENB | yellow | PWM right (Timer2) |
+| D2 | `PIN_ENC_LA` | Left motor + encoder: C1 (A) | yellow | enc L A (INT) |
+| D3 | `PIN_ENC_RA` | Right motor + encoder: C1 (A) | yellow | enc R A (INT) |
+| D9 | `PIN_ENA` | TB6612FNG breakout: PWMA | yellow | PWM left (Timer2) |
+| D10 | `PIN_ENB` | TB6612FNG breakout: PWMB | yellow | PWM right (Timer2) |
 | D11 | `PIN_ARM` | Arm servo MG996R: SIG | orange | servo PWM |
 | D12 | `PIN_GRIP` | Gripper servo MG90S: SIG | orange | servo PWM |
 | D14 | `-` | HC-05 Bluetooth: RXD (1k/2k) | yellow | TX3 -> RXD 3.3 V |
 | D15 | `-` | HC-05 Bluetooth: TXD | green | RX3 <- TXD |
 | D19 | `PIN_US_ECHO` | HC-SR04: ECHO | green | echo (INT) |
 | D23 | `PIN_US_TRIG` | HC-SR04: TRIG | cyan | trigger |
-| D24 | `PIN_ENC_LB` | Left motor + encoder: B | white | enc L B |
-| D25 | `PIN_ENC_RB` | Right motor + encoder: B | white | enc R B |
+| D24 | `PIN_ENC_LB` | Left motor + encoder: C2 (B) | white | enc L B |
+| D25 | `PIN_ENC_RB` | Right motor + encoder: C2 (B) | white | enc R B |
 | D26 | `PIN_BUTTON` | Start button: 1 | blue | pull-up, low = pressed |
 | D27 | `PIN_MODE` | Mode switch: COM | blue | pull-up, low = dry run |
 | D28 | `PIN_LED_EXT` | Status LED (shield): A (330R) | green | status |
 | D29 | `PIN_BUZZER` | Buzzer (shield): IN | cyan | HIGH = beep |
-| D30 | `PIN_IN1` | L298N module: IN1 | green |  |
-| D31 | `PIN_IN2` | L298N module: IN2 | blue |  |
-| D32 | `PIN_IN3` | L298N module: IN3 | green |  |
-| D33 | `PIN_IN4` | L298N module: IN4 | blue |  |
+| D30 | `PIN_IN1` | TB6612FNG breakout: AIN1 | green |  |
+| D31 | `PIN_IN2` | TB6612FNG breakout: AIN2 | blue |  |
+| D32 | `PIN_IN3` | TB6612FNG breakout: BIN1 | green |  |
+| D33 | `PIN_IN4` | TB6612FNG breakout: BIN2 | blue |  |
+| D34 | `PIN_STBY` | TB6612FNG breakout: STBY | pink | HIGH = run |
 | D47 | `PIN_QTR_LEDON` | QTR-8RC array: LEDON | pink | emitters on |
 | A0 | `PIN_VBAT` | VBAT divider: MID | brown | VBAT / 3 |
 | A1 | `PIN_SHARP` | Sharp GP2Y0A41SK0F: VO | grey | IR range 0.4-3 V |
@@ -46,7 +47,7 @@ Power pins:
 
 * **LM2596 #1 5.0V** (logic buck): IN+ -> VBAT, IN- -> GND, OUT+ -> +5V, OUT- -> GND
 * **LM2596 #2 6.0V** (servo buck): IN+ -> VBAT, IN- -> GND, OUT+ -> +6V, OUT- -> GND
-* **L298N** (+12V, GND): +12V -> VBAT, GND -> GND
+* **TB6612FNG** (VM, VCC, GND): VM -> VBAT, VCC -> +5V, GND -> GND
 * **Mega 2560** (5V pin (no VIN)): 5V -> +5V, GND -> GND
 * **Arm MG996R** (red/brown): V+ -> +6V, GND -> GND
 * **Grip MG90S** (red/brown): V+ -> +6V, GND -> GND
@@ -64,13 +65,13 @@ Rails: **VBAT** = switched + fused battery (16 AWG silicone, red); **+5V** = 5 V
 
 Notes:
 
-1. Custom 'HyperMECH [Auto]' shield on the Mega: headers QTR, Sharp, servos (arm + gripper), motors L/R, Bluetooth, plus buzzer, reset button and LED. One common ground: battery -, both LM2596 IN-/OUT-, L298N GND, Mega GND, servos.
+1. Custom 'HyperMECH [Auto]' shield on the Mega: headers QTR, Sharp, servos (arm + gripper), motors L/R, Bluetooth, plus buzzer, reset button and LED. One common ground: battery -, both LM2596 IN-/OUT-, TB6612 GND, Mega GND, servos.
 2. LM2596 #1 (set to 5.0 V) feeds the Mega 5V pin (regulator bypassed), sensors, encoders and HC-05. Never also feed VIN/barrel jack; for USB logging with the battery on, use a USB cable with its 5V wire cut (no back-feed into the PC).
 3. LM2596 #2 (set to 6.0 V BEFORE plugging the servos) feeds only MG996R + MG90S; 1000 uF at the servo header.
-4. L298N: +12V = VBAT (3S, 12.6 V max), 5V-EN jumper ON (on-board 78M05 logic), +5V terminal NOT connected, ENA/ENB jumpers removed (driven by D9/D10 = Timer2; the Servo library owns Timer5 -> no PWM on 44/45/46). ~2 V drop.
+4. TB6612FNG: VM = VBAT (3S, 12.6 V full: inside the 13.5 V rating, never use 4S), VCC = +5V logic, 10-47 uF at VM. PWMA/PWMB on D9/D10 = Timer2 (the Servo library owns Timer5 -> no PWM on 44/45/46). STBY D34 HIGH = run. Brake = AIN1 = AIN2 = HIGH. MOSFET bridge: ~0.5 V drop instead of the L298N's ~2 V. Firmware: DRIVER_TB6612.
 5. QTR sensor 1 is on the robot's RIGHT (-Y) so A8 = line[0]; the 8 outputs use one port (PORTK) for RC timing.
 6. HC-SR04 ECHO on an external-interrupt pin (D19, INT4): non-blocking ranging every 30 ms. Sharp GP2Y0A41SK0F on A1: 10 uF across VCC/GND at the sensor (current spikes); the HAL uses it below 250 mm, the HC-SR04 beyond.
-7. GB37Y3530 hall encoders (6-wire: M+, M-, GND, VCC 3.3-5 V, A, B): A on INT pins D2/D3, B on D24/D25.
+7. N20 magnetic encoders (Olimex MG-12V-1:100-DE, 6-pin M1, GND, C1, C2, VCC, M2 on the silkscreen - its datasheet table swaps GND/VCC: follow the board): A on INT pins D2/D3, B on D24/D25;   both edges of A are counted. Swap C1/C2 (or flip ENC_L_SIGN / ENC_R_SIGN) if the bench 'k' check reports WRONG SIGN.
 8. Active buzzer only (tone() would take Timer2 = the motor PWM). HC-05 on Serial3: TX3 -> 1k -> RXD, RXD -> 2k -> GND.
 9. Hold the start button while switching on to calibrate the line sensors on the start square (stored in EEPROM).
 
@@ -82,7 +83,7 @@ Notes:
 | D5 | `PIN_RL_EN` | L298N #1 (left): ENB | yellow | PWM rear-left |
 | D6 | `PIN_FR_EN` | L298N #2 (right): ENA | yellow | PWM front-right |
 | D7 | `PIN_RR_EN` | L298N #2 (right): ENB | yellow | PWM rear-right |
-| D8 | `PIN_FLY` | IRF540N low-side switch: GATE (220R) | white | flywheel PWM |
+| D8 | `PIN_FLY` | Logic-level MOSFET switch: GATE (220R) | white | flywheel PWM |
 | D9 | `PIN_LIFT` | Lift servo MG996R: SIG | orange | servo PWM |
 | D10 | `PIN_CLAW` | Claw servo MG996R: SIG | orange | servo PWM |
 | D11 | `PIN_FEED` | Feeder servo SG90: SIG | orange | servo PWM |
@@ -122,7 +123,7 @@ Notes:
 2. L298N 5V-EN jumpers stay ON (on-board 78M05 powers its logic from +12V); their +5V terminals are NOT connected.
 3. Remove the ENA/ENB jumpers: each enable is driven by its own Mega PWM pin, both motors of a side get the same command.
 4. HC-05 RXD is 3.3 V logic: TX1 -> 1k -> RXD, RXD -> 2k -> GND. TXD -> RX1 directly.
-5. Flywheels: both 130 motors in parallel between VBAT and the IRF540N drain, SR560 Schottky across them (cathode to VBAT). IRF540N is not logic-level (works at 5 V gate with higher Rds_on); IRLZ44N is a drop-in upgrade. 10k gate-source pull-down.
+5. Flywheels: both 130 motors in parallel between VBAT and the MOSFET drain, SR560 Schottky across them (cathode to VBAT): the D4184 module has no flyback diode. Logic-level FET (D4184 / IRLZ44N; IRF540N only half-on at 5 V), 10k G-S pull-down. 3-6 V 130 motors on 11.1 V: the HAL scales the flywheel command to FLY_PWM_MAX = 130 (~6 V average).
 6. The buck feeds the Mega through its 5V pin (regulator bypassed); 1000 uF on the servo rail for the two MG996R.
 
 ## Servo / actuator calibration constants (in the sketches)

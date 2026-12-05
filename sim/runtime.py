@@ -3,8 +3,10 @@
 * Sensor models: QTR-8RC (floor map from arena_spec + dynamic pit/box state),
   HC-SR04 (PhysX raycasts, 3-ray cone).
 * Actuator models: PWM -> wheel speed with first-order lag, hobby-servo slew.
-* Gripper: parallel-bar head kept level; grasp = fixed joint created when the
-  fingers close on an object that is centred between the pads.
+* Gripper: the head is rigid on the arm as in the CAD (the 'wrist' joint is held at 0; LEVEL_HEAD = True restores
+  the old level-kept parallel-bar head); grasp = fixed joint created when the fingers close on an object that is
+  centred between the pads; the joint keeps the object's pose relative to the head at that moment, so a held block
+  tilts with later arm moves (the manual-bot pilot lowers to the pick angle again before releasing over the pit).
 """
 from __future__ import annotations
 
@@ -14,6 +16,9 @@ import numpy as np
 
 import arena_spec as A
 import scene as S
+
+# buildable rebuild: both grippers are rigid on their arms (no parallel linkage), so the head tilts with the arm
+LEVEL_HEAD = False
 
 
 def _yaw(q):
@@ -118,8 +123,26 @@ class Servo:
         return self.value
 
 
+def _qconj(q):
+    return np.array([q[0], -q[1], -q[2], -q[3]])
+
+
+def _qmul(a, b):
+    w0, x0, y0, z0 = a
+    w1, x1, y1, z1 = b
+    return np.array([w0 * w1 - x0 * x1 - y0 * y1 - z0 * z1, w0 * x1 + x0 * w1 + y0 * z1 - z0 * y1,
+                     w0 * y1 - x0 * z1 + y0 * w1 + z0 * x1, w0 * z1 + x0 * y1 - y0 * x1 + z0 * w1])
+
+
+def _qrot(q, v):
+    """rotate vector v by unit quaternion q (w, x, y, z)"""
+    return _qmul(_qmul(q, np.array([0.0, *v])), _qconj(q))[1:]
+
+
 class Grasp:
-    """Level-head gripper with fixed-joint grasping."""
+    """Fixed-joint grasping. The joint keeps the object's pose relative to the head at the moment the fingers close,
+    so with a head that is rigid on its arm a block picked up flat tilts by the arm's later angle change (as on the
+    real robot); snapping it square to the head instead made the block jump to the head's pitch."""
 
     def __init__(self, stage, root, head="head", close_mm=125, tol=0.035):
         self.stage, self.root, self.head = stage, root, head
@@ -132,7 +155,7 @@ class Grasp:
         from pxr import Gf, UsdPhysics
         import usdkit as K
         if self.held is None and gap_mm < self.close_mm:
-            hp, _ = head_pose
+            hp, hq = head_pose
             for name, (prim, path, hh) in objects.items():
                 p, q = prim.get_world_poses()
                 p = p.numpy()[0]
@@ -140,10 +163,14 @@ class Grasp:
                     dz = float(p[2] - hp[2])
                     # snap: object centred between the pads and squared to the robot (what a squeezing gripper does)
                     yaw = robot_yaw
-                    prim.set_world_poses(positions=np.array([[hp[0], hp[1], hp[2] + dz]]),
-                                         orientations=np.array([[math.cos(yaw / 2), 0, 0, math.sin(yaw / 2)]]))
+                    q_obj = np.array([math.cos(yaw / 2), 0.0, 0.0, math.sin(yaw / 2)])
+                    p_obj = np.array([hp[0], hp[1], hp[2] + dz])
+                    prim.set_world_poses(positions=p_obj[None, :], orientations=q_obj[None, :])
+                    hq_c = _qconj(np.asarray(hq, dtype=float))          # object pose in the head frame
+                    local = _qrot(hq_c, p_obj - np.asarray(hp, dtype=float))
+                    rot = _qmul(hq_c, q_obj)
                     K.fixed_joint(self.stage, self.joint_path, self.root + f"/{self.head}", path,
-                                  local0=(0, 0, dz))
+                                  local0=tuple(local), rot0=tuple(rot))
                     self.held = name
                     return f"grasp {name}"
         elif self.held is not None and gap_mm >= self.close_mm:
@@ -159,9 +186,10 @@ class Grasp:
 
 class AutoBotRT:
     P = S.AUTO
-    PWM_SPEED = 1.15     # m/s at PWM 255 (GB37Y3530 12 V 366 rpm on 66 mm wheels, 3S LiPo)
-    DEADBAND = 12        # PWM counts that do not move the wheel (same model as firmware cfg::PWM_MIN)
-    LAG = 0.03
+    # DC gearmotors (Olimex N20 MG-12V-1:100-DE, TB6612FNG, 3S LiPo): scene.AUTO f_stall / f_c / b_emf.
+    # Real motors are never matched: the right one is 5 % weaker by default (--motor-scale); the firmware's
+    # per-wheel speed PI on the encoders takes that out.
+    MOTOR_SCALE = (1.0, 0.95)
 
     def __init__(self, stage, world, root="/World/AutoBot"):
         from isaacsim.core.experimental.prims import Articulation, RigidPrim
@@ -171,6 +199,7 @@ class AutoBotRT:
         self.i_wheels = self.art.get_dof_indices(["wheel_l", "wheel_r"]).numpy()
         self.i_arm = self.art.get_dof_indices(["shoulder", "wrist"]).numpy()
         self.v = [0.0, 0.0]
+        self.motor_scale = self.MOTOR_SCALE
         self.arm = Servo(90, 150.0)     # deg/s
         self.grip = Servo(140, 250.0)   # mm/s
         self.grasp = Grasp(stage, root)
@@ -218,16 +247,20 @@ class AutoBotRT:
 
     # ------------------------------------------------------------ actuators
     def actuate(self, pwm_l, pwm_r, arm_deg, grip_mm, dt):
-        a = 1.0 - math.exp(-dt / self.LAG)
+        # PhysX velocity drive (stiffness 0, damping D = b r^2, limit = stall torque): tau = D (w_t - w). With the
+        # no-load target w_t = (F_stall*duty - F_c) / (b r) that is the motor torque r (F_stall*duty - F_c) - b r^2 w,
+        # integrated implicitly by the solver; the load (gate latch, block, caster, wheel slip) sets the speed.
+        # PWM 0 = L298N fast brake: target 0, back-EMF damping only.
+        P = self.P
         for k, pwm in enumerate((pwm_l, pwm_r)):
-            m = min(255.0, abs(float(pwm)))
-            vc = 0.0 if m <= self.DEADBAND else math.copysign((m - self.DEADBAND) / (255.0 - self.DEADBAND) * self.PWM_SPEED, pwm)
-            self.v[k] += (vc - self.v[k]) * a
-        w = np.array([[self.v[0] / self.P["wheel_r"], self.v[1] / self.P["wheel_r"]]])
+            drive = P["f_stall"] * max(-1.0, min(1.0, float(pwm) / 255.0)) * self.motor_scale[k]
+            f = max(0.0, abs(drive) - P["f_c"])
+            self.v[k] = math.copysign(f / P["b_emf"], drive) if f > 0 else 0.0   # no-load surface speed (m/s)
+        w = np.array([[self.v[0] / P["wheel_r"], self.v[1] / P["wheel_r"]]])
         self.art.set_dof_velocity_targets(w, dof_indices=self.i_wheels)
         phi = self.arm.step(arm_deg, dt)
         q_sh = math.radians(-phi)
-        self.art.set_dof_position_targets(np.array([[q_sh, -q_sh]]), dof_indices=self.i_arm)
+        self.art.set_dof_position_targets(np.array([[q_sh, -q_sh if LEVEL_HEAD else 0.0]]), dof_indices=self.i_arm)
         gap = self.grip.step(grip_mm, dt)
         self._fingers(gap)
         # encoders from measured joint velocity (360 ticks/rev)
@@ -293,7 +326,7 @@ class ManualBotRT:
         self.art.set_dof_velocity_targets(np.array([[wl, wr, wl, wr]]), dof_indices=self.i_wheels)
         psi = self.lift.step(lift_deg, dt)
         q = math.radians(-psi)
-        self.art.set_dof_position_targets(np.array([[q, -q]]), dof_indices=self.i_arm)
+        self.art.set_dof_position_targets(np.array([[q, -q if LEVEL_HEAD else 0.0]]), dof_indices=self.i_arm)
         gap = self.claw.step(claw_mm, dt)
         import usdkit as K
         g = max(gap, 118.0 if self.grasp.held else 0.0) / 2000.0

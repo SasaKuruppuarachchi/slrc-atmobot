@@ -3,19 +3,23 @@
 // All behaviour lives in src/auto_core.cpp (hardware independent, shared with the simulators).
 // This file only reads sensors, drives actuators and stores the map in EEPROM, at a fixed 100 Hz.
 //
-// Hardware as photographed in 2016 (docs/img/build_2016): GB37Y3530 37 mm 12 V 366 rpm gearmotors with hall
-// encoders, red L298N module, 3S LiPo + two LM2596 bucks (5 V logic, 6 V servos), HC-SR04 with a Sharp
-// GP2Y0A41SK0F IR ranger below it, 8-sensor QTR array, custom "HyperMECH [Auto]" shield (buzzer, LED, reset).
+// Buildable redesign (cad/auto_bot, hardware/BOM.md): two N20 12 V metal gearmotors with magnetic quadrature
+// encoders on PETG clamps, TB6612FNG dual driver (the 2016 build's L298N still works: DRIVER_TB6612 = false),
+// 3S LiPo + two bucks (5 V logic, 6 V servos), HC-SR04 with a Sharp GP2Y0A41SK0F IR ranger below it, QTR-8RC array,
+// MG996R shoulder through a 24:36 PETG gear pair, MG90S gripper on a rack-and-pinion (src/joints_auto.h).
 //
 // Pin map (keep in sync with hardware/PINOUT.md and hardware/gen_wiring.py):
-//   L298N      ENA D9  IN1 D30 IN2 D31 (left motor, OUT1/OUT2)    ENA/ENB jumpers removed
-//              ENB D10 IN3 D32 IN4 D33 (right motor, OUT3/OUT4)   D9/D10 = Timer2 PWM (Servo uses Timer5:
+//   TB6612FNG  PWMA D9  AIN1 D30 AIN2 D31 (left motor, AO1/AO2)   STBY D34 (low = all outputs off)
+//              PWMB D10 BIN1 D32 BIN2 D33 (right motor, BO1/BO2)  D9/D10 = Timer2 PWM (Servo uses Timer5:
 //              44/45/46 have no PWM; tone() would steal Timer2 -> the buzzer is an ACTIVE one, on/off only)
+//              (L298N: ENA/ENB on D9/D10, IN1..IN4 on D30..D33, STBY unused)
 //   QTR-8RC    sensor 1..8 -> A8..A15 (PORTK, sensor 1 = robot's right = line[0]), LEDON D47
 //   HC-SR04    TRIG D23, ECHO D19 (external interrupt, non-blocking)
 //   Sharp      GP2Y0A41SK0F (4..30 cm) analog out -> A1; fused with the HC-SR04 into in.us_mm (rangeFused)
-//   Encoders   left A D2 / B D24, right A D3 / B D25 (hall, 11 PPR; set ENC_TICKS_PER_WHEEL_REV = 0 to use the PWM model)
-//   Servos     arm (MG996R) D11, gripper (MG90S) D12, powered from the 6 V LM2596 rail
+//   Encoders   left A D2 / B D24, right A D3 / B D25 (N20 magnetic encoder, both edges of A counted = 2 x PPR per
+//              motor rev; set ENC_TICKS_PER_WHEEL_REV = 0 to use the PWM model)
+//   Servos     arm (MG996R) D11, gripper (MG90S) D12, powered from the 6 V rail; joint values -> pulses in
+//              src/joints_auto.h, per-robot trims in EEPROM (bench commands below)
 //   UI         start button D26 -> GND, mode switch D27 -> GND (closed = DRY RUN), LED D13 + D28, buzzer D29
 //   Bluetooth  HC-05 on the shield header: Serial3 (TX3 D14 -> RXD via 1k/2k, RX3 D15 <- TXD), 9600 baud,
 //              mirrors the USB log and accepts the same one-letter commands
@@ -24,10 +28,13 @@
 #include <EEPROM.h>
 #include <avr/io.h>
 #include "src/auto_core.h"
+#include "src/auto_config.h"   // cfg:: presets (ARM_STOW, GRIP_CLOSED, WHEEL_D) shared with the core
+#include "src/joints_auto.h"
 
 // ------------------------------------------------------------------------------------------ pins
-const uint8_t PIN_ENA = 9, PIN_IN1 = 30, PIN_IN2 = 31;     // L298N channel A: left motor
-const uint8_t PIN_ENB = 10, PIN_IN3 = 32, PIN_IN4 = 33;    // L298N channel B: right motor
+const uint8_t PIN_ENA = 9, PIN_IN1 = 30, PIN_IN2 = 31;     // driver channel A (PWMA/ENA): left motor
+const uint8_t PIN_ENB = 10, PIN_IN3 = 32, PIN_IN4 = 33;    // driver channel B (PWMB/ENB): right motor
+const uint8_t PIN_STBY = 34;                               // TB6612FNG standby (HIGH = enabled)
 const uint8_t PIN_QTR_LEDON = 47;          // QTR sensors 1..8 are A8..A15 = PORTK bits 0..7
 const uint8_t PIN_US_TRIG = 23, PIN_US_ECHO = 19;
 const uint8_t PIN_SHARP = A1;              // Sharp GP2Y0A41SK0F analog output
@@ -39,24 +46,25 @@ const uint8_t PIN_LED = 13, PIN_LED_EXT = 28;
 const uint8_t PIN_VBAT = A0;
 
 // ------------------------------------------------------------------------------------- settings
+const bool DRIVER_TB6612 = true;           // false: L298N module (2016 build) - only the brake/standby logic differs
 const bool MOTOR_L_INVERT = false, MOTOR_R_INVERT = true;   // right motor is mirrored on the chassis
 const int8_t ENC_L_SIGN = 1, ENC_R_SIGN = -1;
-// Encoder counts per WHEEL revolution as counted by the ISRs below (RISING edges of channel A only).
+// Encoder counts per WHEEL revolution as counted by the ISRs below (BOTH edges of channel A, direction from B).
 // The core works in 360 ticks/rev; the HAL rescales from the running total (no drift).
-// GB37Y3530 (DC12V 366 rpm): hall encoder with 11 pulses per MOTOR rev per channel, gearbox ~30:1 (a ~11000 rpm
-// 3530 motor / 30 = 366 rpm) -> 11 x 30 = 330 rising A edges per wheel rev. PLACEHOLDER: the ratio is inferred
-// from the rpm, not read off the label (30:1 and 34:1 boxes exist). MEASURE IT: mark a wheel, push the robot exactly
-// 10 wheel turns, read the 'r' command's raw counts and divide by 10. Set to 0 to disable the encoders (the core
-// then dead-reckons with its PWM -> speed model, which needs a well calibrated cfg::PWM_MIN / VMAX).
-const int32_t ENC_TICKS_PER_WHEEL_REV = 330;
+// N20 magnetic encoder: ENC_PPR pulses per MOTOR rev per channel, times the gearbox ratio, times 2 edges.
+// Check them on the robot with the bench command 'k' (drives each wheel briefly, prints counts and signs) and by
+// pushing the robot exactly 10 wheel turns: 'r' raw counts / 10 must equal ENC_TICKS_PER_WHEEL_REV. The core's
+// per-wheel speed PI runs on these ticks (a wrong count scales every speed and distance; a wheel that counts
+// backwards makes the loop run away - ENC_L_SIGN / ENC_R_SIGN). Set to 0 to disable the encoders (feed-forward only).
+const int32_t ENC_PPR = 7;                 // Olimex MG-12V-1:100-DE datasheet: 7 pulses / motor rev / channel
+const int32_t GEAR_RATIO = 100;            // 1:100 (hardware/SOURCING.md; Pololu #5216 fallback: ENC_PPR = 3)
+const int32_t ENC_TICKS_PER_WHEEL_REV = 2 * ENC_PPR * GEAR_RATIO;
+const int16_t CAL_PWM = 45;                // line-sensor calibration swing (slow rocking over the start stub)
 const uint16_t QTR_TIMEOUT_US = 2500;
 const uint32_t LOOP_MS = 10;               // 100 Hz
 const uint32_t US_PERIOD_MS = 30;          // HC-SR04 ping period (>= 25 ms echo timeout)
 const uint32_t US_TIMEOUT_US = 25000;
 const float US_MM_PER_US = 0.1715f;        // 343 m/s, round trip
-// servo calibration: arm phi (deg) -> servo deg, gripper gap (mm) -> servo deg
-const int ARM_SERVO_AT_0 = 45, ARM_SERVO_SIGN = 1;           // phi -8 -> 37, 90 -> 135
-const float GRIP_SERVO_AT_140 = 30.0f, GRIP_SERVO_PER_MM = 1.5f;  // 140 mm -> 30, 110 mm -> 75
 const float VBAT_SCALE = 5.0f / 1023.0f * 3.0f;               // 20k/10k divider: 12.6 V -> 4.2 V
 const float VBAT_LOW = 10.5f;              // 3.5 V/cell under load: warning beeps while idle
 // Sharp GP2Y0A41SK0F: power-law fit of the datasheet curve, d[cm] = 12.08 * V^-1.058 (valid 4..30 cm). Below 4 cm
@@ -70,10 +78,19 @@ const float SHARP_FACE_OFFSET_MM = 0.0f;   // Sharp lens plane BEHIND the HC-SR0
 // ------------------------------------------------------------------------------- EEPROM layout
 //   0..3 magic "SLRC", 4 version, 5 NX, 6 NY, 7..86 map (80 B), 87 checksum
 //   128..129 magic 0xCA 0x1B, 130.. QTR min[8] / max[8] (uint16)
-const int EE_MAP = 0, EE_CAL = 128;
+//   200..201 magic 0x10 0x1A, 202.. joint trims arm / gripper (int16 us)
+const int EE_MAP = 0, EE_CAL = 128, EE_JOINT = 200;
 const uint8_t EE_VERSION = 1;
 
 Servo armServo, gripServo;
+ServoJoint armJ, gripJ;      // joint -> pulse (src/servo_joint.h), trims from EEPROM
+bool bench = false;          // bench override: joints follow the 'a' / 'g' commands instead of the core (IDLE only)
+float benchArm = 90.0f, benchGrip = 117.0f;
+bool streamEnc = false;      // 'v': 10 Hz encoder stream
+uint32_t streamMs = 0;
+int32_t streamL = 0, streamR = 0;
+char cmdBuf[24];
+uint8_t cmdLen = 0;
 AutoInputs in;
 AutoOutputs out;
 uint16_t qtrMin[8], qtrMax[8];
@@ -84,6 +101,8 @@ class DualLog : public Print {
 } LOG;
 
 volatile int32_t encL = 0, encR = 0;
+volatile uint8_t *encLA_in, *encLB_in, *encRA_in, *encRB_in;   // input port registers (set in setup)
+uint8_t encLA_m, encLB_m, encRA_m, encRB_m;
 volatile uint32_t usRise = 0, usWidth = 0;
 volatile bool usReady = false;
 uint32_t usTrigMs = 0;
@@ -104,8 +123,16 @@ bool btnStable = false, btnRaw = false;
 uint32_t btnChangeMs = 0;
 
 // ------------------------------------------------------------------------------------ interrupts
-void isrEncL() { encL += (digitalRead(PIN_ENC_LB) ? -1 : 1) * ENC_L_SIGN; }
-void isrEncR() { encR += (digitalRead(PIN_ENC_RB) ? -1 : 1) * ENC_R_SIGN; }
+// Both edges of A: forward (A leads B) gives A != B after every A edge. Direct port reads keep each ISR ~2 us:
+// an N20 at full speed gives ~7 kHz of A edges per motor.
+void isrEncL() {
+  bool a = *encLA_in & encLA_m, b = *encLB_in & encLB_m;
+  encL += (a != b) ? ENC_L_SIGN : -ENC_L_SIGN;
+}
+void isrEncR() {
+  bool a = *encRA_in & encRA_m, b = *encRB_in & encRB_m;
+  encR += (a != b) ? ENC_R_SIGN : -ENC_R_SIGN;
+}
 void isrEcho() {
   if (digitalRead(PIN_US_ECHO)) usRise = micros();
   else { usWidth = micros() - usRise; usReady = true; }
@@ -159,7 +186,7 @@ void calibrate() {
   uint32_t t0 = millis();
   while (millis() - t0 < 3000) {
     uint32_t ph = (millis() - t0) / 375;               // 8 swings of ~25 deg (adjust the PWM on the robot)
-    int16_t p = (ph % 2 == 0) ? 30 : -30;            // ~85 mm/s wheel speed (366 rpm motors, PWM_MIN 12)
+    int16_t p = (ph % 2 == 0) ? CAL_PWM : -CAL_PWM;  // slow swing just above the motor dead band
     if (ph == 0 || ph == 7) p /= 2;                    // start/end half swings: come back centred
     setMotor(p, PIN_ENA, PIN_IN1, PIN_IN2, MOTOR_L_INVERT);
     setMotor(-p, PIN_ENB, PIN_IN3, PIN_IN4, MOTOR_R_INVERT);
@@ -183,24 +210,51 @@ void calibrate() {
 }
 
 // --------------------------------------------------------------------------------------- motors
-// L298N: EN = PWM (sign-magnitude), INx/INy = direction; INx = INy with EN high = fast motor brake.
+// PWM pin = speed (sign-magnitude), INx/INy = direction. Brake (PWM 0 from the core):
+//   TB6612FNG: IN1 = IN2 = HIGH = short brake;   L298N: IN1 = IN2 = LOW with EN high = fast motor stop.
 void setMotor(int16_t pwm, uint8_t pinEn, uint8_t inA, uint8_t inB, bool invert) {
   if (invert) pwm = -pwm;
   pwm = constrain(pwm, -255, 255);
   if (pwm > 0)      { digitalWrite(inA, HIGH); digitalWrite(inB, LOW);  analogWrite(pinEn, pwm); }
   else if (pwm < 0) { digitalWrite(inA, LOW);  digitalWrite(inB, HIGH); analogWrite(pinEn, -pwm); }
-  else              { digitalWrite(inA, LOW);  digitalWrite(inB, LOW);  analogWrite(pinEn, 255); }  // brake
+  else {
+    uint8_t lvl = DRIVER_TB6612 ? HIGH : LOW;
+    digitalWrite(inA, lvl); digitalWrite(inB, lvl); analogWrite(pinEn, 255);
+  }
 }
 
 void motorsOff() {           // coast, used before the first core step
   digitalWrite(PIN_ENA, LOW); digitalWrite(PIN_ENB, LOW);
 }
 
-void writeServos(int16_t armDeg, int16_t gripMm) {
-  int a = ARM_SERVO_AT_0 + ARM_SERVO_SIGN * armDeg;
-  float g = GRIP_SERVO_AT_140 + (140.0f - gripMm) * GRIP_SERVO_PER_MM;
-  armServo.write(constrain(a, 0, 180));
-  gripServo.write(constrain((int)(g + 0.5f), 0, 180));
+// ---------------------------------------------------------------------------------------- joints
+void jointsLoad() {
+  int16_t t[2] = {0, 0};
+  if (EEPROM.read(EE_JOINT) == 0x10 && EEPROM.read(EE_JOINT + 1) == 0x1A) EEPROM.get(EE_JOINT + 2, t);
+  armJ.begin(&joints::ARM, cfg::ARM_STOW, t[0]);
+  gripJ.begin(&joints::GRIP, cfg::GRIP_CLOSED, t[1]);
+}
+
+void jointsSave() {
+  int16_t t[2] = {(int16_t)armJ.trim_us, (int16_t)gripJ.trim_us};
+  EEPROM.update(EE_JOINT, 0x10); EEPROM.update(EE_JOINT + 1, 0x1A);
+  EEPROM.put(EE_JOINT + 2, t);
+  LOG.println(F("# joint trims saved"));
+}
+
+// joint commands (arm phi deg, gripper gap mm) -> servo pulses, every loop (dt = LOOP_MS)
+void writeJoints(float armDeg, float gripMm) {
+  if (bench) { armDeg = benchArm; gripMm = benchGrip; }
+  armServo.writeMicroseconds(armJ.update(armDeg, LOOP_MS * 0.001f));
+  gripServo.writeMicroseconds(gripJ.update(gripMm, LOOP_MS * 0.001f));
+}
+
+void jointsPrint() {
+  LOG.print(F("# arm phi ")); LOG.print(armJ.q, 1); LOG.print(F(" deg  pulse ")); LOG.print(armJ.pulse(armJ.q));
+  LOG.print(F(" us  trim ")); LOG.print((int)armJ.trim_us);
+  LOG.print(F(" | grip gap ")); LOG.print(gripJ.q, 1); LOG.print(F(" mm  pulse ")); LOG.print(gripJ.pulse(gripJ.q));
+  LOG.print(F(" us  trim ")); LOG.print((int)gripJ.trim_us);
+  LOG.println(bench ? F("  [bench]") : F(""));
 }
 
 // ----------------------------------------------------------------------------------- ultrasonic
@@ -330,11 +384,109 @@ void ledUpdate(uint8_t pattern, uint32_t now) {
   digitalWrite(PIN_LED_EXT, on);
 }
 
+// ------------------------------------------------------------------------- bench / calibration
+// Commands on USB (115200) or Bluetooth (9600), one per line; single-letter commands also act on their own:
+//   m  print the stored map        e  erase the map             r  raw sensors, encoder counts, battery
+//   v  toggle a 10 Hz encoder stream (counts and wheel speed in mm/s)
+//   k  encoder + motor check (IDLE only, give the robot room): each wheel forward for 0.4 s, counts and verdicts
+//   j  joint table: command, pulse, trim
+//   a <deg>  arm phi       g <mm>  gripper gap       (IDLE only: bench mode, the joints follow these)
+//   t a <us> / t g <us>    joint trim = pulse offset at the joint's centre value (arm 41.5 deg, gap 127.5 mm)
+//   w  save the trims to EEPROM    x  leave bench mode (the core drives the joints again)
+// Trim procedure: 'a 0' -> adjust 't a ..' until the arm is level; 'g 120' -> adjust 't g ..' until the pads are
+// 120 mm apart (a clone block slides in without play); 'w'.
+const int16_t CHECK_PWM = 90;
+
+int32_t encSnapL() { noInterrupts(); int32_t v = encL; interrupts(); return v; }
+int32_t encSnapR() { noInterrupts(); int32_t v = encR; interrupts(); return v; }
+
+void encoderCheck() {
+  LOG.println(F("# encoder check: each wheel must roll FORWARD (else flip MOTOR_x_INVERT first)"));
+  for (uint8_t w = 0; w < 2; ++w) {
+    int32_t l0 = encSnapL(), r0 = encSnapR();
+    if (w == 0) setMotor(CHECK_PWM, PIN_ENA, PIN_IN1, PIN_IN2, MOTOR_L_INVERT);
+    else        setMotor(CHECK_PWM, PIN_ENB, PIN_IN3, PIN_IN4, MOTOR_R_INVERT);
+    delay(400);
+    setMotor(0, PIN_ENA, PIN_IN1, PIN_IN2, MOTOR_L_INVERT);
+    setMotor(0, PIN_ENB, PIN_IN3, PIN_IN4, MOTOR_R_INVERT);
+    delay(200);
+    int32_t dl = encSnapL() - l0, dr = encSnapR() - r0;
+    int32_t d = w == 0 ? dl : dr, other = w == 0 ? dr : dl;
+    LOG.print(w == 0 ? F("# left : ") : F("# right: "));
+    LOG.print(d); LOG.print(F(" counts = ")); LOG.print((float)d / ENC_TICKS_PER_WHEEL_REV, 2);
+    LOG.print(F(" wheel turns (other wheel ")); LOG.print(other); LOG.print(F(") -> "));
+    if (d > 20) LOG.println(F("OK"));
+    else if (d < -20) LOG.println(w == 0 ? F("WRONG SIGN: flip ENC_L_SIGN") : F("WRONG SIGN: flip ENC_R_SIGN"));
+    else LOG.println(F("NO COUNTS: check encoder VCC/GND/A/B wiring"));
+  }
+}
+
+void command(const char* c) {
+  bool idle = lastState == AUTO_S_IDLE || lastState == 255;
+  switch (c[0]) {
+    case 'm': mapPrint(); break;
+    case 'e': EEPROM.update(EE_MAP, 0xFF); LOG.println(F("# map erased (reboot)")); break;
+    case 'r': {   // raw sensors for calibration: sonar, Sharp, fused, raw encoder counts, battery
+      int32_t el = encSnapL(), er = encSnapR();
+      LOG.print(F("# us ")); LOG.print(usLast, 1); LOG.print(F(" sharp ")); LOG.print(sharpLast, 1);
+      LOG.print(F(" fused ")); LOG.print(rangeFused(), 1); LOG.print(F(" enc ")); LOG.print(el);
+      LOG.print(' '); LOG.print(er); LOG.print(F(" vbat ")); LOG.println(analogRead(PIN_VBAT) * VBAT_SCALE, 2);
+      break;
+    }
+    case 'v': streamEnc = !streamEnc; streamL = encSnapL(); streamR = encSnapR(); streamMs = millis(); break;
+    case 'k': if (idle) encoderCheck(); else LOG.println(F("# 'k' only in IDLE")); break;
+    case 'j': jointsPrint(); break;
+    case 'a': case 'g': {
+      if (!idle) { LOG.println(F("# joint commands only in IDLE")); break; }
+      float v = atof(c + 1);
+      if (!bench) { bench = true; benchArm = armJ.q; benchGrip = gripJ.q; }
+      if (c[0] == 'a') benchArm = v; else benchGrip = v;
+      break;
+    }
+    case 't': {
+      const char* q = c + 1;
+      while (*q == ' ') ++q;
+      ServoJoint* j = *q == 'a' ? &armJ : (*q == 'g' ? &gripJ : nullptr);
+      if (!j) { LOG.println(F("# t a <us> | t g <us>")); break; }
+      j->trim_us = constrain(atoi(q + 1), -300, 300);
+      jointsPrint();
+      break;
+    }
+    case 'w': jointsSave(); break;
+    case 'x': bench = false; LOG.println(F("# bench off")); break;
+    default: break;
+  }
+}
+
+void commandsPoll() {
+  int ci = Serial.available() ? Serial.read() : (Serial3.available() ? Serial3.read() : -1);
+  if (ci < 0) return;
+  char c = (char)ci;
+  if (c == '\n' || c == '\r') {
+    if (cmdLen) { cmdBuf[cmdLen] = 0; command(cmdBuf); cmdLen = 0; }
+    return;
+  }
+  if (cmdLen == 0 && strchr("merkvjwx", c)) { char one[2] = {c, 0}; command(one); return; }   // single letters
+  if (cmdLen < sizeof(cmdBuf) - 1) cmdBuf[cmdLen++] = c;
+}
+
+void streamUpdate(uint32_t now) {
+  if (!streamEnc || now - streamMs < 100) return;
+  float dt = (now - streamMs) * 0.001f;
+  streamMs = now;
+  int32_t l = encSnapL(), r = encSnapR();
+  float k = 3.14159265f * cfg::WHEEL_D / (ENC_TICKS_PER_WHEEL_REV > 0 ? ENC_TICKS_PER_WHEEL_REV : 1) / dt;
+  LOG.print(F("enc ")); LOG.print(l); LOG.print(' '); LOG.print(r);
+  LOG.print(F(" mm/s ")); LOG.print((l - streamL) * k, 0); LOG.print(' '); LOG.println((r - streamR) * k, 0);
+  streamL = l; streamR = r;
+}
+
 // ---------------------------------------------------------------------------------------- setup
 void setup() {
-  pinMode(PIN_ENA, OUTPUT); pinMode(PIN_ENB, OUTPUT); motorsOff();     // first: L298N enables low
+  pinMode(PIN_ENA, OUTPUT); pinMode(PIN_ENB, OUTPUT); motorsOff();     // first: PWM / enables low
   pinMode(PIN_IN1, OUTPUT); pinMode(PIN_IN2, OUTPUT);
   pinMode(PIN_IN3, OUTPUT); pinMode(PIN_IN4, OUTPUT);
+  pinMode(PIN_STBY, OUTPUT); digitalWrite(PIN_STBY, HIGH);              // TB6612FNG out of standby
   Serial.begin(115200);
   Serial3.begin(9600);                        // HC-05 on the shield's Bluetooth header
   pinMode(PIN_BUZZER, OUTPUT); digitalWrite(PIN_BUZZER, LOW);
@@ -347,14 +499,20 @@ void setup() {
   pinMode(PIN_ENC_RA, INPUT_PULLUP); pinMode(PIN_ENC_RB, INPUT_PULLUP);
   pinMode(PIN_BUTTON, INPUT_PULLUP); pinMode(PIN_MODE, INPUT_PULLUP);
   pinMode(PIN_LED, OUTPUT); pinMode(PIN_LED_EXT, OUTPUT);
-  attachInterrupt(digitalPinToInterrupt(PIN_ENC_LA), isrEncL, RISING);
-  attachInterrupt(digitalPinToInterrupt(PIN_ENC_RA), isrEncR, RISING);
+  encLA_in = portInputRegister(digitalPinToPort(PIN_ENC_LA)); encLA_m = digitalPinToBitMask(PIN_ENC_LA);
+  encLB_in = portInputRegister(digitalPinToPort(PIN_ENC_LB)); encLB_m = digitalPinToBitMask(PIN_ENC_LB);
+  encRA_in = portInputRegister(digitalPinToPort(PIN_ENC_RA)); encRA_m = digitalPinToBitMask(PIN_ENC_RA);
+  encRB_in = portInputRegister(digitalPinToPort(PIN_ENC_RB)); encRB_m = digitalPinToBitMask(PIN_ENC_RB);
+  attachInterrupt(digitalPinToInterrupt(PIN_ENC_LA), isrEncL, CHANGE);
+  attachInterrupt(digitalPinToInterrupt(PIN_ENC_RA), isrEncR, CHANGE);
   attachInterrupt(digitalPinToInterrupt(PIN_US_ECHO), isrEcho, CHANGE);
 
   auto_init();
-  armServo.attach(PIN_ARM);
-  gripServo.attach(PIN_GRIP);
-  writeServos(90, 110);                       // STOW, CLOSED (same as the core's power-on state)
+  jointsLoad();                               // STOW, CLOSED (the core's power-on state), EEPROM trims
+  armServo.writeMicroseconds(armJ.pulse(armJ.q));     // first pulse = the stowed pose: no jump at attach
+  gripServo.writeMicroseconds(gripJ.pulse(gripJ.q));
+  armServo.attach(PIN_ARM, 500, 2500);
+  gripServo.attach(PIN_GRIP, 500, 2500);
 
   calLoad();
   if (digitalRead(PIN_BUTTON) == LOW) {       // button held at power-on -> line sensor calibration
@@ -374,17 +532,8 @@ void loop() {
   uint32_t now = millis();
   ultrasonicUpdate(now);
   beepUpdate(now);
-  int ci = Serial.available() ? Serial.read() : (Serial3.available() ? Serial3.read() : -1);
-  if (ci == 'm') mapPrint();
-  if (ci == 'e') { EEPROM.update(EE_MAP, 0xFF); LOG.println(F("# map erased (reboot)")); }
-  if (ci == 'r') {   // raw sensors for calibration: sonar, Sharp, fused, raw encoder counts, battery
-    noInterrupts();
-    int32_t el = encL, er = encR;
-    interrupts();
-    LOG.print(F("# us ")); LOG.print(usLast, 1); LOG.print(F(" sharp ")); LOG.print(sharpLast, 1);
-    LOG.print(F(" fused ")); LOG.print(rangeFused(), 1); LOG.print(F(" encA ")); LOG.print(el);
-    LOG.print(' '); LOG.print(er); LOG.print(F(" vbat ")); LOG.println(analogRead(PIN_VBAT) * VBAT_SCALE, 2);
-  }
+  commandsPoll();
+  streamUpdate(now);
   if ((int32_t)(now - nextLoop) < 0) return;
   nextLoop += LOOP_MS;
   if ((int32_t)(now - nextLoop) > 5 * (int32_t)LOOP_MS) nextLoop = now;   // overrun: resync
@@ -398,9 +547,7 @@ void loop() {
   qtrReadCalibrated(in.line);
   sharpUpdate();
   in.us_mm = rangeFused();
-  noInterrupts();
-  int32_t el = encL, er = encR;
-  interrupts();
+  int32_t el = encSnapL(), er = encSnapR();
   if (ENC_TICKS_PER_WHEEL_REV > 0) {
     in.enc_l = (int32_t)((int64_t)el * 360 / ENC_TICKS_PER_WHEEL_REV);
     in.enc_r = (int32_t)((int64_t)er * 360 / ENC_TICKS_PER_WHEEL_REV);
@@ -414,7 +561,8 @@ void loop() {
 
   setMotor(out.pwm_l, PIN_ENA, PIN_IN1, PIN_IN2, MOTOR_L_INVERT);
   setMotor(out.pwm_r, PIN_ENB, PIN_IN3, PIN_IN4, MOTOR_R_INVERT);
-  writeServos(out.arm_deg, out.grip_mm);
+  if (out.state != AUTO_S_IDLE) bench = false;     // a run always takes the joints back
+  writeJoints(out.arm_deg, out.grip_mm);
   ledUpdate(out.led, now);
 
   if (out.state != lastState) {
