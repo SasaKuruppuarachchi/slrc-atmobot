@@ -1,6 +1,6 @@
 # SLRC 2016 "Avengers": the winning university-category run, rebuilt
 
-In November 2016 our two robots (team **HyperMECH**: the autonomous **ATMoBOT** and a manual bot) won the university category of the **Sri Lanka Robotics Challenge**
+In November 2016 our two robots ( the autonomous **ATMoBOT** and a manual bot) competed in the university category of the **Sri Lanka Robotics Challenge**
 (SLRC 2016, theme *"Avengers"*, run by the University of Moratuwa E-Club). All the original CAD, wiring and
 code were lost. This repository rebuilds both robots from the 152-second video of that run.
 
